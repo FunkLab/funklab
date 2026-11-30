@@ -1,0 +1,123 @@
+/* FUNKLAB welcome page: midnight blue and gold, a mirror ball hanging over the logo.
+   No outside fonts or files: nothing is sent anywhere, so no cookie banner is needed. */
+:root{
+  --night:#0A1230;--night-2:#111C46;--cream:#F5EEDF;--cream-soft:rgba(245,238,223,.8);
+  --gold:#D9B45A;--gold-light:#F6DE98;
+  --gold-grad:linear-gradient(100deg,#B8872A 0%,#F6DE98 28%,#FFF4C9 42%,#E2B95A 58%,#C99A3E 78%,#F6DE98 100%);
+  --sans:system-ui,-apple-system,"Segoe UI","Rubik","Heebo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100%;display:flex;flex-direction:column;
+  font:400 17px/1.55 var(--sans);color:var(--cream);background:var(--night);
+  background-image:
+    radial-gradient(60% 46% at 50% 22%,rgba(217,180,90,.16),transparent 70%),
+    radial-gradient(90% 70% at 50% 110%,rgba(64,82,170,.28),transparent 70%),
+    linear-gradient(180deg,#0A1230,#0D1740 60%,#0A1230);
+  overflow-x:hidden
+}
+/* only the visitor's language is shown */
+html[lang="he"] .t[lang="en"],html[lang="en"] .t[lang="he"]{display:none}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--gold-light);outline-offset:4px;box-shadow:0 0 0 8px rgba(6,10,28,.9)}
+
+/* ---------- language button ---------- */
+.lang{
+  position:fixed;z-index:5;top:max(16px,env(safe-area-inset-top,0px));inset-inline-end:16px;
+  min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;
+  font:600 14px/1 var(--sans);letter-spacing:.06em;color:var(--cream);
+  background:rgba(10,18,48,.7);border:1px solid rgba(217,180,90,.5);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+.lang:hover{background:rgba(217,180,90,.14)}
+
+/* ---------- the stage ---------- */
+.stage{
+  position:relative;flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:0 22px clamp(28px,6vh,64px);text-align:center
+}
+.spots{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.spot{
+  position:absolute;width:var(--s,120px);height:var(--s,120px);border-radius:50%;
+  background:radial-gradient(circle,var(--c) 0%,transparent 66%);opacity:0;mix-blend-mode:screen;
+  transition:opacity 1.2s ease
+}
+body.party .spot{opacity:.55;animation:drift var(--d,9s) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--dx,60px),var(--dy,-40px)) scale(1.25)}}
+
+/* the ball hangs from the top of the screen */
+.hang{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.chain{
+  display:block;width:2px;height:clamp(40px,10vh,110px);
+  background:linear-gradient(180deg,rgba(217,180,90,0),rgba(217,180,90,.85));
+  animation:sway 6s ease-in-out infinite alternate;transform-origin:top
+}
+.ball{
+  position:relative;display:block;width:clamp(170px,30vmin,270px);aspect-ratio:1;padding:0;margin-top:-2px;
+  border:0;border-radius:50%;cursor:pointer;background:transparent;
+  box-shadow:0 0 70px 6px rgba(240,214,150,.22),0 30px 60px -30px rgba(0,0,0,.9);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .6s
+}
+.ball:hover{transform:scale(1.04);box-shadow:0 0 90px 12px rgba(240,214,150,.32)}
+.ball:active{transform:scale(.97)}
+.ball canvas{display:block;width:100%;height:100%;border-radius:50%}
+body.party .ball{box-shadow:0 0 120px 30px rgba(170,150,255,.35)}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.hint{
+  margin:14px 0 0;padding:6px 14px;border-radius:999px;background:rgba(6,10,28,.55);
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light)
+}
+html[lang="he"] .hint{letter-spacing:.04em;font-size:14px}
+
+/* ---------- the words ---------- */
+.copy{position:relative;z-index:1;max-width:640px;margin-top:clamp(14px,3vh,30px)}
+.logo{margin:0 auto;width:clamp(150px,24vmin,220px)}
+.logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 18px rgba(217,180,90,.3))}
+.kicker{
+  margin:10px 0 0;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)
+}
+html[lang="he"] .kicker{letter-spacing:.06em;font-size:15px}
+.headline{margin:16px 0 0;font-size:clamp(30px,6vw,52px);line-height:1.12;font-weight:700;letter-spacing:-.01em}
+.headline em{
+  font-style:normal;background:var(--gold-grad);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-light);
+  animation:shimmer 7s linear infinite
+}
+@keyframes shimmer{to{background-position:-220% 0}}
+.sub{margin:14px auto 0;max-width:30em;color:var(--cream-soft);font-size:clamp(16px,2.2vw,18px)}
+.insta{
+  display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:26px;padding:0 24px;border-radius:999px;
+  font-weight:600;font-size:16px;letter-spacing:.03em;text-decoration:none;color:#0A1230;
+  background:linear-gradient(180deg,#F8E3A4,#D9B45A 50%,#B08A32);
+  box-shadow:0 14px 30px -14px rgba(217,180,90,.8);transition:transform .2s,box-shadow .2s
+}
+.insta:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(217,180,90,.95)}
+.party-note:empty{display:none}
+.party-note{position:relative;z-index:1;margin:18px 0 0;font-size:14px;color:var(--gold-light)}
+
+/* ---------- footer ---------- */
+.foot{
+  position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;
+  padding:18px 20px max(20px,env(safe-area-inset-bottom,0px));font-size:13px;letter-spacing:.08em;color:rgba(245,238,223,.62)
+}
+.foot .dot{color:var(--gold);font-size:10px}
+
+/* wide screens: the words on one side and the ball hanging on the other, all on one screen */
+@media (min-width:880px){
+  .stage{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;
+    column-gap:clamp(24px,5vw,80px);width:min(1180px,100%);margin:0 auto;padding:0 clamp(28px,5vw,64px)
+  }
+  .hang{order:2;align-self:start}
+  .chain{height:clamp(70px,18vh,190px)}
+  .ball{width:clamp(220px,28vw,340px)}
+  .copy{margin-top:0;padding-top:clamp(40px,8vh,90px)}
+}
+@media (min-width:880px) and (max-height:700px){
+  .chain{height:60px}.ball{width:240px}.logo{width:150px}
+}
+/* calmer for anyone who asks the device for less motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
