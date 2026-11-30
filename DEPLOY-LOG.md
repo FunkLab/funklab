@@ -1,6 +1,12 @@
 # FUNKLAB deploy log
 
-## 01.12.2026 · new site behind a password + welcome-page fixes · R2 (login, middleware) · production · PENDING
+## 01.12.2026 · new site behind a password + welcome-page fixes · R2 (login, middleware) · production · LIVE (login open issue)
+- **Deployed:** commit 22cb72f, by git push. Vercel built funklab-1jkjcxej6-mcontrol-bfc9693a.vercel.app (Ready in 10 s).
+- **After the deploy:** `python tools/check_deploy.py https://funklabtlv.com` → 59/59 PASS (output in C:\FunClub\_work\deploys\after-deploy-20261201-22cb72f.txt).
+  - The first run had 1 FAIL: /site/index.html → 308 /site → 307 /site/ → 302 /login. That is safe, since no content is served on the way; the check was too strict. The check was fixed to follow the chain to /login, then rerun.
+  - Browser: the welcome page with the new headline and the footer link, all images, console clean.
+  - Lock without a cookie: about 0.27 s to the /login redirect.
+- **OPEN:** a wrong password on the live /api/login answers `?e=setup`. The deployment does not see a usable FUNKLAB_SITE_PASSWORD: it is missing, or shorter than 8 characters, which the code treats as not set (closed). `vercel env ls` shows the variable (Production, encrypted). The site stays locked for everyone until this is fixed.
 - **What:**
   - Headline "משהו שמח בדרך!" / "Something happy is coming!".
   - A quiet "כניסה / Log in" link in the footer → `/login`.

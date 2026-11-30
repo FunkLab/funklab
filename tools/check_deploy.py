@@ -75,10 +75,10 @@ report(s in (301, 302, 307, 308) and h.get("location", "").startswith("https://"
 s, h, _, _ = get(urljoin(BASE, "login"))
 report(s == 200 and "noindex" in h.get("x-robots-tag", ""), f"/login answers 200 with noindex (got {s})")
 for p in ("site", "site/", "site/index.html", "site/css/style.css", "site/js/site.js", "site/media/logo-gold-256.webp"):
-    s, h, b, _ = get(urljoin(BASE, p), follow=False)
-    to = h.get("location", "")
-    report(s in (301, 302, 303, 307, 308) and (to.endswith("/login") or to.endswith("/site/")) and len(b) < 2000,
-           f"locked /{p} -> {s} {to} (no content without the password)")
+    s, h, b, _ = get(urljoin(BASE, p), follow=False)                 # the first answer: a redirect, no content
+    fs, _, _, final = get(urljoin(BASE, p))                           # and wherever the redirects lead: the login form
+    report(s in (301, 302, 303, 307, 308) and len(b) < 2000 and fs == 200 and urlsplit(final).path == "/login",
+           f"locked /{p} -> {s} {h.get('location', '')} ... ends at {urlsplit(final).path} (no content without the password)")
 s, h, _, _ = get(urljoin(BASE, "site/"), follow=False)
 report(h.get("location", "").endswith("/login"), "/site/ without the password goes to /login")
 s, h, _, _ = get(urljoin(BASE, "api/login"), follow=False)
