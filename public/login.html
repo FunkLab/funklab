@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FUNKLAB · כניסה · Log in</title>
+<meta name="theme-color" content="#0A1230">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/welcome.css">
+<script src="js/lang.js"></script>
+</head>
+<body>
+
+<button class="lang" id="lang" type="button">
+  <span class="t" lang="he">English</span><span class="t" lang="en">עברית</span>
+</button>
+
+<main class="stage single" id="main">
+  <div class="login">
+    <a href="/" class="logo"><img src="media/logo-gold.webp" width="625" height="625" alt="FUNKLAB"></a>
+    <h1><span class="t" lang="he">כניסה לאתר החדש</span><span class="t" lang="en">Log in to the new site</span></h1>
+    <p><span class="t" lang="he">האתר בבנייה, והכניסה עם סיסמה.</span><span class="t" lang="en">The site is being built. Entry is by password.</span></p>
+
+    <form method="post" action="/api/login" id="login-form">
+      <label for="password"><span class="t" lang="he">סיסמה</span><span class="t" lang="en">Password</span></label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" aria-describedby="login-err">
+      <p class="err" id="login-err" role="alert"></p>
+      <button type="submit"><span class="t" lang="he">כניסה</span><span class="t" lang="en">Log in</span></button>
+    </form>
+    <a class="back" href="/"><span class="t" lang="he">חזרה לעמוד הבית</span><span class="t" lang="en">Back to the home page</span></a>
+  </div>
+</main>
+
+<script src="js/welcome.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

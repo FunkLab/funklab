@@ -1,0 +1,52 @@
+# FUNKLAB deploy log
+
+## 01.12.2026 · new site behind a password + welcome-page fixes · R2 (login, middleware) · production · PENDING
+- **What:**
+  - Headline "משהו שמח בדרך!" / "Something happy is coming!".
+  - A quiet "כניסה / Log in" link in the footer → `/login`.
+  - The new site (the funklab-site public folder, 46 files, 10.5 MB) at `/site/`, locked by `middleware.js` + `api/login.js`. Password in the `FUNKLAB_SITE_PASSWORD` variable; signed HttpOnly cookie, Path=/site, 30 days.
+  - The served files moved into `public/`.
+- **Asked by Gabriel:** "נעשה דיפלוי אבל נשאיר את הוולקם... כפתור לוג אין שיוביל לאתר החדש דרך עמוד עם סיסמה", and the login link in the footer, not prominent.
+- **Git:** Vercel was linked to FunkLab/funklab with `vercel git connect` after Gabriel installed the GitHub app; production branch `main`.
+- **Gate A:**
+  - Staged files listed and scanned: no secrets, no private files, no emails or phones.
+  - npm audit: 0 vulnerabilities (@vercel/functions 3.12.0, exact version, lockfile).
+  - funklab-site: page == render(load()), check_files missing none (sync_site.py checks both).
+- **Gate B:**
+  - Backup tag `pre-deploy-20261201-0130` on 311246d.
+  - Live deployment before: funklab-hbfhb7qn6-mcontrol-bfc9693a.vercel.app.
+  - Baseline: check_deploy 38/38 PASS.
+- **Gate C (local, vercel dev):**
+  - check_deploy: 55 PASS; the 4 FAILs exist only locally (HSTS, www, https, canonical domain).
+  - session_test.mjs: 18/18.
+  - Browser:
+    - The welcome page with the new headline and the footer link.
+    - Login: a wrong password shows the message; the right one leads to /site/.
+    - The full site under its CSP: styles, Rubik, 11 videos, all scripts; console clean.
+    - The login page at 375 and desktop, in Hebrew and English.
+  - Lock: a foreign Origin → 403, a forged cookie → /login, PUT → 405, server code → 404.
+- **Not checked:**
+  - Login with the real password, which only Gabriel knows; he checks it after the deploy.
+  - A real screen reader, Lighthouse.
+  - Speed of the lock on Vercel: locally every request took 4–17 s, which is vercel dev overhead; check it live.
+- **Rollback:** Vercel → Deployments → funklab-hbfhb7qn6… → Instant Rollback, or `git push origin pre-deploy-20261201-0130:main` (with Gabriel's OK).
+
+## 01.12.2026 · welcome page · R0 (one static page) · production funklabtlv.com
+- **What:** the welcome page: the mirror ball with party lights, the gold logo, Hebrew and English, and an Instagram link. Strict CSP and security headers in `vercel.json`. The page loads nothing from outside and uses no cookies.
+- **Asked by Gabriel:** "כן, להעלות".
+- **How:**
+  - Commit 635e6d2 was pushed to `FunkLab/funklab` main.
+  - The push did not deploy: Vercel had no project, only the domain, in team Mcontrol.
+  - I created project `funklab` (team Mcontrol) and attached funklabtlv.com and www.
+  - `vercel git connect` failed, because Vercel's GitHub app has no access to the FunkLab org.
+  - **I then deployed with `vercel deploy --prod`.**
+  - **Deviation:** that was done before this protocol was written and before I read the Sim2Me/AEAI protocols, which forbid CLI deploys. It is recorded here as the one-time exception.
+  - Commit 311246d (`.gitignore` for `.vercel` and `.env*`) was pushed afterwards. It contains no site change.
+- **Checked:**
+  - Local, under the real headers: Hebrew and English, desktop and phone (375), party on and off, language switch, console clean (no CSP violations), no horizontal scroll.
+  - Live: 200, content marker present, CSP, X-Frame-Options DENY and HSTS headers present, www answers 200, browser console clean.
+- **Baseline after writing the protocol:** `python tools/check_deploy.py https://funklabtlv.com` → all PASS (38 checks: page, 8 files, www, http→https 308, headers, 18 private/work paths → 404, missing page → 404).
+- **Not checked:** a real screen reader, Lighthouse.
+- **Deployment:** funklab-hbfhb7qn6-mcontrol-bfc9693a.vercel.app.
+- **Rollback:** none needed (the first deployment; before it the domain served nothing).
+- **Open:** Gabriel must connect Git in Vercel (funklab → Settings → Git). Until then, no deploys.

@@ -1,0 +1,9 @@
+{
+  "name": "funklab",
+  "private": true,
+  "type": "module",
+  "description": "funklabtlv.com: the welcome page, and the new site behind a password (middleware.js, api/login.js)",
+  "dependencies": {
+    "@vercel/functions": "3.12.0"
+  }
+}
