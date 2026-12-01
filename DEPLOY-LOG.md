@@ -1,6 +1,12 @@
 # FUNKLAB deploy log
 
-## 01.12.2026 ~02:40 · online editor at /admin · R2 (editor sign-in, writes to the repo) · production
+## 01.12.2026 ~02:40 · online editor at /admin · R2 (editor sign-in, writes to the repo) · production · LIVE
+- **Deployed:** commit 61881c2, by git push. Vercel built funklab-4mao68ype (Ready in 10 s).
+- **After the deploy:** `check_deploy.py https://funklabtlv.com` → 83/83 PASS (C:\FunClub\_work\deploys\after-deploy-20261201-61881c2.txt).
+  - `/api/admin/state` answers {configured:false, saving:false, files:{template:true, pool:52}}, so the bundle carries the editor's files.
+  - /admin shows "not set up" in the browser; console clean.
+  - The site password still works: a wrong one gives ?e=1.
+- **Waiting for Gabriel:** the two variables, then a redeploy. After that, check the editor live: sign in, one save, history.
 - **Asked by Gabriel:** "תתכנן ותבנה אדמין אונליין כמו שבלוקלהוסט ואל תעצור - פשוט תעלה לדיפלוי. תהיה יסודי ושהכל יעבוד". He asked for the variable names at the very end.
 - **What:**
   - `/admin` is the sign-in page. `/site/` for a signed-in editor is the page with the editor, rendered fresh from the repo. `/admin/tastes` is the music page.
