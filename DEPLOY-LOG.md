@@ -32,6 +32,16 @@
     - With the editor's script present: no checks and no reload, also on a pageshow from memory.
   - The new header rule matches exactly `/site/` and `/site/version.json`, proven with a temporary marker header.
   - vercel dev rewrites Cache-Control on every response, so no-store itself can't be seen locally. Live `/login` and `/admin` do honour vercel.json no-store.
+- **Deployed:** f9bfd31 (on top of d11ec07) by git push, with no new editor saves since 789e916. Vercel built funklab-kbtpmiyq3 from f9bfd31 (Ready, 10 s). GitHub status: success. LIVE.
+- **After the deploy:**
+  - `check_deploy.py https://funklabtlv.com` → all PASS (C:\FunClub\_work\deploys\after-deploy-20261201-f9bfd31.txt).
+  - Editor state: configured:true, saving:true.
+  - Browser: /site/ without the cookie goes to /login; console clean.
+  - 789e916's texts are now live, because f9bfd31 contains them.
+- **Not checked live:**
+  - /site/ behind the password: the no-store header, the stamped files, and fresh.js in a real browser. Only Gabriel knows the password.
+  - These are known from the commit and the local test only.
+- **Rollback:** Instant Rollback to funklab-e08thvmzc (that one lacks 789e916's texts), or `git push origin pre-deploy-20261201-2125:main` (with Gabriel's OK). Both remove the fix only; no content is lost from the repo.
 
 ## 01.12.2026 ~16:40 · smaller, even gaps between sections · R0 (one CSS rule on /site) · production
 - **Asked by Gabriel:** smaller, even gaps between sections ("שהמרווחים בין הסקשנים לא יהיו כאלה גדולים... ושיהיו אחידים"). He saw the local example on localhost:5180 and said "מאשר דיפלוי".
