@@ -38,7 +38,7 @@
     },
     "hero.lede": {
       "en": "Disco, funk & house.",
-      "he": "דיסקו, חאפלה, פאנק והאוס."
+      "he": "דיסקו, פאנק והאוס."
     },
     "hero.watch": {
       "en": "Watch",
@@ -390,6 +390,6 @@
     "moments": true,
     "contact": true
   },
-  "saved": "2026-12-01T14:20:05.927Z",
-  "version": "20261201T142005-74b26c"
+  "saved": "2026-12-01T14:22:20.621Z",
+  "version": "20261201T142220-e81f92"
 }
