@@ -1,0 +1,366 @@
+[
+ {
+  "id": "t01",
+  "source": "17853830160278426.mp4",
+  "start": 0.3,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t02",
+  "source": "17908268163313468.mp4",
+  "start": 5.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t03",
+  "source": "18033054704207960.mp4",
+  "start": 0.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t04",
+  "source": "18087320339283945.mp4",
+  "start": 2.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t05",
+  "source": "18108007546579817.mp4",
+  "start": 0.5,
+  "seconds": 12.4,
+  "bpm": 129
+ },
+ {
+  "id": "t06",
+  "source": "18249405313295580.mp4",
+  "start": 9.0,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t07",
+  "source": "VID_20261013_094811_537.mp4",
+  "start": 3.0,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t08",
+  "source": "VID_20261013_094841_300.mp4",
+  "start": 0.3,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t09",
+  "source": "VID_20261013_094852_717.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t10",
+  "source": "VID_20261013_094859_158.mp4",
+  "start": 5.0,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t11",
+  "source": "VID_20261013_094916_364.mp4",
+  "start": 0.3,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t12",
+  "source": "VID_20261013_094946_557.mp4",
+  "start": 0.3,
+  "seconds": 11.9,
+  "bpm": 172
+ },
+ {
+  "id": "t13",
+  "source": "VID_20261013_095049_496.mp4",
+  "start": 7.5,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t14",
+  "source": "VID_20261013_095133_763.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t15",
+  "source": "VID_20261013_095158_635.mp4",
+  "start": 0.5,
+  "seconds": 14.2,
+  "bpm": 123
+ },
+ {
+  "id": "t16",
+  "source": "VID_20261013_095227_369.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t17",
+  "source": "VID_20261013_095238_892.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 172
+ },
+ {
+  "id": "t18",
+  "source": "VID_20261013_095247_625.mp4",
+  "start": 0.3,
+  "seconds": 13.9,
+  "bpm": 129
+ },
+ {
+  "id": "t19",
+  "source": "VID_20261013_095306_529.mp4",
+  "start": 0.3,
+  "seconds": 13.1,
+  "bpm": 129
+ },
+ {
+  "id": "t20",
+  "source": "VID_20261013_095314_700.mp4",
+  "start": 0.3,
+  "seconds": 14.6,
+  "bpm": 99
+ },
+ {
+  "id": "t21",
+  "source": "VID_20261013_095416_581.mp4",
+  "start": 0.3,
+  "seconds": 9.1,
+  "bpm": 123
+ },
+ {
+  "id": "t22",
+  "source": "VID_20261013_095426_440.mp4",
+  "start": 0.5,
+  "seconds": 15.0,
+  "bpm": 99
+ },
+ {
+  "id": "t23",
+  "source": "VID_20261013_095448_298.mp4",
+  "start": 0.3,
+  "seconds": 14.6,
+  "bpm": 161
+ },
+ {
+  "id": "t24",
+  "source": "VID_20261013_095546_991.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 129
+ },
+ {
+  "id": "t25",
+  "source": "VID_20261013_095559_092.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t26",
+  "source": "VID_20261013_095607_170.mp4",
+  "start": 0.5,
+  "seconds": 14.6,
+  "bpm": 123
+ },
+ {
+  "id": "t27",
+  "source": "VID_20261013_095638_801.mp4",
+  "start": 0.5,
+  "seconds": 10.9,
+  "bpm": 123
+ },
+ {
+  "id": "t28",
+  "source": "VID_20261013_095702_006.mp4",
+  "start": 0.3,
+  "seconds": 13.5,
+  "bpm": 161
+ },
+ {
+  "id": "t29",
+  "source": "VID_20261013_095753_772.mp4",
+  "start": 0.3,
+  "seconds": 15.0,
+  "bpm": 83
+ },
+ {
+  "id": "t30",
+  "source": "VID_20261013_095802_593.mp4",
+  "start": 0.3,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t31",
+  "source": "VID_20261013_095824_097.mp4",
+  "start": 0.5,
+  "seconds": 12.9,
+  "bpm": 123
+ },
+ {
+  "id": "t32",
+  "source": "VID_20261013_095848_302.mp4",
+  "start": 2.0,
+  "seconds": 15.0,
+  "bpm": 83
+ },
+ {
+  "id": "t33",
+  "source": "VID_20261013_100007_810.mp4",
+  "start": 0.5,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t34",
+  "source": "VID_20261013_100035_268.mp4",
+  "start": 0.3,
+  "seconds": 14.7,
+  "bpm": 123
+ },
+ {
+  "id": "t35",
+  "source": "VID_20261013_100100_038.mp4",
+  "start": 0.5,
+  "seconds": 10.3,
+  "bpm": 129
+ },
+ {
+  "id": "t36",
+  "source": "VID_20261013_100104_914.mp4",
+  "start": 5.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t37",
+  "source": "VID_20261013_100137_546.mp4",
+  "start": 8.5,
+  "seconds": 15.0,
+  "bpm": 83
+ },
+ {
+  "id": "t38",
+  "source": "VID_20261013_102711_935.mp4",
+  "start": 5.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t39",
+  "source": "VID_20261013_102717_861.mp4",
+  "start": 9.0,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t40",
+  "source": "VID_20261013_102729_721.mp4",
+  "start": 1.0,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t41",
+  "source": "VID_20261013_102811_632.mp4",
+  "start": 1.0,
+  "seconds": 15.0,
+  "bpm": 123
+ },
+ {
+  "id": "t42",
+  "source": "VID_20261013_102826_311.mp4",
+  "start": 6.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t43",
+  "source": "VID_20261013_102835_005.mp4",
+  "start": 29.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t44",
+  "source": "VID_20261013_102843_268.mp4",
+  "start": 8.0,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t45",
+  "source": "VID_20261013_102850_394.mp4",
+  "start": 1.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t46",
+  "source": "VID_20261013_102900_500.mp4",
+  "start": 0.3,
+  "seconds": 9.2,
+  "bpm": 129
+ },
+ {
+  "id": "t47",
+  "source": "VID_20261013_102906_247.mp4",
+  "start": 4.5,
+  "seconds": 15.0,
+  "bpm": 172
+ },
+ {
+  "id": "t48",
+  "source": "VID_20261013_102914_509.mp4",
+  "start": 0.5,
+  "seconds": 15.0,
+  "bpm": 161
+ },
+ {
+  "id": "t49",
+  "source": "VID_20261013_102933_573.mp4",
+  "start": 0.5,
+  "seconds": 15.0,
+  "bpm": 129
+ },
+ {
+  "id": "t50",
+  "source": "VID_20261013_103000_196.mp4",
+  "start": 6.5,
+  "seconds": 15.0,
+  "bpm": 78
+ },
+ {
+  "id": "t51",
+  "source": "VID_20261013_103031_655.mp4",
+  "start": 2.0,
+  "seconds": 15.0,
+  "bpm": 83
+ },
+ {
+  "id": "t52",
+  "source": "VID_20261013_103042_274.mp4",
+  "start": 1.0,
+  "seconds": 15.0,
+  "bpm": 83
+ }
+]

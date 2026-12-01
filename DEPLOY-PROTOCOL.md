@@ -27,6 +27,8 @@
 | מה מוגש לגולשים | רק התיקייה `public/` (ההגדרה של Vercel: `public` אם קיימת) |
 | האתר החדש | `public/site/` → https://funklabtlv.com/site/, נעול בסיסמה (`middleware.js` + `api/login.js`). מעתיקים אליו רק עם `python tools/sync_site.py` |
 | הסיסמה | רק במשתנה `FUNKLAB_SITE_PASSWORD` ב־Vercel (Production, Sensitive). אף פעם לא בקוד, ב־repo או בצ'אט. שינוי שלו נכנס לתוקף רק בדיפלוי הבא |
+| העורך באינטרנט | https://funklabtlv.com/admin. הסיסמה נמצאת ב־`FUNKLAB_ADMIN_PASSWORD` (לפחות 12 תווים). כל שמירה נעשית commit ל־`main` דרך `FUNKLAB_GITHUB_TOKEN` (fine-grained, Contents read/write על ה־repo הזה בלבד) |
+| מקור התוכן | `data/content.json` ב־repo, ולא המחשב המקומי. `tools/sync_site.py` מעתיק רק את העיצוב ולא דורס את התוכן |
 
 ---
 
@@ -36,6 +38,16 @@
 - **אסור:** `vercel deploy`, `vercel --prod`, `npx vercel --prod`. דיפלוי משני ערוצים במקביל מבלגן את ההיסטוריה ומבלבל.
 - **חריג מתועד (01.12.2026):** עמוד הוולקם הראשון עלה דרך ה־CLI, לפני שהפרוטוקול הזה נכתב.
   - ב־01.12.2026 גבריאל התקין את האפליקציה של Vercel בארגון FunkLab, והפרויקט חובר ל־`FunkLab/funklab` (ענף ייצור `main`). מאז: רק `git push`.
+- **שמירות מהעורך באינטרנט אינן דיפלוי של קוד.**
+  - כל לחיצה של גבריאל על "שמירה" ב־/admin היא בקשה שלו, והיא נעשית commit אוטומטי ל־`main`, ש־Vercel מפרסם.
+  - ה־commit נוגע **רק** בקבצים האלה:
+    - `data/content.json`
+    - `public/site/index.html`
+    - `public/site/version.json`
+    - `public/site/media/taste-*.m4a`
+  - כל commit כזה עובר בדיקה בשרת (`cms.validate`) לפני השמירה.
+  - שינוי קוד ממשיך לעבור את כל הנוהל הזה.
+- **לפני כל push של קוד:** `git pull --rebase origin main`, כי ייתכן שהעורך שמר בינתיים. אסור לדרוס את `data/content.json`.
 - **מגבלה:** צוות Hobby לא יכול לפרוס repo פרטי של ארגון. ה־repo ציבורי, ולכן אסור שייכנס אליו סוד.
 - `vercel rollback` מותר רק כדי לחזור מהר לגרסה קודמת, ורק באישור.
 
@@ -104,6 +116,12 @@
 - בדיקות הלוגיקה של הנעילה: `node C:\FunClub\_work\session_test.mjs`.
 - `python tools/check_deploy.py http://localhost:5191`: מקומית נכשלים רק HSTS, www ו־https, שקיימים רק באתר החי.
 
+- **C8, העורך באינטרנט (R2):**
+  - `python tools/parity_cases.py && node tools/parity.mjs`: הרינדור והבדיקה זהים ל־`cms.py`, תו בתו.
+  - בדיקה מלאה מול עותק בדיקה עם GitHub מדומה, בלי ה־repo האמיתי:
+    - launch config `github-mock` (5197) ו־`funklab-web-test` (5192)
+    - הרצה: `node tools/admin_e2e.mjs http://localhost:5192 C:\FunClub\_work\web-test`
+  - בדפדפן: כניסה, עריכה במקום, שמירה, הודעת "מתעדכן", גרסאות קודמות, עמוד המוזיקה, וקונסול נקי.
 - **C7, הנעילה (R2):**
   - כל דבר תחת `/site` מפנה ל־`/login` בלי עוגייה, גם קבצים ותמונות.
   - סיסמה שגויה מציגה הודעה, ונכונה מכניסה.

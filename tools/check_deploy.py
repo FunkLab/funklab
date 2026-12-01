@@ -2,6 +2,7 @@
 the security headers, and that no private or work file is served. Prints PASS/FAIL per check; the exit code is
 the number of failures (0 = all good).
 Run: python tools/check_deploy.py https://funklabtlv.com [--marker "text that the new version must contain"]"""
+import json
 import re
 import sys
 import urllib.error
@@ -92,13 +93,51 @@ except urllib.error.HTTPError as e:
     code = e.code
 report(code == 403, f"a login posted from another site is refused (got {code})")
 
+# the online editor, checked from outside (no cookie): its sign-in page is open, everything else is closed
+s, h, b, _ = get(urljoin(BASE, "admin"))
+report(s == 200 and "noindex" in h.get("x-robots-tag", "") and "fonts.googleapis.com" in h.get("content-security-policy", ""),
+       f"/admin (editor sign-in) answers 200, noindex, its own CSP (got {s})")
+for p in ("admin/admin.css", "admin/login.js"):
+    s, _, _, _ = get(urljoin(BASE, p))
+    report(s == 200, f"/{p} (sign-in page file) -> {s}")
+for p in ("admin/editor.js", "admin/editor.css", "admin/tastes.js", "admin/tastes.html", "admin/pool/pool.json", "admin/pool/t01.m4a", "admin/pool/t01.jpg"):
+    s, _, _, final = get(urljoin(BASE, p))
+    at_login = urlsplit(final).path == "/admin"
+    report(s == 404 or at_login, f"editor file /{p} closed without signing in -> {s}{' (ends at /admin)' if at_login else ''}")
+s, h, _, _ = get(urljoin(BASE, "admin/tastes"), follow=False)
+report(s == 302 and h.get("location", "").endswith("/admin"), f"/admin/tastes without signing in goes to /admin (got {s})")
+s, h, b, _ = get(urljoin(BASE, "api/admin/state"))
+try:
+    state = json.loads(b)
+except ValueError:
+    state = {}
+report(s == 200 and state.get("signedIn") is False and set(state) == {"configured", "saving", "signedIn", "files"},
+       f"/api/admin/state answers, tells nothing secret: {state}")
+files = state.get("files") or {}
+report(files.get("template") is True and files.get("pool", 0) >= 50,
+       f"the editor's files are in the deployment (template, {files.get('pool')} excerpts)")
+for p in ("api/admin/content", "api/admin/history", "api/admin/pool"):
+    s, _, _, _ = get(urljoin(BASE, p))
+    report(s == 401, f"/{p} without signing in -> {s} (must be 401)")
+s, h, _, _ = get(urljoin(BASE, "api/admin-page"), follow=False)
+report(s == 302 and h.get("location", "").endswith("/admin"), f"/api/admin-page without signing in goes to /admin (got {s})")
+req = urllib.request.Request(urljoin(BASE, "api/admin/login"), data=b'{"password":"x"}', method="POST",
+                             headers={"Origin": "https://evil.example", "Content-Type": "application/json"})
+try:
+    with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as r:
+        code = r.status
+except urllib.error.HTTPError as e:
+    code = e.code
+report(code == 403, f"an editor sign-in posted from another site is refused (got {code})")
+
 # private and work files must not be served
 for p in (".env", ".env.local", ".vercel/project.json", ".git/config", "vercel.json", ".vercelignore", ".gitignore",
           "README.md", "DEPLOY-PROTOCOL.md", "DEPLOY-LOG.md", "CLAUDE.md", "tools/check_deploy.py", "tools/sync_site.py",
           "package.json", "package-lock.json", "middleware.js", "api/_lib/session.js", "api/_lib/session", "api/login.js",
           "node_modules/@vercel/functions/package.json",
           "admin.json", "data/admin.json", "data/content.json", "serve.py", "cms.py", "admin/editor.js",
-          "site/admin/editor.js", "site/data/content.json"):
+          "site/admin/editor.js", "site/data/content.json", "site-src/template.json", "api/_lib/github.js", "api/_lib/store.js",
+          "api/_lib/cms.js", "tools/mock_github.mjs", "tools/admin_e2e.mjs"):
     s, _, _, final = get(urljoin(BASE, p))
     at_login = urlsplit(final).path == "/login"         # sent to the login form: the file itself was not served
     report(s == 404 or at_login, f"private /{p} -> {s}{' (ends at /login)' if at_login else ''} (must be 404 or the login form)")

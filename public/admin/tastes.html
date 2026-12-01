@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>המוזיקה בטעימות · FUNKLAB</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="tastes-page">
+<div class="wrap">
+  <header>
+    <a class="back" href="/site/#music">→ חזרה לאתר</a>
+    <h1>המוזיקה בטעימות</h1>
+    <p class="lead">כאן בוחרים מה כל תקליט באזור "טעימות" ינגן. כל הקטעים לקוחים מהסרטונים של המסיבות שלכם.
+      מקשיבים, לוחצים על שם התקליט שמתאים לקטע, ושומרים.</p>
+  </header>
+
+  <section class="slots" id="slots" aria-label="התקליטים"></section>
+  <ul class="grid" id="grid" aria-label="הקטעים"></ul>
+  <p class="empty" id="empty" hidden>עוד אין קטעים לבחירה.</p>
+</div>
+
+<div class="bar" role="region" aria-label="שמירה">
+  <p class="status" id="status" role="status" aria-live="polite">טוענים…</p>
+  <button type="button" class="save" id="save" disabled>שמירה</button>
+</div>
+<audio id="player" preload="none"></audio>
+<script src="/admin/tastes.js"></script>
+</body>
+</html>

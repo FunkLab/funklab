@@ -19,8 +19,27 @@ FUNKLAB is Dikla & Idan's DJ duo from Tel Aviv. This repository holds two things
   - `/site` and `/login` are never indexed.
 - `tools/check_deploy.py` checks a live deployment from the outside.
 
+## The online editor (/admin)
+The online editor is the same editor as the local one (`C:\FunClub\funklab-site`, http://localhost:5180/admin).
+- **What it edits:** every text in place, in both languages; the details panel; turning sections on and off; earlier versions with restore; and the music page (`/admin/tastes`).
+- **How a save works:**
+  - It becomes one commit on `main`, made through the GitHub API with `FUNKLAB_GITHUB_TOKEN`. The commit holds `data/content.json`, the rendered `public/site/index.html`, `public/site/version.json` and the picked music.
+  - Vercel publishes it in about half a minute. The editor bar says when the site visitors see has caught up.
+  - The editor itself always shows the latest save, because `api/admin-page.js` renders it from the repo.
+- **History:** the git history of `data/content.json` is the list of earlier versions.
+- **Code:**
+  - `api/admin/[action].js` is the server.
+  - `api/_lib/cms.js` renders and checks the content. It is a byte-for-byte port of `cms.py`; check it with `python tools/parity_cases.py && node tools/parity.mjs`.
+  - `api/_lib/github.js` and `api/_lib/store.js` hold the content in the repo.
+  - `public/admin.html` and `public/admin/` are the sign-in page, the music page and the editor files. `middleware.js` closes everything except the sign-in page to anyone not signed in.
+- **Design changes** still come from the local project with `python tools/sync_site.py`, which never overwrites `data/content.json`.
+- **Tests** never touch the real repo:
+  - `tools/mock_github.mjs` is a stand-in GitHub.
+  - `tools/admin_e2e.mjs` runs end to end against a test copy.
+
 ## The password
 - The password lives only in the Vercel environment variable **`FUNKLAB_SITE_PASSWORD`** (Production, Sensitive). It is never in the code.
+- The editor needs two more variables: **`FUNKLAB_ADMIN_PASSWORD`** (at least 12 characters) and **`FUNKLAB_GITHUB_TOKEN`**. Both are Production and Sensitive. Until they are set, the editor's sign-in page says so, and nothing can be saved.
 - Changing the variable needs a redeploy before it takes effect, and the change logs everyone out.
 - While the variable is missing, nobody gets in.
 

@@ -1,6 +1,52 @@
 # FUNKLAB deploy log
 
-## 01.12.2026 · new site behind a password + welcome-page fixes · R2 (login, middleware) · production · LIVE (login open issue)
+## 01.12.2026 ~02:40 · online editor at /admin · R2 (editor sign-in, writes to the repo) · production
+- **Asked by Gabriel:** "תתכנן ותבנה אדמין אונליין כמו שבלוקלהוסט ואל תעצור - פשוט תעלה לדיפלוי. תהיה יסודי ושהכל יעבוד". He asked for the variable names at the very end.
+- **What:**
+  - `/admin` is the sign-in page. `/site/` for a signed-in editor is the page with the editor, rendered fresh from the repo. `/admin/tastes` is the music page.
+  - `api/admin/[action].js` handles state, login, logout, content GET/PUT, history, restore, pool and tastes. It answers the same requests as serve.py, so it runs the same editor.js.
+  - Saves are commits through the GitHub API, as one tree: content.json + rendered page + version.json + the picked music by blob id. Vercel publishes them, and the editor bar says when the site has caught up.
+  - The renderer is `api/_lib/cms.js`, a port of cms.py, working from `site-src/template.json` (exported by Python with UTF-16 positions).
+  - `data/content.json` was seeded from the local saved texts (version "seed"), and the 52 excerpts are in `public/admin/pool` (13 MB).
+  - The site cookie keeps its old signature format, so logged-in visitors stay in.
+- **Variables still to be set by Gabriel** (Production, Sensitive): `FUNKLAB_ADMIN_PASSWORD` (≥12) and `FUNKLAB_GITHUB_TOKEN` (fine-grained, Contents read/write on FunkLab/funklab). Until then /admin says editing is not set up, and nothing can be saved.
+- **Gate A:**
+  - Staged files listed and scanned: no secrets; the only hit is the stand-in's fake token in tools/mock_github.mjs. No private files. Emails and phones found are only examples and test values.
+  - npm audit: 0 vulnerabilities. node --check passes on all server files.
+- **Gate B:** backup tag `pre-deploy-20261201-0237` on 3668bbf. Live deployment before: funklab-47ysreref.
+- **Gate C (local):**
+  - Parity with cms.py: 74/74 (13 full renders byte for byte, 61 validation cases).
+  - Lock tests: 24/24, both locks, including the old-format site cookie.
+  - End to end against a stand-in GitHub and a test copy (vercel dev): 23/23. Covered:
+    - sign-in and its refusals: 403, 415, 401 slowly, the site password refused
+    - closed files: 404 and 302
+    - save → commit → publish → page; a bad phone gives 422; another site gives 403; too big gives 413
+    - tastes kept by a text save; history; restore, and restore of a fake id refused
+    - music: pick, publish, the published file byte-identical to the excerpt
+    - a forged cookie; logout
+  - Browser:
+    - sign-in, the editor on /site/, in-place edit + Save, Ctrl+S with a section switch
+    - the bar going from "מתעדכן…" to "עודכן ✓"; the panel with history and section checkboxes
+    - the music page: 52 excerpts, an excerpt played to the end, pick + save → "מתעדכן…" → "נשמר ✓", the file byte-identical
+    - console clean under the CSP
+  - The local editor (5181) still works with the shared editor.js.
+  - check_deploy.py on the test copy: 79 PASS + the 4 that exist only live.
+- **Not checked:**
+  - Saving to the real GitHub, which needs Gabriel's token. The stand-in uses the same API calls.
+  - A real screen reader, Lighthouse.
+- **Rollback:** Vercel Instant Rollback to funklab-47ysreref, or `git push origin pre-deploy-20261201-0237:main` (with Gabriel's OK). The editor's content commits come after it, so a rollback would also roll back content saved since. Prefer Instant Rollback.
+
+## 01.12.2026 ~01:36 · redeploy for the password variable · R0 (no change to the served site) · production
+- **Why:** the first password was shorter than 8 characters, which the code refuses as unset (closed). Gabriel set a longer one in Vercel and said "עדכנתי, לעלות".
+- **How:** git push of 3668bbf (the check-script fix and this log). Vercel built funklab-47ysreref (Ready in 9 s).
+- **Other deployments:** two more Production deployments appear at 01:31 and 01:34 (jff3ajx1h, e7oujhbbw). They were not made by me, probably redeploys from the dashboard after the variable was edited.
+- **Checked:**
+  - A wrong password now answers `?e=1`, so the variable is accepted.
+  - `check_deploy.py` → 59/59 PASS (C:\FunClub\_work\deploys\after-deploy-20261201-3668bbf.txt).
+- **Not checked:** login with the real password, which only Gabriel knows.
+- **Rollback:** Instant Rollback to funklab-1jkjcxej6, or `git push origin pre-deploy-20261201-0130:main`.
+
+## 01.12.2026 · new site behind a password + welcome-page fixes · R2 (login, middleware) · production · LIVE (login fixed in the next entry)
 - **Deployed:** commit 22cb72f, by git push. Vercel built funklab-1jkjcxej6-mcontrol-bfc9693a.vercel.app (Ready in 10 s).
 - **After the deploy:** `python tools/check_deploy.py https://funklabtlv.com` → 59/59 PASS (output in C:\FunClub\_work\deploys\after-deploy-20261201-22cb72f.txt).
   - The first run had 1 FAIL: /site/index.html → 308 /site → 307 /site/ → 302 /login. That is safe, since no content is served on the way; the check was too strict. The check was fixed to follow the chain to /login, then rerun.

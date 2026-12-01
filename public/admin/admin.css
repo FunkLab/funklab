@@ -1,0 +1,86 @@
+/* FUNKLAB online editor · the sign-in page and the music page (the editor itself uses editor.css) */
+:root{
+  --night:#0A1230;--night-2:#111B42;--panel:#0D1638;--gold:#D9B45A;--gold-light:#FBEBC0;--cream:#F5EEDF;
+  --soft:rgba(245,238,223,.72);--line:rgba(217,180,90,.35);--ok:#9FE3B0;--err:#FF8A97;
+  --happy:#D9B45A;--hafla:#F4EAD6;--israeli:#AFC0EE;color-scheme:dark
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(70% 40% at 50% 0%,rgba(217,180,90,.12),transparent 70%),var(--night);color:var(--cream);
+  font:16px/1.55 "Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:8px}
+
+/* ---------- sign-in ---------- */
+body.login-page{min-height:100vh;display:grid;place-items:center;padding:24px 16px;
+  background:radial-gradient(60% 50% at 50% 0%,rgba(217,180,90,.14),transparent 70%),var(--night)}
+.card{width:100%;max-width:420px;padding:36px clamp(20px,6vw,34px);border-radius:20px;background:rgba(17,27,66,.82);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line)}
+.card .logo{display:block;width:96px;height:auto;margin:0 auto 16px}
+.card h1{margin:0;text-align:center;font-weight:700;font-size:28px;line-height:1.2}
+.card .lead{margin:10px 0 26px;text-align:center;color:var(--soft)}
+.field{margin-bottom:16px}
+label{display:block;margin:0 0 6px;font-weight:600;font-size:15px}
+input{width:100%;font:inherit;color:var(--cream);background:rgba(245,238,223,.07);border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:13px 14px;min-height:52px}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,180,90,.22)}
+.card button{width:100%;min-height:54px;margin-top:6px;border:0;border-radius:999px;font-weight:600;font-size:17px;line-height:1;color:var(--night);
+  background:linear-gradient(180deg,#F8E3A4,#D9B45A 50%,#B08A32);box-shadow:0 12px 26px -12px rgba(217,180,90,.65)}
+.card button[disabled]{opacity:.6;cursor:default}
+.msg{min-height:1.6em;margin:14px 0 0;color:var(--err);font-size:15px;text-align:center}
+.msg:empty{display:none}
+.back{display:block;margin-top:20px;text-align:center;color:var(--soft);font-size:14px;text-decoration:none}
+.back:hover{color:var(--gold-light)}
+
+/* ---------- the music page ---------- */
+body.tastes-page{padding-bottom:110px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tastes-page header{padding-block:28px 8px}
+.tastes-page .back{display:inline-block;margin:0 0 14px;text-align:start}
+.tastes-page h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.15;color:var(--gold-light)}
+.tastes-page .lead{margin:8px 0 0;max-width:62ch;color:var(--soft)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.slot{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.disc{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--night) 0 6%,var(--c) 7% 52%,#060A1C 53% 56%,transparent 57%),repeating-radial-gradient(circle,#060A1C 0 1.5px,#151E44 1.5px 3px)}
+.slot.on .disc{animation:spin 1.8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.slot h2{margin:0;font-size:20px;line-height:1.2}
+.slot p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.slot .acts{margin-inline-start:auto;display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:rgba(245,238,223,.08);display:grid;place-items:center}
+.icon-btn:hover{background:rgba(245,238,223,.16)}
+.icon-btn svg{width:18px;height:18px}
+.grid{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.grid .card{max-width:none;padding:0;border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(217,180,90,.22)}
+.grid .card.picked{box-shadow:inset 0 0 0 2px var(--gold)}
+.listen{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#060A1C center/cover no-repeat}
+.listen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,10,28,.85))}
+.listen .play{position:absolute;z-index:1;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(180deg,#F8E3A4,#D9B45A 50%,#B08A32);color:var(--night);box-shadow:0 8px 20px -6px rgba(0,0,0,.7)}
+.listen .play svg{width:22px;height:22px}
+.listen .num{position:absolute;z-index:1;bottom:8px;inset-inline-start:10px;font-size:13px;color:var(--cream)}
+.eq{position:absolute;z-index:1;bottom:10px;inset-inline-end:10px;display:none;gap:3px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:var(--gold-light);animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{from{height:3px}to{height:16px}}
+.grid .card.playing .eq{display:flex}
+.picks{display:flex;gap:6px;padding:10px}
+.pick{flex:1;min-height:38px;padding:0 4px;border-radius:999px;border:0;font-size:14px;font-weight:600;background:rgba(245,238,223,.07);
+  box-shadow:inset 0 0 0 1px rgba(245,238,223,.18)}
+.pick:hover{background:rgba(245,238,223,.14)}
+.pick[aria-pressed="true"]{color:var(--night);background:var(--c);box-shadow:none}
+.empty{margin:40px 0;color:var(--soft);text-align:center}
+.bar{position:fixed;z-index:10;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(760px,calc(100vw - 24px));
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:18px;background:rgba(8,13,36,.95);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.85),inset 0 0 0 1px rgba(217,180,90,.5)}
+.status{flex:1 1 220px;margin:0;font-weight:600}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+.status a{color:var(--gold-light)}
+.save{min-height:44px;padding:0 24px;border:0;border-radius:999px;font-weight:600;color:var(--night);background:linear-gradient(180deg,#F8E3A4,#D9B45A 50%,#B08A32)}
+.save[disabled]{opacity:.45;cursor:default}
+@media (max-width:760px){
+  .slots{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.slot.on .disc,.eq i{animation:none}}

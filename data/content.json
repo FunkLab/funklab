@@ -1,0 +1,394 @@
+{
+  "texts": {
+    "cookies.bar": {
+      "en": "We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.",
+      "he": "אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע."
+    },
+    "demo.title": {
+      "en": "Demo for review",
+      "he": "דמו לבדיקה"
+    },
+    "demo.note": {
+      "en": "Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet",
+      "he": "טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים"
+    },
+    "nav.about": {
+      "en": "About",
+      "he": "אודות"
+    },
+    "nav.music": {
+      "en": "Tastes",
+      "he": "טעימות"
+    },
+    "nav.moments": {
+      "en": "On the floor",
+      "he": "על הרחבה"
+    },
+    "nav.contact": {
+      "en": "Contact",
+      "he": "צור קשר"
+    },
+    "hero.eyebrow": {
+      "en": "Dikla & Idan · DJ duo · Tel Aviv",
+      "he": "דקלה ועידן · צמד DJ · תל אביב"
+    },
+    "hero.wordmark": {
+      "en": "FUNKLAB",
+      "he": "FUNKLAB"
+    },
+    "hero.lede": {
+      "en": "Disco, funk & house.",
+      "he": "דיסקו, פאנק והאוס."
+    },
+    "hero.watch": {
+      "en": "Watch",
+      "he": "לצפייה"
+    },
+    "hero.ballHint": {
+      "en": "Tap the ball",
+      "he": "לחצו על הכדור"
+    },
+    "about.kicker": {
+      "en": "About",
+      "he": "אודות"
+    },
+    "about.title": {
+      "en": "Dikla & Idan",
+      "he": "דקלה ועידן"
+    },
+    "about.body": {
+      "en": "Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.",
+      "he": "דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב."
+    },
+    "about.dikla.name": {
+      "en": "Dikla",
+      "he": "דקלה"
+    },
+    "about.dikla.line": {
+      "en": "A short personal line about her style",
+      "he": "שורה אישית קצרה על הסגנון שלה"
+    },
+    "about.idan.name": {
+      "en": "Idan",
+      "he": "עידן"
+    },
+    "about.idan.line": {
+      "en": "A short personal line about his style",
+      "he": "שורה אישית קצרה על הסגנון שלו"
+    },
+    "music.kicker": {
+      "en": "Music",
+      "he": "מוזיקה"
+    },
+    "music.title": {
+      "en": "A",
+      "he": ""
+    },
+    "music.titleAccent": {
+      "en": "taste",
+      "he": "טעימות"
+    },
+    "music.intro": {
+      "en": "Three little tastes of the night.",
+      "he": "שלוש טעימות קטנות מהלילה."
+    },
+    "music.beatHint": {
+      "en": "Tap a record for a taste",
+      "he": "לחצו על תקליט לטעימה"
+    },
+    "music.happy.name": {
+      "en": "Happy",
+      "he": "שמח"
+    },
+    "music.happy.text": {
+      "en": "Clapping, circles and pure joy.",
+      "he": "מחיאות כפיים, מעגלים ושמחה גדולה."
+    },
+    "music.happy.listen": {
+      "en": "Listen to the set",
+      "he": "להאזנה לסט"
+    },
+    "music.hafla.name": {
+      "en": "Hafla",
+      "he": "חפלה"
+    },
+    "music.hafla.text": {
+      "en": "Darbuka, strings and a whole lot of soul.",
+      "he": "דרבוקה, כינורות והמון נשמה."
+    },
+    "music.hafla.listen": {
+      "en": "Listen to the set",
+      "he": "להאזנה לסט"
+    },
+    "music.israeli.name": {
+      "en": "Israeli",
+      "he": "ישראלי"
+    },
+    "music.israeli.text": {
+      "en": "The songs the whole floor sings along to.",
+      "he": "השירים שכל הרחבה שרה ביחד."
+    },
+    "music.israeli.listen": {
+      "en": "Listen to the set",
+      "he": "להאזנה לסט"
+    },
+    "moments.kicker": {
+      "en": "On the floor",
+      "he": "על הרחבה"
+    },
+    "moments.title": {
+      "en": "See it,",
+      "he": "לראות,"
+    },
+    "moments.titleAccent": {
+      "en": "hear it",
+      "he": "לשמוע"
+    },
+    "moments.intro": {
+      "en": "Sound on, with a tap.",
+      "he": "הסאונד נדלק בלחיצה."
+    },
+    "moments.instagram": {
+      "en": "More on Instagram",
+      "he": "עוד באינסטגרם"
+    },
+    "contact.kicker": {
+      "en": "Contact",
+      "he": "צור קשר"
+    },
+    "contact.title": {
+      "en": "Let's have",
+      "he": "בואו נעשה"
+    },
+    "contact.titleAccent": {
+      "en": "fun",
+      "he": "פאן"
+    },
+    "contact.intro": {
+      "en": "Bookings and enquiries.",
+      "he": "הזמנות ופניות."
+    },
+    "contact.whatsapp": {
+      "en": "WhatsApp",
+      "he": "וואטסאפ"
+    },
+    "contact.instagram": {
+      "en": "Instagram",
+      "he": "אינסטגרם"
+    },
+    "form.name": {
+      "en": "Name",
+      "he": "שם"
+    },
+    "form.date": {
+      "en": "Date",
+      "he": "תאריך"
+    },
+    "form.place": {
+      "en": "Place",
+      "he": "מקום"
+    },
+    "form.placeHint": {
+      "en": "Venue or city",
+      "he": "אולם, מקום או עיר"
+    },
+    "form.contact": {
+      "en": "Phone or email",
+      "he": "טלפון או מייל"
+    },
+    "form.details": {
+      "en": "Details",
+      "he": "פרטים"
+    },
+    "form.optional": {
+      "en": "(optional)",
+      "he": "(לא חובה)"
+    },
+    "form.detailsHint": {
+      "en": "Guests, mood, the one song that has to play",
+      "he": "אורחים, אווירה, השיר האחד שחייב להתנגן"
+    },
+    "form.send": {
+      "en": "Send enquiry",
+      "he": "שליחת פנייה"
+    },
+    "form.privacy": {
+      "en": "Your details are used only to get back to you and arrange the event.",
+      "he": "הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע."
+    },
+    "footer.contact": {
+      "en": "Contact",
+      "he": "צור קשר"
+    },
+    "footer.instagram": {
+      "en": "Instagram",
+      "he": "אינסטגרם"
+    },
+    "footer.whatsapp": {
+      "en": "WhatsApp",
+      "he": "וואטסאפ"
+    },
+    "footer.note": {
+      "en": "Dikla & Idan · Disco, funk & house · Tel Aviv · Demo for review",
+      "he": "דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה"
+    },
+    "float.whatsapp": {
+      "en": "WhatsApp",
+      "he": "וואטסאפ"
+    },
+    "party.on": {
+      "en": "The party’s on ✦",
+      "he": "המסיבה התחילה ✦"
+    },
+    "party.off": {
+      "en": "Lights back on",
+      "he": "להדליק את האור"
+    },
+    "a11y.intro": {
+      "en": "We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.",
+      "he": "אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת."
+    },
+    "a11y.standard": {
+      "en": "The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.",
+      "he": "האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש."
+    },
+    "a11y.done1": {
+      "en": "The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.",
+      "he": "אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד."
+    },
+    "a11y.done2": {
+      "en": "Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.",
+      "he": "הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד."
+    },
+    "a11y.done3": {
+      "en": "Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.",
+      "he": "לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות."
+    },
+    "a11y.done4": {
+      "en": "Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.",
+      "he": "הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן."
+    },
+    "a11y.done5": {
+      "en": "Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.",
+      "he": "התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה."
+    },
+    "a11y.done6": {
+      "en": "No sound plays by itself: music and video sound start only when you tap, and stop with another tap.",
+      "he": "שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת."
+    },
+    "a11y.done7": {
+      "en": "Every form field has a clear label, and error messages are announced and say exactly what to fix.",
+      "he": "לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן."
+    },
+    "a11y.done8": {
+      "en": "The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.",
+      "he": "האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון."
+    },
+    "a11y.menu": {
+      "en": "Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.",
+      "he": "בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא."
+    },
+    "a11y.limits": {
+      "en": "Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.",
+      "he": "למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם."
+    },
+    "a11y.venues": {
+      "en": "We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.",
+      "he": "אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם."
+    },
+    "a11y.feedback": {
+      "en": "We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.",
+      "he": "נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם."
+    },
+    "a11y.coordName": {
+      "en": "Name of the accessibility coordinator",
+      "he": "שם רכז/ת הנגישות"
+    },
+    "a11y.coordPhone": {
+      "en": "Phone number",
+      "he": "מספר טלפון"
+    },
+    "a11y.coordEmail": {
+      "en": "Email address",
+      "he": "כתובת דוא״ל"
+    },
+    "a11y.date": {
+      "en": "This statement was last updated on 30 November 2026.",
+      "he": "ההצהרה עודכנה בתאריך 30.11.2026."
+    },
+    "privacy.intro": {
+      "en": "FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.",
+      "he": "ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה."
+    },
+    "privacy.device": {
+      "en": "The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.",
+      "he": "האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו."
+    },
+    "privacy.catEssential": {
+      "en": "Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.",
+      "he": "חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך."
+    },
+    "privacy.catStats": {
+      "en": "Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.",
+      "he": "סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+    },
+    "privacy.catMarketing": {
+      "en": "Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.",
+      "he": "שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+    },
+    "privacy.choice": {
+      "en": "Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.",
+      "he": "הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות."
+    },
+    "privacy.fonts": {
+      "en": "The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.",
+      "he": "הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל."
+    },
+    "privacy.links": {
+      "en": "Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.",
+      "he": "קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים."
+    },
+    "privacy.form": {
+      "en": "When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.",
+      "he": "כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם."
+    },
+    "privacy.rights": {
+      "en": "You may ask to see the information we hold about you, and to correct or delete it.",
+      "he": "אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו."
+    },
+    "privacy.email": {
+      "en": "Email address",
+      "he": "כתובת דוא״ל"
+    },
+    "privacy.date": {
+      "en": "Last updated on 30 November 2026.",
+      "he": "המדיניות עודכנה בתאריך 30.11.2026."
+    }
+  },
+  "links": {
+    "whatsapp": "",
+    "instagram": "funklab_tlv",
+    "instagram-dikla": "diklates",
+    "instagram-idan": "idanter",
+    "set-happy": "",
+    "set-hafla": "",
+    "set-israeli": ""
+  },
+  "meta": {
+    "title": "FUNKLAB",
+    "description": "FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv."
+  },
+  "tastes": {
+    "happy": "t34",
+    "hafla": "t29",
+    "israeli": "t20"
+  },
+  "sections": {
+    "hero": true,
+    "about": true,
+    "music": true,
+    "moments": true,
+    "contact": true
+  },
+  "version": "seed"
+}

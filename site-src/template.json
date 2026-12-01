@@ -1,0 +1,3918 @@
+{
+ "note": "Made by tools/sync_site.py from funklab-site/src/index.html. Do not edit.",
+ "template": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>FUNKLAB</title>\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"favicon.png?v=ball\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"icon-192.png?v=ball\">\n<link rel=\"apple-touch-icon\" href=\"apple-touch-icon.png?v=ball\">\n<meta name=\"description\" content=\"FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..800;1,300..800&display=swap\" rel=\"stylesheet\">\n<script src=\"js/a11y-early.js\"></script>\n<link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n\n<!-- first stops for the keyboard: skip to the content, the accessibility menu, the cookie choice -->\n<a class=\"skip-link\" href=\"#main\" data-he=\"דילוג לתוכן הראשי\">Skip to main content</a>\n<button class=\"a11y-fab\" id=\"a11y-open\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"a11y-panel\" aria-label=\"Accessibility menu\" data-he-aria=\"תפריט נגישות\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"4\" r=\"2.2\"/><path d=\"M3.7 7.5a1.05 1.05 0 0 1 1.3-.75c2.3.62 4.65.93 7 .93s4.7-.31 7-.93a1.05 1.05 0 1 1 .55 2.03c-1.85.5-3.75.82-5.65.95v3.4l1.95 6.95a1.05 1.05 0 0 1-2.02.57L12 14.9l-1.83 5.75a1.05 1.05 0 0 1-2.02-.57l1.95-6.95v-3.4c-1.9-.13-3.8-.45-5.65-.95a1.05 1.05 0 0 1-.75-1.28z\"/></svg>\n</button>\n<section class=\"cookie-bar\" id=\"cookie-bar\" aria-labelledby=\"cookie-bar-title\" hidden>\n  <div class=\"cookie-in\">\n    <div class=\"cookie-copy\">\n      <p class=\"cookie-title\" id=\"cookie-bar-title\" data-he=\"עוגיות ופרטיות\">Cookies &amp; privacy</p>\n      <p class=\"cookie-text\" data-edit=\"cookies.bar\" data-he=\"אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע.\">We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.</p>\n    </div>\n    <div class=\"cookie-actions\">\n      <button type=\"button\" class=\"cbtn\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n      <button type=\"button\" class=\"cbtn\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      <button type=\"button\" class=\"cbtn link\" data-consent-settings data-he=\"הגדרות\">Settings</button>\n      <button type=\"button\" class=\"cbtn link\" data-open=\"privacy-policy\" data-he=\"מדיניות\">Policy</button>\n    </div>\n  </div>\n</section>\n\n<div class=\"scene-stage\" id=\"scene-stage\" aria-hidden=\"true\">\n  <div class=\"scene on\"><video src=\"media/scene-club.mp4\" poster=\"media/scene-club.jpg\" muted loop playsinline autoplay preload=\"auto\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-duo.mp4\" poster=\"media/scene-duo.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-decks.mp4\" poster=\"media/scene-decks.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-floor.mp4\" poster=\"media/scene-floor.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-red.mp4\" poster=\"media/scene-red.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene-shade\"></div>\n  <div class=\"scene-dust\"></div>\n</div>\n<div class=\"beam-layer\" id=\"beam-layer\" aria-hidden=\"true\"><div class=\"beam\"></div><div class=\"flare\"></div></div>\n\n<div class=\"demo-bar\"><b data-edit=\"demo.title\" data-he=\"דמו לבדיקה\">Demo for review</b> · <span data-edit=\"demo.note\" data-he=\"טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים\">Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet</span></div>\n\n<header class=\"site-head\" id=\"top\">\n  <div class=\"wrap head-in\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold-256.webp\" width=\"256\" height=\"256\" alt=\"FUNKLAB\"></a>\n    <nav class=\"nav\" id=\"nav\" aria-label=\"Main navigation\" data-he-aria=\"ניווט ראשי\">\n      <a href=\"#about\" data-edit=\"nav.about\" data-he=\"אודות\">About</a>\n      <a href=\"#music\" data-edit=\"nav.music\" data-he=\"טעימות\">Tastes</a>\n      <a href=\"#moments\" data-edit=\"nav.moments\" data-he=\"על הרחבה\">On the floor</a>\n      <a href=\"#contact\" data-edit=\"nav.contact\" data-he=\"צור קשר\">Contact</a>\n    </nav>\n    <div class=\"head-tools\">\n      <div class=\"langs\" role=\"group\" aria-label=\"Language · שפה\">\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"he\" lang=\"he\" aria-pressed=\"false\" aria-label=\"עברית\"><span class=\"flag\"><svg viewBox=\"0 0 220 160\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"220\" height=\"160\" fill=\"#fff\"/><rect y=\"15\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><rect y=\"120\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><g fill=\"none\" stroke=\"#0038B8\" stroke-width=\"5.5\"><path d=\"M110 52.5 133.8 93.75H86.2Z\"/><path d=\"M110 107.5 133.8 66.25H86.2Z\"/></g></svg></span></button>\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\"><span class=\"flag\"><svg viewBox=\"0 0 60 30\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><clipPath id=\"uk-s\"><path d=\"M0,0v30h60v-30z\"/></clipPath><clipPath id=\"uk-t\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath><g clip-path=\"url(#uk-s)\"><path d=\"M0,0v30h60v-30z\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#uk-t)\" stroke=\"#C8102E\" stroke-width=\"4\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></g></svg></span></button>\n      </div>\n      <button class=\"mini-ball party-trigger\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party\" data-he-aria=\"להתחיל את המסיבה\"><canvas id=\"mini-ball\"></canvas></button>\n      <button class=\"menu-btn\" id=\"menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"nav\" aria-label=\"Menu\" data-he-aria=\"תפריט\">\n        <canvas id=\"menu-ball\" aria-hidden=\"true\"></canvas>\n      </button>\n    </div>\n  </div>\n</header>\n\n<main id=\"main\" tabindex=\"-1\">\n\n<!-- ========== hero ========== -->\n<section class=\"hero\" data-section=\"hero\" data-scene=\"0\" aria-labelledby=\"hero-title\">\n  <div class=\"wrap hero-grid\">\n    <div class=\"hero-copy\">\n      <p class=\"eyebrow\" data-edit=\"hero.eyebrow\" data-he=\"דקלה ועידן · צמד DJ · תל אביב\">Dikla &amp; Idan · DJ duo · Tel Aviv</p>\n      <h1 class=\"wordmark\" id=\"hero-title\"><span class=\"gold-text\" data-edit=\"hero.wordmark\" data-he=\"FUNKLAB\">FUNKLAB</span></h1>\n      <p class=\"lede\" data-edit=\"hero.lede\" data-he=\"דיסקו, פאנק והאוס.\">Disco, funk &amp; house.</p>\n      <div class=\"ctas\">\n        <a class=\"btn ghost\" href=\"#moments\" data-edit=\"hero.watch\" data-he=\"לצפייה\">Watch</a>\n      </div>\n    </div>\n\n    <div class=\"stage\">\n      <div class=\"glow\" aria-hidden=\"true\"></div>\n      <div class=\"rays\" aria-hidden=\"true\"></div>\n      <div class=\"ball-hang\" id=\"hero-ball-wrap\">\n        <span class=\"chain\" aria-hidden=\"true\"></span>\n        <button class=\"ball-btn party-trigger\" id=\"hero-ball\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party: party lights for a few seconds\" data-he-aria=\"להתחיל את המסיבה: אורות מסיבה לכמה שניות\">\n          <canvas id=\"hero-ball-canvas\"></canvas>\n        </button>\n      </div>\n      <p class=\"ball-hint\" aria-hidden=\"true\" data-edit=\"hero.ballHint\" data-he=\"לחצו על הכדור\">Tap the ball</p>\n      <span class=\"twinkle\" style=\"--x:2%;--y:18%;--d:.2s;--s:16px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:94%;--y:12%;--d:1.4s\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:4%;--y:70%;--d:2.3s;--s:10px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:90%;--y:62%;--d:.9s;--s:14px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:84%;--y:84%;--d:2.8s;--s:9px\" aria-hidden=\"true\"></span>\n    </div>\n  </div>\n</section>\n\n<!-- ========== about ========== -->\n<section class=\"sec about\" id=\"about\" data-section=\"about\" data-scene=\"1\" aria-labelledby=\"about-title\">\n  <div class=\"wrap about-grid\">\n    <div class=\"collage\">\n      <figure class=\"photo main\"><img src=\"media/bar-dance.jpg\" width=\"1400\" height=\"932\" alt=\"Idan and Dikla dancing behind the decks\" data-he-alt=\"עידן ודקלה רוקדים מאחורי העמדה\"></figure>\n      <figure class=\"photo second\"><img src=\"media/day-umbrellas.jpg\" width=\"1124\" height=\"1400\" alt=\"Dikla and Idan waving from the stage\" data-he-alt=\"דקלה ועידן מנופפים מהבמה\"></figure>\n      <div class=\"spin-sticker\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 200 200\">\n          <defs><path id=\"circ\" d=\"M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0\"/></defs>\n          <text font-family=\"Rubik, Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" letter-spacing=\"5.2\" fill=\"currentColor\"><textPath href=\"#circ\">DISCO ✦ FUNK ✦ HOUSE ✦ TLV ✦</textPath></text>\n        </svg>\n        <canvas id=\"sticker-ball\"></canvas>\n      </div>\n    </div>\n    <div class=\"about-copy\">\n      <p class=\"kicker\" data-edit=\"about.kicker\" data-he=\"אודות\">About</p>\n      <h2 id=\"about-title\" data-edit=\"about.title\" data-he=\"דקלה ועידן\">Dikla &amp; Idan</h2>\n      <p class=\"body\" data-edit=\"about.body\" data-he=\"דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב.\">Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.</p>\n      <div class=\"people\">\n        <div class=\"person\">\n          <h3 data-edit=\"about.dikla.name\" data-he=\"דקלה\">Dikla</h3>\n          <a href=\"https://www.instagram.com/diklates/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-dikla\"><bdi data-show=\"instagram-dikla\">@diklates</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.dikla.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלה\">A short personal line about her style</span></p>\n        </div>\n        <div class=\"person\">\n          <h3 data-edit=\"about.idan.name\" data-he=\"עידן\">Idan</h3>\n          <a href=\"https://www.instagram.com/idanter/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-idan\"><bdi data-show=\"instagram-idan\">@idanter</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.idan.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלו\">A short personal line about his style</span></p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n\n<!-- ========== music ========== -->\n<section class=\"sec music\" id=\"music\" data-section=\"music\" data-scene=\"2\" aria-labelledby=\"music-title\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"music.kicker\" data-he=\"מוזיקה\">Music</p>\n      <h2 id=\"music-title\"><span data-edit=\"music.title\" data-he=\"\">A</span> <span class=\"gold-text\" data-edit=\"music.titleAccent\" data-he=\"טעימות\">taste</span></h2>\n      <p class=\"intro\" data-edit=\"music.intro\" data-he=\"שלוש טעימות קטנות מהלילה.\">Three little tastes of the night.</p>\n      <p class=\"beat-hint\" data-edit=\"music.beatHint\" data-he=\"לחצו על תקליט לטעימה\">Tap a record for a taste</p>\n    </div>\n    <div class=\"records\">\n      <article class=\"record r-happy\">\n        <button class=\"deck\" type=\"button\" data-beat=\"happy\" aria-pressed=\"false\" aria-label=\"Play a short happy piece\" data-he-aria=\"לנגן קטע שמח קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.happy.name\" data-he=\"שמח\">Happy</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.happy.name\" data-he=\"שמח\">Happy</h3>\n        <p data-edit=\"music.happy.text\" data-he=\"מחיאות כפיים, מעגלים ושמחה גדולה.\">Clapping, circles and pure joy.</p>\n        <span class=\"todo\" data-set-todo=\"happy\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"happy\" data-edit=\"music.happy.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-hafla\">\n        <button class=\"deck\" type=\"button\" data-beat=\"hafla\" aria-pressed=\"false\" aria-label=\"Play a short hafla piece\" data-he-aria=\"לנגן קטע חפלה קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.hafla.name\" data-he=\"חפלה\">Hafla</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.hafla.name\" data-he=\"חפלה\">Hafla</h3>\n        <p data-edit=\"music.hafla.text\" data-he=\"דרבוקה, כינורות והמון נשמה.\">Darbuka, strings and a whole lot of soul.</p>\n        <span class=\"todo\" data-set-todo=\"hafla\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"hafla\" data-edit=\"music.hafla.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-israeli\">\n        <button class=\"deck\" type=\"button\" data-beat=\"israeli\" aria-pressed=\"false\" aria-label=\"Play a short Israeli piece\" data-he-aria=\"לנגן קטע ישראלי קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</h3>\n        <p data-edit=\"music.israeli.text\" data-he=\"השירים שכל הרחבה שרה ביחד.\">The songs the whole floor sings along to.</p>\n        <span class=\"todo\" data-set-todo=\"israeli\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"israeli\" data-edit=\"music.israeli.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n    </div>\n  </div>\n</section>\n\n<!-- ========== on the floor ========== -->\n<section class=\"sec\" id=\"moments\" data-section=\"moments\" data-scene=\"3\" aria-labelledby=\"moments-title\">\n  <div class=\"wrap sec-head\">\n    <p class=\"kicker\" data-edit=\"moments.kicker\" data-he=\"על הרחבה\">On the floor</p>\n    <h2 id=\"moments-title\"><span data-edit=\"moments.title\" data-he=\"לראות,\">See it,</span> <span class=\"gold-text\" data-edit=\"moments.titleAccent\" data-he=\"לשמוע\">hear it</span></h2>\n    <p class=\"intro\" data-edit=\"moments.intro\" data-he=\"הסאונד נדלק בלחיצה.\">Sound on, with a tap.</p>\n  </div>\n  <div class=\"reel-scroll\">\n    <ul class=\"reel-row\">\n      <li class=\"clip\"><video src=\"media/reel-duo-pink.mp4\" poster=\"media/reel-duo-pink.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan at the decks, a full dance floor\" data-he-aria=\"דקלה ועידן על העמדה, רחבה מלאה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-ball.mp4\" poster=\"media/reel-ball.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A dance floor under a disco ball\" data-he-aria=\"רחבת ריקודים מתחת לכדור דיסקו\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-hands.mp4\" poster=\"media/reel-hands.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A crowd with hands in the air\" data-he-aria=\"קהל עם ידיים באוויר\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-duo-night.mp4\" poster=\"media/reel-duo-night.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan behind the decks at night\" data-he-aria=\"דקלה ועידן מאחורי העמדה בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-rooftop.mp4\" poster=\"media/reel-rooftop.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A rooftop at night with spots of light\" data-he-aria=\"גג בלילה עם נקודות אור\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-desert.mp4\" poster=\"media/reel-desert.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"An outdoor dance floor at night\" data-he-aria=\"רחבת ריקודים בחוץ בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n    </ul>\n  </div>\n  <div class=\"wrap\">\n    <div class=\"gallery\">\n      <figure class=\"g g1\"><img src=\"media/night-garden.jpg\" alt=\"A garden dance floor at night, the crowd dancing in front of the decks\" data-he-alt=\"רחבה בגינה בלילה, הקהל רוקד מול העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g2\"><img src=\"media/red-booth.jpg\" alt=\"Dikla and Idan at the decks in red light\" data-he-alt=\"דקלה ועידן על העמדה באור אדום\" loading=\"lazy\"></figure>\n      <figure class=\"g g3\"><img src=\"media/sunflowers.jpg\" alt=\"Dikla and Idan in white behind the decks\" data-he-alt=\"דקלה ועידן בלבן מאחורי העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g4\"><img src=\"media/disco-ball-rooftop.jpg\" alt=\"A disco ball, with Dikla and Idan playing on a rooftop behind it\" data-he-alt=\"כדור דיסקו, ומאחוריו דקלה ועידן מנגנים על גג\" loading=\"lazy\"></figure>\n      <a class=\"g-insta\" href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n        <strong data-edit=\"moments.instagram\" data-he=\"עוד באינסטגרם\">More on Instagram</strong>\n        <span><bdi data-show=\"instagram\">@funklab_tlv</bdi></span>\n      </a>\n    </div>\n  </div>\n</section>\n\n<!-- ========== contact ========== -->\n<section class=\"sec contact\" id=\"contact\" data-section=\"contact\" data-scene=\"4\" aria-labelledby=\"contact-title\">\n  <div class=\"wrap contact-grid\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"contact.kicker\" data-he=\"צור קשר\">Contact</p>\n      <h2 id=\"contact-title\"><span data-edit=\"contact.title\" data-he=\"בואו נעשה\">Let's have</span> <span class=\"gold-text\" data-edit=\"contact.titleAccent\" data-he=\"פאן\">fun</span></h2>\n      <p class=\"intro\" data-edit=\"contact.intro\" data-he=\"הזמנות ופניות.\">Bookings and enquiries.</p>\n      <div class=\"direct\">\n        <a href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg></span>\n          <span><span data-edit=\"contact.whatsapp\" data-he=\"וואטסאפ\">WhatsApp</span><small data-show=\"whatsapp-number\" data-he=\"✎ המספר יתווסף\">✎ Number to be added</small></span>\n        </a>\n        <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg></span>\n          <span><span data-edit=\"contact.instagram\" data-he=\"אינסטגרם\">Instagram</span><small><bdi data-show=\"instagram\">@funklab_tlv</bdi></small></span>\n        </a>\n      </div>\n    </div>\n\n    <form class=\"card\" id=\"lead-form\" novalidate>\n      <div class=\"fields\">\n        <div class=\"field full\">\n          <label for=\"f-names\" data-edit=\"form.name\" data-he=\"שם\">Name</label>\n          <input id=\"f-names\" name=\"names\" autocomplete=\"name\" required>\n          <span class=\"field-err\" id=\"err-names\" data-he=\"נא למלא שם\" hidden>Please enter your name</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-date\" data-edit=\"form.date\" data-he=\"תאריך\">Date</label>\n          <input id=\"f-date\" name=\"date\" type=\"date\" required>\n          <span class=\"field-err\" id=\"err-date\" data-he=\"נא לבחור תאריך\" hidden>Please choose a date</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-place\" data-edit=\"form.place\" data-he=\"מקום\">Place</label>\n          <input id=\"f-place\" name=\"place\" data-edit-ph=\"form.placeHint\" placeholder=\"Venue or city\" data-he-ph=\"אולם, מקום או עיר\" required>\n          <span class=\"field-err\" id=\"err-place\" data-he=\"נא למלא מקום או עיר\" hidden>Please enter the venue or city</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-contact\" data-edit=\"form.contact\" data-he=\"טלפון או מייל\">Phone or email</label>\n          <input id=\"f-contact\" name=\"contact\" autocomplete=\"tel\" required>\n          <span class=\"field-err\" id=\"err-contact\" data-he=\"נא למלא טלפון או דוא״ל\" hidden>Please enter a phone number or email</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-msg\"><span data-edit=\"form.details\" data-he=\"פרטים\">Details</span> <span class=\"opt\" data-edit=\"form.optional\" data-he=\"(לא חובה)\">(optional)</span></label>\n          <textarea id=\"f-msg\" name=\"msg\" data-edit-ph=\"form.detailsHint\" placeholder=\"Guests, mood, the one song that has to play\" data-he-ph=\"אורחים, אווירה, השיר האחד שחייב להתנגן\"></textarea>\n        </div>\n      </div>\n      <button class=\"btn gold\" type=\"submit\" data-edit=\"form.send\" data-edit-panel data-he=\"שליחת פנייה\">Send enquiry</button>\n      <p class=\"form-msg\" id=\"form-msg\" role=\"status\" aria-live=\"polite\" hidden></p>\n      <p class=\"form-note\"><span data-edit=\"form.privacy\" data-he=\"הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע.\">Your details are used only to get back to you and arrange the event.</span> <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות הפרטיות\">Privacy policy</button></p>\n    </form>\n  </div>\n</section>\n\n</main>\n\n<footer>\n  <div class=\"wrap foot\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold.webp\" width=\"625\" height=\"625\" alt=\"FUNKLAB\" loading=\"lazy\"></a>\n    <div class=\"foot-links\">\n      <a href=\"#contact\" data-edit=\"footer.contact\" data-he=\"צור קשר\">Contact</a>\n      <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\" data-edit=\"footer.instagram\" data-he=\"אינסטגרם\">Instagram</a>\n      <a href=\"#\" data-link=\"whatsapp\" data-edit=\"footer.whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" data-he=\"וואטסאפ\">WhatsApp</a>\n    </div>\n    <small data-edit=\"footer.note\" data-he=\"דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה\">Dikla &amp; Idan · Disco, funk &amp; house · Tel Aviv · Demo for review</small>\n    <div class=\"foot-legal\">\n      <button type=\"button\" class=\"foot-btn\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</button>\n      <button type=\"button\" class=\"foot-btn\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button>\n    </div>\n  </div>\n</footer>\n\n<a class=\"wa\" href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" aria-label=\"WhatsApp\" data-he-aria=\"וואטסאפ\">\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg>\n  <span class=\"wa-txt\" data-edit=\"float.whatsapp\" data-edit-panel data-he=\"וואטסאפ\">WhatsApp</span>\n</a>\n\n<!-- party layer -->\n<div class=\"party-layer\" id=\"party\">\n  <div class=\"party-dim\" aria-hidden=\"true\"></div>\n  <canvas id=\"party-lights\" aria-hidden=\"true\"></canvas>\n  <div class=\"party-ball-wrap\" id=\"party-ball-wrap\" aria-hidden=\"true\"><span class=\"chain\"></span><canvas id=\"party-ball\"></canvas></div>\n  <p class=\"party-msg\" id=\"party-msg\"><span data-edit=\"party.on\" data-edit-panel data-he=\"המסיבה התחילה ✦\">The party’s on ✦</span> <button type=\"button\" id=\"party-off\" data-edit=\"party.off\" data-edit-panel data-he=\"להדליק את האור\">Lights back on</button></p>\n</div>\n\n<div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n<!-- for screen readers: what \"opens in a new tab\" says, and a place for short announcements -->\n<span class=\"sr-only\" id=\"sr-newtab\" data-he=\"(נפתח בלשונית חדשה)\">(opens in a new tab)</span>\n<div class=\"sr-only\" id=\"sr-live\" role=\"status\" aria-live=\"polite\"></div>\n\n<!-- ========== accessibility menu (js/a11y.js) ========== -->\n<dialog class=\"a11y-panel\" id=\"a11y-panel\" aria-labelledby=\"ap-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"ap-title\" data-he=\"תפריט נגישות\">Accessibility menu</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <div class=\"a11y-size\" role=\"group\" aria-labelledby=\"ap-size\">\n        <span class=\"lbl\" id=\"ap-size\" data-he=\"גודל טקסט\">Text size</span>\n        <button type=\"button\" data-size=\"-1\" aria-label=\"Smaller text\" data-he-aria=\"הקטנת טקסט\">A−</button>\n        <output id=\"a11y-size-val\" aria-live=\"off\">100%</output>\n        <button type=\"button\" data-size=\"1\" aria-label=\"Larger text\" data-he-aria=\"הגדלת טקסט\">A+</button>\n      </div>\n      <div class=\"a11y-grid\">\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"contrast\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/></svg><span data-he=\"ניגודיות גבוהה\">High contrast</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"light\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg><span data-he=\"רקע בהיר\">Light background</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"gray\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z\"/><path d=\"M12 9.5V20\" /></svg><span data-he=\"גווני אפור\">Greyscale</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"links\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg><span data-he=\"הדגשת קישורים\">Highlight links</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"headings\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 4v16M17 4v16M6 12h11\"/></svg><span data-he=\"הדגשת כותרות\">Highlight headings</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"font\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 19L8.5 5 14 19M5.2 14h6.6\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><path d=\"M21 13v6\"/></svg><span data-he=\"גופן קריא\">Readable font</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"spacing\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 6h8M8 12h8M8 18h8M4 4v16M20 4v16\"/></svg><span data-he=\"ריווח טקסט\">Text spacing</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"still\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6M14 9v6\"/></svg><span data-he=\"עצירת אנימציות\">Stop animation</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"cursor\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 3l14 7.5-6 1.6 3.6 7-3 1.5-3.6-7.1L5 17.5z\"/></svg><span data-he=\"סמן גדול\">Big pointer</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"guide\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"1.5\"/><path d=\"M3 5h18M3 19h18\"/></svg><span data-he=\"סרגל קריאה\">Reading guide</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"focus\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"8.5\" y=\"8.5\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg><span data-he=\"הדגשת מיקוד\">Strong focus</span></button>\n      </div>\n      <div class=\"a11y-foot\">\n        <button type=\"button\" data-a11y-reset data-he=\"איפוס הגדרות\">Reset settings</button>\n        <button type=\"button\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      </div>\n      <p class=\"a11y-note\" data-he=\"ההגדרות נשמרות במכשיר הזה לביקור הבא.\">Your settings are kept on this device for your next visit.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== accessibility statement (Regulation 35, IS 5568) ========== -->\n<dialog class=\"doc-dlg\" id=\"a11y-statement\" aria-labelledby=\"st-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"st-title\" data-he=\"הצהרת נגישות\">Accessibility statement</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"a11y.intro\" data-he=\"אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת.\">We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.</p>\n      <h3 data-he=\"התקן שלפיו נבנה האתר\">The standard this site follows</h3>\n      <p data-edit=\"a11y.standard\" data-he=\"האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש.\">The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.</p>\n      <h3 data-he=\"מה עשינו כדי שהאתר יהיה נגיש\">What we have done</h3>\n      <ul>\n        <li data-edit=\"a11y.done1\" data-he=\"אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד.\">The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.</li>\n        <li data-edit=\"a11y.done2\" data-he=\"הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד.\">Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.</li>\n        <li data-edit=\"a11y.done3\" data-he=\"לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות.\">Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.</li>\n        <li data-edit=\"a11y.done4\" data-he=\"הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן.\">Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.</li>\n        <li data-edit=\"a11y.done5\" data-he=\"התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה.\">Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.</li>\n        <li data-edit=\"a11y.done6\" data-he=\"שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת.\">No sound plays by itself: music and video sound start only when you tap, and stop with another tap.</li>\n        <li data-edit=\"a11y.done7\" data-he=\"לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן.\">Every form field has a clear label, and error messages are announced and say exactly what to fix.</li>\n        <li data-edit=\"a11y.done8\" data-he=\"האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון.\">The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.</li>\n      </ul>\n      <h3 data-he=\"תפריט הנגישות\">The accessibility menu</h3>\n      <p data-edit=\"a11y.menu\" data-he=\"בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא.\">Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.</p>\n      <h3 data-he=\"מה עדיין לא מושלם\">What is not perfect yet</h3>\n      <p data-edit=\"a11y.limits\" data-he=\"למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם.\">Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.</p>\n      <h3 data-he=\"נגישות באירועים\">Accessibility at events</h3>\n      <p data-edit=\"a11y.venues\" data-he=\"אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם.\">We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.</p>\n      <h3 data-he=\"פנייה לרכז/ת הנגישות\">Contact our accessibility coordinator</h3>\n      <p data-edit=\"a11y.feedback\" data-he=\"נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם.\">We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"שם:\">Name:</span><span class=\"todo\" data-edit=\"a11y.coordName\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"שם רכז/ת הנגישות\">Name of the accessibility coordinator</span></p>\n        <p><span class=\"k\" data-he=\"טלפון:\">Phone:</span><bdi class=\"todo\" data-edit=\"a11y.coordPhone\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"מספר טלפון\">Phone number</bdi></p>\n        <p><span class=\"k\" data-he=\"דוא״ל:\">Email:</span><bdi class=\"todo\" data-edit=\"a11y.coordEmail\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"a11y.date\" data-he=\"ההצהרה עודכנה בתאריך 30.11.2026.\">This statement was last updated on 30 November 2026.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== privacy and cookie policy ========== -->\n<dialog class=\"doc-dlg\" id=\"privacy-policy\" aria-labelledby=\"pp-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"pp-title\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"privacy.intro\" data-he=\"ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה.\">FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.</p>\n      <h3 data-he=\"מה נשמר במכשיר שלכם\">What is kept on your device</h3>\n      <p data-edit=\"privacy.device\" data-he=\"האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו.\">The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.</p>\n      <h3 data-he=\"סוגי העוגיות\">Types of cookies</h3>\n      <ul>\n        <li data-edit=\"privacy.catEssential\" data-he=\"חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך.\">Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.</li>\n        <li data-edit=\"privacy.catStats\" data-he=\"סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.</li>\n        <li data-edit=\"privacy.catMarketing\" data-he=\"שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.</li>\n      </ul>\n      <p data-edit=\"privacy.choice\" data-he=\"הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות.\">Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.</p>\n      <h3 data-he=\"שירותים חיצוניים\">Outside services</h3>\n      <p data-edit=\"privacy.fonts\" data-he=\"הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל.\">The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.</p>\n      <p data-edit=\"privacy.links\" data-he=\"קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים.\">Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.</p>\n      <h3 data-he=\"פרטים שנשלחים בטופס\">Details you send in the form</h3>\n      <p data-edit=\"privacy.form\" data-he=\"כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם.\">When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.</p>\n      <h3 data-he=\"הזכויות שלכם\">Your rights</h3>\n      <p data-edit=\"privacy.rights\" data-he=\"אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו.\">You may ask to see the information we hold about you, and to correct or delete it.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"לפניות בנושא פרטיות:\">Privacy questions:</span><bdi class=\"todo\" data-edit=\"privacy.email\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"privacy.date\" data-he=\"המדיניות עודכנה בתאריך 30.11.2026.\">Last updated on 30 November 2026.</p>\n      <div class=\"dlg-actions\"><button type=\"button\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button></div>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== cookie settings (js/consent.js) ========== -->\n<dialog class=\"doc-dlg\" id=\"cookie-settings\" aria-labelledby=\"cs-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"cs-title\" data-he=\"הגדרות עוגיות\">Cookie settings</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-he=\"בחרו אילו עוגיות להפעיל. אפשר לשנות את הבחירה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד.\">Choose which cookies to allow. You can change this at any time from “Cookie settings” at the bottom of the page.</p>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-nec-t\" data-he=\"חיוניות\">Essential</h3><p id=\"cc-nec-d\" data-he=\"זוכרות את השפה, את הגדרות הנגישות ואת הבחירה הזו. בלעדיהן האתר לא יעבוד כמו שצריך.\">Remember your language, your accessibility settings and this choice. The site cannot work properly without them.</p></div>\n        <span class=\"cc-always\" data-he=\"תמיד פעילות\">Always on</span>\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-stats-t\" data-he=\"סטטיסטיקה\">Statistics</h3><p id=\"cc-stats-d\" data-he=\"עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע לא בשימוש.\">Help us understand how the site is used, without identifying you. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-stats\" role=\"switch\" aria-labelledby=\"cc-stats-t\" aria-describedby=\"cc-stats-d\">\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-mkt-t\" data-he=\"שיווק\">Marketing</h3><p id=\"cc-mkt-d\" data-he=\"מאפשרות להציג פרסומות שמתאימות לכם. כרגע לא בשימוש.\">Allow ads that suit your interests. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-marketing\" role=\"switch\" aria-labelledby=\"cc-mkt-t\" aria-describedby=\"cc-mkt-d\">\n      </div>\n      <div class=\"dlg-actions\">\n        <button type=\"button\" data-consent-save data-he=\"שמירת הבחירה\">Save my choice</button>\n        <button type=\"button\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n        <button type=\"button\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      </div>\n      <p class=\"meta\"><button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"למדיניות הפרטיות והעוגיות המלאה\">Read the full privacy and cookie policy</button></p>\n    </div>\n  </div>\n</dialog>\n\n<script src=\"js/ball.js\"></script>\n<script src=\"js/tastes.js\"></script>\n<script src=\"js/site.js\"></script>\n<script src=\"js/a11y.js\"></script>\n<script src=\"js/consent.js\"></script>\n</body>\n</html>\n",
+ "found": [
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "skip-link"
+    ],
+    [
+     "href",
+     "#main"
+    ],
+    [
+     "data-he",
+     "דילוג לתוכן הראשי"
+    ]
+   ],
+   "start": 950,
+   "open_end": 1012,
+   "inner": [
+    1012,
+    1032
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "cookie-text"
+    ],
+    [
+     "data-edit",
+     "cookies.bar"
+    ],
+    [
+     "data-he",
+     "אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע."
+    ]
+   ],
+   "start": 1844,
+   "open_end": 2049,
+   "inner": [
+    2049,
+    2246
+   ]
+  },
+  {
+   "tag": "b",
+   "attrs": [
+    [
+     "data-edit",
+     "demo.title"
+    ],
+    [
+     "data-he",
+     "דמו לבדיקה"
+    ]
+   ],
+   "start": 3726,
+   "open_end": 3773,
+   "inner": [
+    3773,
+    3788
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "demo.note"
+    ],
+    [
+     "data-he",
+     "טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים"
+    ]
+   ],
+   "start": 3795,
+   "open_end": 3892,
+   "inner": [
+    3892,
+    3976
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "logo"
+    ],
+    [
+     "href",
+     "#top"
+    ],
+    [
+     "aria-label",
+     "FUNKLAB, back to top"
+    ],
+    [
+     "data-he-aria",
+     "FUNKLAB, חזרה למעלה"
+    ]
+   ],
+   "start": 4060,
+   "open_end": 4157,
+   "inner": [
+    4157,
+    4232
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#about"
+    ],
+    [
+     "data-edit",
+     "nav.about"
+    ],
+    [
+     "data-he",
+     "אודות"
+    ]
+   ],
+   "start": 4329,
+   "open_end": 4384,
+   "inner": [
+    4384,
+    4389
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#music"
+    ],
+    [
+     "data-edit",
+     "nav.music"
+    ],
+    [
+     "data-he",
+     "טעימות"
+    ]
+   ],
+   "start": 4400,
+   "open_end": 4456,
+   "inner": [
+    4456,
+    4462
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#moments"
+    ],
+    [
+     "data-edit",
+     "nav.moments"
+    ],
+    [
+     "data-he",
+     "על הרחבה"
+    ]
+   ],
+   "start": 4473,
+   "open_end": 4535,
+   "inner": [
+    4535,
+    4547
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#contact"
+    ],
+    [
+     "data-edit",
+     "nav.contact"
+    ],
+    [
+     "data-he",
+     "צור קשר"
+    ]
+   ],
+   "start": 4558,
+   "open_end": 4619,
+   "inner": [
+    4619,
+    4626
+   ]
+  },
+  {
+   "tag": "section",
+   "attrs": [
+    [
+     "class",
+     "hero"
+    ],
+    [
+     "data-section",
+     "hero"
+    ],
+    [
+     "data-scene",
+     "0"
+    ],
+    [
+     "aria-labelledby",
+     "hero-title"
+    ]
+   ],
+   "start": 6494,
+   "open_end": 6580,
+   "inner": [
+    6580,
+    8278
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "eyebrow"
+    ],
+    [
+     "data-edit",
+     "hero.eyebrow"
+    ],
+    [
+     "data-he",
+     "דקלה ועידן · צמד DJ · תל אביב"
+    ]
+   ],
+   "start": 6646,
+   "open_end": 6730,
+   "inner": [
+    6730,
+    6766
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "gold-text"
+    ],
+    [
+     "data-edit",
+     "hero.wordmark"
+    ],
+    [
+     "data-he",
+     "FUNKLAB"
+    ]
+   ],
+   "start": 6814,
+   "open_end": 6882,
+   "inner": [
+    6882,
+    6889
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "lede"
+    ],
+    [
+     "data-edit",
+     "hero.lede"
+    ],
+    [
+     "data-he",
+     "דיסקו, פאנק והאוס."
+    ]
+   ],
+   "start": 6908,
+   "open_end": 6975,
+   "inner": [
+    6975,
+    6999
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "btn ghost"
+    ],
+    [
+     "href",
+     "#moments"
+    ],
+    [
+     "data-edit",
+     "hero.watch"
+    ],
+    [
+     "data-he",
+     "לצפייה"
+    ]
+   ],
+   "start": 7037,
+   "open_end": 7114,
+   "inner": [
+    7114,
+    7119
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "ball-hint"
+    ],
+    [
+     "aria-hidden",
+     "true"
+    ],
+    [
+     "data-edit",
+     "hero.ballHint"
+    ],
+    [
+     "data-he",
+     "לחצו על הכדור"
+    ]
+   ],
+   "start": 7680,
+   "open_end": 7770,
+   "inner": [
+    7770,
+    7782
+   ]
+  },
+  {
+   "tag": "section",
+   "attrs": [
+    [
+     "class",
+     "sec about"
+    ],
+    [
+     "id",
+     "about"
+    ],
+    [
+     "data-section",
+     "about"
+    ],
+    [
+     "data-scene",
+     "1"
+    ],
+    [
+     "aria-labelledby",
+     "about-title"
+    ]
+   ],
+   "start": 8327,
+   "open_end": 8431,
+   "inner": [
+    8431,
+    10768
+   ]
+  },
+  {
+   "tag": "textpath",
+   "attrs": [
+    [
+     "href",
+     "#circ"
+    ]
+   ],
+   "start": 9187,
+   "open_end": 9210,
+   "inner": [
+    9210,
+    9238
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "kicker"
+    ],
+    [
+     "data-edit",
+     "about.kicker"
+    ],
+    [
+     "data-he",
+     "אודות"
+    ]
+   ],
+   "start": 9375,
+   "open_end": 9434,
+   "inner": [
+    9434,
+    9439
+   ]
+  },
+  {
+   "tag": "h2",
+   "attrs": [
+    [
+     "id",
+     "about-title"
+    ],
+    [
+     "data-edit",
+     "about.title"
+    ],
+    [
+     "data-he",
+     "דקלה ועידן"
+    ]
+   ],
+   "start": 9450,
+   "open_end": 9516,
+   "inner": [
+    9516,
+    9532
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "body"
+    ],
+    [
+     "data-edit",
+     "about.body"
+    ],
+    [
+     "data-he",
+     "דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב."
+    ]
+   ],
+   "start": 9544,
+   "open_end": 9673,
+   "inner": [
+    9673,
+    9762
+   ]
+  },
+  {
+   "tag": "h3",
+   "attrs": [
+    [
+     "data-edit",
+     "about.dikla.name"
+    ],
+    [
+     "data-he",
+     "דקלה"
+    ]
+   ],
+   "start": 9833,
+   "open_end": 9881,
+   "inner": [
+    9881,
+    9886
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "https://www.instagram.com/diklates/"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-link",
+     "instagram-dikla"
+    ]
+   ],
+   "start": 9902,
+   "open_end": 10007,
+   "inner": [
+    10007,
+    10055
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "data-show",
+     "instagram-dikla"
+    ]
+   ],
+   "start": 10007,
+   "open_end": 10040,
+   "inner": [
+    10040,
+    10049
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "about.dikla.line"
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "שורה אישית קצרה על הסגנון שלה"
+    ]
+   ],
+   "start": 10073,
+   "open_end": 10204,
+   "inner": [
+    10204,
+    10241
+   ]
+  },
+  {
+   "tag": "h3",
+   "attrs": [
+    [
+     "data-edit",
+     "about.idan.name"
+    ],
+    [
+     "data-he",
+     "עידן"
+    ]
+   ],
+   "start": 10307,
+   "open_end": 10354,
+   "inner": [
+    10354,
+    10358
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "https://www.instagram.com/idanter/"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-link",
+     "instagram-idan"
+    ]
+   ],
+   "start": 10374,
+   "open_end": 10477,
+   "inner": [
+    10477,
+    10523
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "data-show",
+     "instagram-idan"
+    ]
+   ],
+   "start": 10477,
+   "open_end": 10509,
+   "inner": [
+    10509,
+    10517
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "about.idan.line"
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "שורה אישית קצרה על הסגנון שלו"
+    ]
+   ],
+   "start": 10541,
+   "open_end": 10671,
+   "inner": [
+    10671,
+    10708
+   ]
+  },
+  {
+   "tag": "section",
+   "attrs": [
+    [
+     "class",
+     "sec music"
+    ],
+    [
+     "id",
+     "music"
+    ],
+    [
+     "data-section",
+     "music"
+    ],
+    [
+     "data-scene",
+     "2"
+    ],
+    [
+     "aria-labelledby",
+     "music-title"
+    ]
+   ],
+   "start": 10817,
+   "open_end": 10921,
+   "inner": [
+    10921,
+    14248
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "kicker"
+    ],
+    [
+     "data-edit",
+     "music.kicker"
+    ],
+    [
+     "data-he",
+     "מוזיקה"
+    ]
+   ],
+   "start": 10976,
+   "open_end": 11036,
+   "inner": [
+    11036,
+    11041
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "music.title"
+    ],
+    [
+     "data-he",
+     ""
+    ]
+   ],
+   "start": 11073,
+   "open_end": 11114,
+   "inner": [
+    11114,
+    11115
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "gold-text"
+    ],
+    [
+     "data-edit",
+     "music.titleAccent"
+    ],
+    [
+     "data-he",
+     "טעימות"
+    ]
+   ],
+   "start": 11123,
+   "open_end": 11194,
+   "inner": [
+    11194,
+    11199
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "intro"
+    ],
+    [
+     "data-edit",
+     "music.intro"
+    ],
+    [
+     "data-he",
+     "שלוש טעימות קטנות מהלילה."
+    ]
+   ],
+   "start": 11218,
+   "open_end": 11295,
+   "inner": [
+    11295,
+    11328
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "beat-hint"
+    ],
+    [
+     "data-edit",
+     "music.beatHint"
+    ],
+    [
+     "data-he",
+     "לחצו על תקליט לטעימה"
+    ]
+   ],
+   "start": 11339,
+   "open_end": 11418,
+   "inner": [
+    11418,
+    11442
+   ]
+  },
+  {
+   "tag": "button",
+   "attrs": [
+    [
+     "class",
+     "deck"
+    ],
+    [
+     "type",
+     "button"
+    ],
+    [
+     "data-beat",
+     "happy"
+    ],
+    [
+     "aria-pressed",
+     "false"
+    ],
+    [
+     "aria-label",
+     "Play a short happy piece"
+    ],
+    [
+     "data-he-aria",
+     "לנגן קטע שמח קצר"
+    ]
+   ],
+   "start": 11531,
+   "open_end": 11675,
+   "inner": [
+    11675,
+    11891
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-mirror",
+     "music.happy.name"
+    ],
+    [
+     "data-he",
+     "שמח"
+    ]
+   ],
+   "start": 11749,
+   "open_end": 11800,
+   "inner": [
+    11800,
+    11805
+   ]
+  },
+  {
+   "tag": "h3",
+   "attrs": [
+    [
+     "data-edit",
+     "music.happy.name"
+    ],
+    [
+     "data-he",
+     "שמח"
+    ]
+   ],
+   "start": 11909,
+   "open_end": 11956,
+   "inner": [
+    11956,
+    11961
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "music.happy.text"
+    ],
+    [
+     "data-he",
+     "מחיאות כפיים, מעגלים ושמחה גדולה."
+    ]
+   ],
+   "start": 11975,
+   "open_end": 12051,
+   "inner": [
+    12051,
+    12082
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-set-todo",
+     "happy"
+    ],
+    [
+     "data-he",
+     "קישור לסט להאזנה"
+    ]
+   ],
+   "start": 12095,
+   "open_end": 12163,
+   "inner": [
+    12163,
+    12189
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "set-link"
+    ],
+    [
+     "data-set-link",
+     "happy"
+    ],
+    [
+     "data-edit",
+     "music.happy.listen"
+    ],
+    [
+     "href",
+     "#"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-he",
+     "להאזנה לסט"
+    ],
+    [
+     "hidden",
+     null
+    ]
+   ],
+   "start": 12205,
+   "open_end": 12346,
+   "inner": [
+    12346,
+    12363
+   ]
+  },
+  {
+   "tag": "button",
+   "attrs": [
+    [
+     "class",
+     "deck"
+    ],
+    [
+     "type",
+     "button"
+    ],
+    [
+     "data-beat",
+     "hafla"
+    ],
+    [
+     "aria-pressed",
+     "false"
+    ],
+    [
+     "aria-label",
+     "Play a short hafla piece"
+    ],
+    [
+     "data-he-aria",
+     "לנגן קטע חפלה קצר"
+    ]
+   ],
+   "start": 12432,
+   "open_end": 12577,
+   "inner": [
+    12577,
+    12794
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-mirror",
+     "music.hafla.name"
+    ],
+    [
+     "data-he",
+     "חפלה"
+    ]
+   ],
+   "start": 12651,
+   "open_end": 12703,
+   "inner": [
+    12703,
+    12708
+   ]
+  },
+  {
+   "tag": "h3",
+   "attrs": [
+    [
+     "data-edit",
+     "music.hafla.name"
+    ],
+    [
+     "data-he",
+     "חפלה"
+    ]
+   ],
+   "start": 12812,
+   "open_end": 12860,
+   "inner": [
+    12860,
+    12865
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "music.hafla.text"
+    ],
+    [
+     "data-he",
+     "דרבוקה, כינורות והמון נשמה."
+    ]
+   ],
+   "start": 12879,
+   "open_end": 12949,
+   "inner": [
+    12949,
+    12990
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-set-todo",
+     "hafla"
+    ],
+    [
+     "data-he",
+     "קישור לסט להאזנה"
+    ]
+   ],
+   "start": 13003,
+   "open_end": 13071,
+   "inner": [
+    13071,
+    13097
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "set-link"
+    ],
+    [
+     "data-set-link",
+     "hafla"
+    ],
+    [
+     "data-edit",
+     "music.hafla.listen"
+    ],
+    [
+     "href",
+     "#"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-he",
+     "להאזנה לסט"
+    ],
+    [
+     "hidden",
+     null
+    ]
+   ],
+   "start": 13113,
+   "open_end": 13254,
+   "inner": [
+    13254,
+    13271
+   ]
+  },
+  {
+   "tag": "button",
+   "attrs": [
+    [
+     "class",
+     "deck"
+    ],
+    [
+     "type",
+     "button"
+    ],
+    [
+     "data-beat",
+     "israeli"
+    ],
+    [
+     "aria-pressed",
+     "false"
+    ],
+    [
+     "aria-label",
+     "Play a short Israeli piece"
+    ],
+    [
+     "data-he-aria",
+     "לנגן קטע ישראלי קצר"
+    ]
+   ],
+   "start": 13342,
+   "open_end": 13493,
+   "inner": [
+    13493,
+    13716
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-mirror",
+     "music.israeli.name"
+    ],
+    [
+     "data-he",
+     "ישראלי"
+    ]
+   ],
+   "start": 13567,
+   "open_end": 13623,
+   "inner": [
+    13623,
+    13630
+   ]
+  },
+  {
+   "tag": "h3",
+   "attrs": [
+    [
+     "data-edit",
+     "music.israeli.name"
+    ],
+    [
+     "data-he",
+     "ישראלי"
+    ]
+   ],
+   "start": 13734,
+   "open_end": 13786,
+   "inner": [
+    13786,
+    13793
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "music.israeli.text"
+    ],
+    [
+     "data-he",
+     "השירים שכל הרחבה שרה ביחד."
+    ]
+   ],
+   "start": 13807,
+   "open_end": 13878,
+   "inner": [
+    13878,
+    13919
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-set-todo",
+     "israeli"
+    ],
+    [
+     "data-he",
+     "קישור לסט להאזנה"
+    ]
+   ],
+   "start": 13932,
+   "open_end": 14002,
+   "inner": [
+    14002,
+    14028
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "set-link"
+    ],
+    [
+     "data-set-link",
+     "israeli"
+    ],
+    [
+     "data-edit",
+     "music.israeli.listen"
+    ],
+    [
+     "href",
+     "#"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-he",
+     "להאזנה לסט"
+    ],
+    [
+     "hidden",
+     null
+    ]
+   ],
+   "start": 14044,
+   "open_end": 14189,
+   "inner": [
+    14189,
+    14206
+   ]
+  },
+  {
+   "tag": "section",
+   "attrs": [
+    [
+     "class",
+     "sec"
+    ],
+    [
+     "id",
+     "moments"
+    ],
+    [
+     "data-section",
+     "moments"
+    ],
+    [
+     "data-scene",
+     "3"
+    ],
+    [
+     "aria-labelledby",
+     "moments-title"
+    ]
+   ],
+   "start": 14304,
+   "open_end": 14408,
+   "inner": [
+    14408,
+    21768
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "kicker"
+    ],
+    [
+     "data-edit",
+     "moments.kicker"
+    ],
+    [
+     "data-he",
+     "על הרחבה"
+    ]
+   ],
+   "start": 14443,
+   "open_end": 14507,
+   "inner": [
+    14507,
+    14519
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "moments.title"
+    ],
+    [
+     "data-he",
+     "לראות,"
+    ]
+   ],
+   "start": 14551,
+   "open_end": 14600,
+   "inner": [
+    14600,
+    14607
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "gold-text"
+    ],
+    [
+     "data-edit",
+     "moments.titleAccent"
+    ],
+    [
+     "data-he",
+     "לשמוע"
+    ]
+   ],
+   "start": 14615,
+   "open_end": 14687,
+   "inner": [
+    14687,
+    14694
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "intro"
+    ],
+    [
+     "data-edit",
+     "moments.intro"
+    ],
+    [
+     "data-he",
+     "הסאונד נדלק בלחיצה."
+    ]
+   ],
+   "start": 14711,
+   "open_end": 14784,
+   "inner": [
+    14784,
+    14805
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "g-insta"
+    ],
+    [
+     "href",
+     "https://www.instagram.com/funklab_tlv/"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-link",
+     "instagram"
+    ]
+   ],
+   "start": 21454,
+   "open_end": 21572,
+   "inner": [
+    21572,
+    21743
+   ]
+  },
+  {
+   "tag": "strong",
+   "attrs": [
+    [
+     "data-edit",
+     "moments.instagram"
+    ],
+    [
+     "data-he",
+     "עוד באינסטגרם"
+    ]
+   ],
+   "start": 21581,
+   "open_end": 21643,
+   "inner": [
+    21643,
+    21660
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "data-show",
+     "instagram"
+    ]
+   ],
+   "start": 21684,
+   "open_end": 21711,
+   "inner": [
+    21711,
+    21723
+   ]
+  },
+  {
+   "tag": "section",
+   "attrs": [
+    [
+     "class",
+     "sec contact"
+    ],
+    [
+     "id",
+     "contact"
+    ],
+    [
+     "data-section",
+     "contact"
+    ],
+    [
+     "data-scene",
+     "4"
+    ],
+    [
+     "aria-labelledby",
+     "contact-title"
+    ]
+   ],
+   "start": 21819,
+   "open_end": 21931,
+   "inner": [
+    21931,
+    26320
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "kicker"
+    ],
+    [
+     "data-edit",
+     "contact.kicker"
+    ],
+    [
+     "data-he",
+     "צור קשר"
+    ]
+   ],
+   "start": 21999,
+   "open_end": 22062,
+   "inner": [
+    22062,
+    22069
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "contact.title"
+    ],
+    [
+     "data-he",
+     "בואו נעשה"
+    ]
+   ],
+   "start": 22103,
+   "open_end": 22155,
+   "inner": [
+    22155,
+    22165
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "gold-text"
+    ],
+    [
+     "data-edit",
+     "contact.titleAccent"
+    ],
+    [
+     "data-he",
+     "פאן"
+    ]
+   ],
+   "start": 22173,
+   "open_end": 22243,
+   "inner": [
+    22243,
+    22246
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "intro"
+    ],
+    [
+     "data-edit",
+     "contact.intro"
+    ],
+    [
+     "data-he",
+     "הזמנות ופניות."
+    ]
+   ],
+   "start": 22265,
+   "open_end": 22333,
+   "inner": [
+    22333,
+    22356
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#"
+    ],
+    [
+     "data-link",
+     "whatsapp"
+    ],
+    [
+     "data-todo",
+     "The WhatsApp number hasn't been added to the demo yet"
+    ],
+    [
+     "data-he-todo",
+     "מספר הוואטסאפ עוד לא נוסף לדמו"
+    ]
+   ],
+   "start": 22396,
+   "open_end": 22541,
+   "inner": [
+    22541,
+    23298
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "contact.whatsapp"
+    ],
+    [
+     "data-he",
+     "וואטסאפ"
+    ]
+   ],
+   "start": 23126,
+   "open_end": 23179,
+   "inner": [
+    23179,
+    23187
+   ]
+  },
+  {
+   "tag": "small",
+   "attrs": [
+    [
+     "data-show",
+     "whatsapp-number"
+    ],
+    [
+     "data-he",
+     "✎ המספר יתווסף"
+    ]
+   ],
+   "start": 23194,
+   "open_end": 23254,
+   "inner": [
+    23254,
+    23274
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "https://www.instagram.com/funklab_tlv/"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-link",
+     "instagram"
+    ]
+   ],
+   "start": 23311,
+   "open_end": 23413,
+   "inner": [
+    23413,
+    23870
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "contact.instagram"
+    ],
+    [
+     "data-he",
+     "אינסטגרם"
+    ]
+   ],
+   "start": 23723,
+   "open_end": 23778,
+   "inner": [
+    23778,
+    23787
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "data-show",
+     "instagram"
+    ]
+   ],
+   "start": 23801,
+   "open_end": 23828,
+   "inner": [
+    23828,
+    23840
+   ]
+  },
+  {
+   "tag": "label",
+   "attrs": [
+    [
+     "for",
+     "f-names"
+    ],
+    [
+     "data-edit",
+     "form.name"
+    ],
+    [
+     "data-he",
+     "שם"
+    ]
+   ],
+   "start": 24020,
+   "open_end": 24076,
+   "inner": [
+    24076,
+    24080
+   ]
+  },
+  {
+   "tag": "label",
+   "attrs": [
+    [
+     "for",
+     "f-date"
+    ],
+    [
+     "data-edit",
+     "form.date"
+    ],
+    [
+     "data-he",
+     "תאריך"
+    ]
+   ],
+   "start": 24322,
+   "open_end": 24380,
+   "inner": [
+    24380,
+    24384
+   ]
+  },
+  {
+   "tag": "label",
+   "attrs": [
+    [
+     "for",
+     "f-place"
+    ],
+    [
+     "data-edit",
+     "form.place"
+    ],
+    [
+     "data-he",
+     "מקום"
+    ]
+   ],
+   "start": 24617,
+   "open_end": 24676,
+   "inner": [
+    24676,
+    24681
+   ]
+  },
+  {
+   "tag": "input",
+   "attrs": [
+    [
+     "id",
+     "f-place"
+    ],
+    [
+     "name",
+     "place"
+    ],
+    [
+     "data-edit-ph",
+     "form.placeHint"
+    ],
+    [
+     "placeholder",
+     "Venue or city"
+    ],
+    [
+     "data-he-ph",
+     "אולם, מקום או עיר"
+    ],
+    [
+     "required",
+     null
+    ]
+   ],
+   "start": 24700,
+   "open_end": 24831,
+   "inner": null
+  },
+  {
+   "tag": "label",
+   "attrs": [
+    [
+     "for",
+     "f-contact"
+    ],
+    [
+     "data-edit",
+     "form.contact"
+    ],
+    [
+     "data-he",
+     "טלפון או מייל"
+    ]
+   ],
+   "start": 25014,
+   "open_end": 25086,
+   "inner": [
+    25086,
+    25100
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "form.details"
+    ],
+    [
+     "data-he",
+     "פרטים"
+    ]
+   ],
+   "start": 25397,
+   "open_end": 25444,
+   "inner": [
+    25444,
+    25451
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "opt"
+    ],
+    [
+     "data-edit",
+     "form.optional"
+    ],
+    [
+     "data-he",
+     "(לא חובה)"
+    ]
+   ],
+   "start": 25459,
+   "open_end": 25523,
+   "inner": [
+    25523,
+    25533
+   ]
+  },
+  {
+   "tag": "textarea",
+   "attrs": [
+    [
+     "id",
+     "f-msg"
+    ],
+    [
+     "name",
+     "msg"
+    ],
+    [
+     "data-edit-ph",
+     "form.detailsHint"
+    ],
+    [
+     "placeholder",
+     "Guests, mood, the one song that has to play"
+    ],
+    [
+     "data-he-ph",
+     "אורחים, אווירה, השיר האחד שחייב להתנגן"
+    ]
+   ],
+   "start": 25559,
+   "open_end": 25733,
+   "inner": [
+    25733,
+    25733
+   ]
+  },
+  {
+   "tag": "button",
+   "attrs": [
+    [
+     "class",
+     "btn gold"
+    ],
+    [
+     "type",
+     "submit"
+    ],
+    [
+     "data-edit",
+     "form.send"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-he",
+     "שליחת פנייה"
+    ]
+   ],
+   "start": 25779,
+   "open_end": 25878,
+   "inner": [
+    25878,
+    25890
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "form.privacy"
+    ],
+    [
+     "data-he",
+     "הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע."
+    ]
+   ],
+   "start": 26012,
+   "open_end": 26103,
+   "inner": [
+    26103,
+    26171
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "logo"
+    ],
+    [
+     "href",
+     "#top"
+    ],
+    [
+     "aria-label",
+     "FUNKLAB, back to top"
+    ],
+    [
+     "data-he-aria",
+     "FUNKLAB, חזרה למעלה"
+    ]
+   ],
+   "start": 26380,
+   "open_end": 26477,
+   "inner": [
+    26477,
+    26563
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#contact"
+    ],
+    [
+     "data-edit",
+     "footer.contact"
+    ],
+    [
+     "data-he",
+     "צור קשר"
+    ]
+   ],
+   "start": 26603,
+   "open_end": 26667,
+   "inner": [
+    26667,
+    26674
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "https://www.instagram.com/funklab_tlv/"
+    ],
+    [
+     "target",
+     "_blank"
+    ],
+    [
+     "rel",
+     "noopener"
+    ],
+    [
+     "data-link",
+     "instagram"
+    ],
+    [
+     "data-edit",
+     "footer.instagram"
+    ],
+    [
+     "data-he",
+     "אינסטגרם"
+    ]
+   ],
+   "start": 26685,
+   "open_end": 26835,
+   "inner": [
+    26835,
+    26844
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "href",
+     "#"
+    ],
+    [
+     "data-link",
+     "whatsapp"
+    ],
+    [
+     "data-edit",
+     "footer.whatsapp"
+    ],
+    [
+     "data-todo",
+     "The WhatsApp number hasn't been added to the demo yet"
+    ],
+    [
+     "data-he-todo",
+     "מספר הוואטסאפ עוד לא נוסף לדמו"
+    ],
+    [
+     "data-he",
+     "וואטסאפ"
+    ]
+   ],
+   "start": 26855,
+   "open_end": 27046,
+   "inner": [
+    27046,
+    27054
+   ]
+  },
+  {
+   "tag": "small",
+   "attrs": [
+    [
+     "data-edit",
+     "footer.note"
+    ],
+    [
+     "data-he",
+     "דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה"
+    ]
+   ],
+   "start": 27074,
+   "open_end": 27169,
+   "inner": [
+    27169,
+    27240
+   ]
+  },
+  {
+   "tag": "a",
+   "attrs": [
+    [
+     "class",
+     "wa"
+    ],
+    [
+     "href",
+     "#"
+    ],
+    [
+     "data-link",
+     "whatsapp"
+    ],
+    [
+     "data-todo",
+     "The WhatsApp number hasn't been added to the demo yet"
+    ],
+    [
+     "data-he-todo",
+     "מספר הוואטסאפ עוד לא נוסף לדמו"
+    ],
+    [
+     "aria-label",
+     "WhatsApp"
+    ],
+    [
+     "data-he-aria",
+     "וואטסאפ"
+    ]
+   ],
+   "start": 27695,
+   "open_end": 27896,
+   "inner": [
+    27896,
+    28510
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "wa-txt"
+    ],
+    [
+     "data-edit",
+     "float.whatsapp"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-he",
+     "וואטסאפ"
+    ]
+   ],
+   "start": 28412,
+   "open_end": 28494,
+   "inner": [
+    28494,
+    28502
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "data-edit",
+     "party.on"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-he",
+     "המסיבה התחילה ✦"
+    ]
+   ],
+   "start": 28858,
+   "open_end": 28927,
+   "inner": [
+    28927,
+    28943
+   ]
+  },
+  {
+   "tag": "button",
+   "attrs": [
+    [
+     "type",
+     "button"
+    ],
+    [
+     "id",
+     "party-off"
+    ],
+    [
+     "data-edit",
+     "party.off"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-he",
+     "להדליק את האור"
+    ]
+   ],
+   "start": 28951,
+   "open_end": 29051,
+   "inner": [
+    29051,
+    29065
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.intro"
+    ],
+    [
+     "data-he",
+     "אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת."
+    ]
+   ],
+   "start": 34582,
+   "open_end": 34752,
+   "inner": [
+    34752,
+    34927
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.standard"
+    ],
+    [
+     "data-he",
+     "האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש."
+    ]
+   ],
+   "start": 35015,
+   "open_end": 35284,
+   "inner": [
+    35284,
+    35573
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done1"
+    ],
+    [
+     "data-he",
+     "אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד."
+    ]
+   ],
+   "start": 35669,
+   "open_end": 35818,
+   "inner": [
+    35818,
+    35946
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done2"
+    ],
+    [
+     "data-he",
+     "הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד."
+    ]
+   ],
+   "start": 35960,
+   "open_end": 36119,
+   "inner": [
+    36119,
+    36269
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done3"
+    ],
+    [
+     "data-he",
+     "לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות."
+    ]
+   ],
+   "start": 36283,
+   "open_end": 36403,
+   "inner": [
+    36403,
+    36511
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done4"
+    ],
+    [
+     "data-he",
+     "הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן."
+    ]
+   ],
+   "start": 36525,
+   "open_end": 36672,
+   "inner": [
+    36672,
+    36793
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done5"
+    ],
+    [
+     "data-he",
+     "התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה."
+    ]
+   ],
+   "start": 36807,
+   "open_end": 36984,
+   "inner": [
+    36984,
+    37184
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done6"
+    ],
+    [
+     "data-he",
+     "שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת."
+    ]
+   ],
+   "start": 37198,
+   "open_end": 37326,
+   "inner": [
+    37326,
+    37425
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done7"
+    ],
+    [
+     "data-he",
+     "לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן."
+    ]
+   ],
+   "start": 37439,
+   "open_end": 37557,
+   "inner": [
+    37557,
+    37654
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.done8"
+    ],
+    [
+     "data-he",
+     "האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון."
+    ]
+   ],
+   "start": 37668,
+   "open_end": 37801,
+   "inner": [
+    37801,
+    37935
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.menu"
+    ],
+    [
+     "data-he",
+     "בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא."
+    ]
+   ],
+   "start": 38021,
+   "open_end": 38335,
+   "inner": [
+    38335,
+    38709
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.limits"
+    ],
+    [
+     "data-he",
+     "למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם."
+    ]
+   ],
+   "start": 38787,
+   "open_end": 38982,
+   "inner": [
+    38982,
+    39199
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.venues"
+    ],
+    [
+     "data-he",
+     "אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם."
+    ]
+   ],
+   "start": 39275,
+   "open_end": 39443,
+   "inner": [
+    39443,
+    39610
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "a11y.feedback"
+    ],
+    [
+     "data-he",
+     "נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם."
+    ]
+   ],
+   "start": 39705,
+   "open_end": 39860,
+   "inner": [
+    39860,
+    40041
+   ]
+  },
+  {
+   "tag": "span",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "a11y.coordName"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "שם רכז/ת הנגישות"
+    ]
+   ],
+   "start": 40132,
+   "open_end": 40264,
+   "inner": [
+    40264,
+    40301
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "a11y.coordPhone"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "מספר טלפון"
+    ]
+   ],
+   "start": 40370,
+   "open_end": 40496,
+   "inner": [
+    40496,
+    40508
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "a11y.coordEmail"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "כתובת דוא״ל"
+    ]
+   ],
+   "start": 40576,
+   "open_end": 40703,
+   "inner": [
+    40703,
+    40716
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "meta"
+    ],
+    [
+     "data-edit",
+     "a11y.date"
+    ],
+    [
+     "data-he",
+     "ההצהרה עודכנה בתאריך 30.11.2026."
+    ]
+   ],
+   "start": 40746,
+   "open_end": 40827,
+   "inner": [
+    40827,
+    40879
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.intro"
+    ],
+    [
+     "data-he",
+     "ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה."
+    ]
+   ],
+   "start": 41432,
+   "open_end": 41568,
+   "inner": [
+    41568,
+    41679
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.device"
+    ],
+    [
+     "data-he",
+     "האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו."
+    ]
+   ],
+   "start": 41763,
+   "open_end": 41951,
+   "inner": [
+    41951,
+    42153
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.catEssential"
+    ],
+    [
+     "data-he",
+     "חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך."
+    ]
+   ],
+   "start": 42232,
+   "open_end": 42390,
+   "inner": [
+    42390,
+    42529
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.catStats"
+    ],
+    [
+     "data-he",
+     "סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+    ]
+   ],
+   "start": 42543,
+   "open_end": 42692,
+   "inner": [
+    42692,
+    42845
+   ]
+  },
+  {
+   "tag": "li",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.catMarketing"
+    ],
+    [
+     "data-he",
+     "שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+    ]
+   ],
+   "start": 42859,
+   "open_end": 42997,
+   "inner": [
+    42997,
+    43119
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.choice"
+    ],
+    [
+     "data-he",
+     "הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות."
+    ]
+   ],
+   "start": 43143,
+   "open_end": 43332,
+   "inner": [
+    43332,
+    43541
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.fonts"
+    ],
+    [
+     "data-he",
+     "הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל."
+    ]
+   ],
+   "start": 43611,
+   "open_end": 43778,
+   "inner": [
+    43778,
+    43923
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.links"
+    ],
+    [
+     "data-he",
+     "קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים."
+    ]
+   ],
+   "start": 43934,
+   "open_end": 44084,
+   "inner": [
+    44084,
+    44213
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.form"
+    ],
+    [
+     "data-he",
+     "כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם."
+    ]
+   ],
+   "start": 44298,
+   "open_end": 44579,
+   "inner": [
+    44579,
+    44857
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "data-edit",
+     "privacy.rights"
+    ],
+    [
+     "data-he",
+     "אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו."
+    ]
+   ],
+   "start": 44918,
+   "open_end": 45028,
+   "inner": [
+    45028,
+    45110
+   ]
+  },
+  {
+   "tag": "bdi",
+   "attrs": [
+    [
+     "class",
+     "todo"
+    ],
+    [
+     "data-edit",
+     "privacy.email"
+    ],
+    [
+     "data-edit-panel",
+     null
+    ],
+    [
+     "data-placeholder",
+     null
+    ],
+    [
+     "data-todo-en",
+     null
+    ],
+    [
+     "data-todo-he",
+     null
+    ],
+    [
+     "data-he",
+     "כתובת דוא״ל"
+    ]
+   ],
+   "start": 45231,
+   "open_end": 45356,
+   "inner": [
+    45356,
+    45369
+   ]
+  },
+  {
+   "tag": "p",
+   "attrs": [
+    [
+     "class",
+     "meta"
+    ],
+    [
+     "data-edit",
+     "privacy.date"
+    ],
+    [
+     "data-he",
+     "המדיניות עודכנה בתאריך 30.11.2026."
+    ]
+   ],
+   "start": 45399,
+   "open_end": 45485,
+   "inner": [
+    45485,
+    45518
+   ]
+  }
+ ],
+ "fields": {
+  "cookies.bar": {
+   "en": "We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.",
+   "he": "אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "demo.title": {
+   "en": "Demo for review",
+   "he": "דמו לבדיקה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "demo.note": {
+   "en": "Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet",
+   "he": "טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "nav.about": {
+   "en": "About",
+   "he": "אודות",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "nav.music": {
+   "en": "Tastes",
+   "he": "טעימות",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "nav.moments": {
+   "en": "On the floor",
+   "he": "על הרחבה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "nav.contact": {
+   "en": "Contact",
+   "he": "צור קשר",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "hero.eyebrow": {
+   "en": "Dikla & Idan · DJ duo · Tel Aviv",
+   "he": "דקלה ועידן · צמד DJ · תל אביב",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "hero.wordmark": {
+   "en": "FUNKLAB",
+   "he": "FUNKLAB",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "hero.lede": {
+   "en": "Disco, funk & house.",
+   "he": "דיסקו, פאנק והאוס.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "hero.watch": {
+   "en": "Watch",
+   "he": "לצפייה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "hero.ballHint": {
+   "en": "Tap the ball",
+   "he": "לחצו על הכדור",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.kicker": {
+   "en": "About",
+   "he": "אודות",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.title": {
+   "en": "Dikla & Idan",
+   "he": "דקלה ועידן",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.body": {
+   "en": "Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.",
+   "he": "דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.dikla.name": {
+   "en": "Dikla",
+   "he": "דקלה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.dikla.line": {
+   "en": "A short personal line about her style",
+   "he": "שורה אישית קצרה על הסגנון שלה",
+   "placeholder": true,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.idan.name": {
+   "en": "Idan",
+   "he": "עידן",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "about.idan.line": {
+   "en": "A short personal line about his style",
+   "he": "שורה אישית קצרה על הסגנון שלו",
+   "placeholder": true,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.kicker": {
+   "en": "Music",
+   "he": "מוזיקה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.title": {
+   "en": "A",
+   "he": "",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.titleAccent": {
+   "en": "taste",
+   "he": "טעימות",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.intro": {
+   "en": "Three little tastes of the night.",
+   "he": "שלוש טעימות קטנות מהלילה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.beatHint": {
+   "en": "Tap a record for a taste",
+   "he": "לחצו על תקליט לטעימה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.happy.name": {
+   "en": "Happy",
+   "he": "שמח",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.happy.text": {
+   "en": "Clapping, circles and pure joy.",
+   "he": "מחיאות כפיים, מעגלים ושמחה גדולה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.happy.listen": {
+   "en": "Listen to the set",
+   "he": "להאזנה לסט",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.hafla.name": {
+   "en": "Hafla",
+   "he": "חפלה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.hafla.text": {
+   "en": "Darbuka, strings and a whole lot of soul.",
+   "he": "דרבוקה, כינורות והמון נשמה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.hafla.listen": {
+   "en": "Listen to the set",
+   "he": "להאזנה לסט",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.israeli.name": {
+   "en": "Israeli",
+   "he": "ישראלי",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.israeli.text": {
+   "en": "The songs the whole floor sings along to.",
+   "he": "השירים שכל הרחבה שרה ביחד.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "music.israeli.listen": {
+   "en": "Listen to the set",
+   "he": "להאזנה לסט",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "moments.kicker": {
+   "en": "On the floor",
+   "he": "על הרחבה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "moments.title": {
+   "en": "See it,",
+   "he": "לראות,",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "moments.titleAccent": {
+   "en": "hear it",
+   "he": "לשמוע",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "moments.intro": {
+   "en": "Sound on, with a tap.",
+   "he": "הסאונד נדלק בלחיצה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "moments.instagram": {
+   "en": "More on Instagram",
+   "he": "עוד באינסטגרם",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.kicker": {
+   "en": "Contact",
+   "he": "צור קשר",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.title": {
+   "en": "Let's have",
+   "he": "בואו נעשה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.titleAccent": {
+   "en": "fun",
+   "he": "פאן",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.intro": {
+   "en": "Bookings and enquiries.",
+   "he": "הזמנות ופניות.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.whatsapp": {
+   "en": "WhatsApp",
+   "he": "וואטסאפ",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "contact.instagram": {
+   "en": "Instagram",
+   "he": "אינסטגרם",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.name": {
+   "en": "Name",
+   "he": "שם",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.date": {
+   "en": "Date",
+   "he": "תאריך",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.place": {
+   "en": "Place",
+   "he": "מקום",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.placeHint": {
+   "en": "Venue or city",
+   "he": "אולם, מקום או עיר",
+   "placeholder": false,
+   "panel": true,
+   "kind": "hint"
+  },
+  "form.contact": {
+   "en": "Phone or email",
+   "he": "טלפון או מייל",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.details": {
+   "en": "Details",
+   "he": "פרטים",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.optional": {
+   "en": "(optional)",
+   "he": "(לא חובה)",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "form.detailsHint": {
+   "en": "Guests, mood, the one song that has to play",
+   "he": "אורחים, אווירה, השיר האחד שחייב להתנגן",
+   "placeholder": false,
+   "panel": true,
+   "kind": "hint"
+  },
+  "form.send": {
+   "en": "Send enquiry",
+   "he": "שליחת פנייה",
+   "placeholder": false,
+   "panel": true,
+   "kind": "text"
+  },
+  "form.privacy": {
+   "en": "Your details are used only to get back to you and arrange the event.",
+   "he": "הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "footer.contact": {
+   "en": "Contact",
+   "he": "צור קשר",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "footer.instagram": {
+   "en": "Instagram",
+   "he": "אינסטגרם",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "footer.whatsapp": {
+   "en": "WhatsApp",
+   "he": "וואטסאפ",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "footer.note": {
+   "en": "Dikla & Idan · Disco, funk & house · Tel Aviv · Demo for review",
+   "he": "דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "float.whatsapp": {
+   "en": "WhatsApp",
+   "he": "וואטסאפ",
+   "placeholder": false,
+   "panel": true,
+   "kind": "text"
+  },
+  "party.on": {
+   "en": "The party’s on ✦",
+   "he": "המסיבה התחילה ✦",
+   "placeholder": false,
+   "panel": true,
+   "kind": "text"
+  },
+  "party.off": {
+   "en": "Lights back on",
+   "he": "להדליק את האור",
+   "placeholder": false,
+   "panel": true,
+   "kind": "text"
+  },
+  "a11y.intro": {
+   "en": "We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.",
+   "he": "אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.standard": {
+   "en": "The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.",
+   "he": "האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done1": {
+   "en": "The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.",
+   "he": "אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done2": {
+   "en": "Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.",
+   "he": "הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done3": {
+   "en": "Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.",
+   "he": "לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done4": {
+   "en": "Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.",
+   "he": "הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done5": {
+   "en": "Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.",
+   "he": "התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done6": {
+   "en": "No sound plays by itself: music and video sound start only when you tap, and stop with another tap.",
+   "he": "שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done7": {
+   "en": "Every form field has a clear label, and error messages are announced and say exactly what to fix.",
+   "he": "לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.done8": {
+   "en": "The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.",
+   "he": "האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.menu": {
+   "en": "Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.",
+   "he": "בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.limits": {
+   "en": "Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.",
+   "he": "למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.venues": {
+   "en": "We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.",
+   "he": "אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.feedback": {
+   "en": "We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.",
+   "he": "נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "a11y.coordName": {
+   "en": "Name of the accessibility coordinator",
+   "he": "שם רכז/ת הנגישות",
+   "placeholder": true,
+   "panel": true,
+   "kind": "text"
+  },
+  "a11y.coordPhone": {
+   "en": "Phone number",
+   "he": "מספר טלפון",
+   "placeholder": true,
+   "panel": true,
+   "kind": "text"
+  },
+  "a11y.coordEmail": {
+   "en": "Email address",
+   "he": "כתובת דוא״ל",
+   "placeholder": true,
+   "panel": true,
+   "kind": "text"
+  },
+  "a11y.date": {
+   "en": "This statement was last updated on 30 November 2026.",
+   "he": "ההצהרה עודכנה בתאריך 30.11.2026.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.intro": {
+   "en": "FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.",
+   "he": "ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.device": {
+   "en": "The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.",
+   "he": "האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.catEssential": {
+   "en": "Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.",
+   "he": "חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.catStats": {
+   "en": "Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.",
+   "he": "סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.catMarketing": {
+   "en": "Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.",
+   "he": "שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.choice": {
+   "en": "Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.",
+   "he": "הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.fonts": {
+   "en": "The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.",
+   "he": "הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.links": {
+   "en": "Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.",
+   "he": "קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.form": {
+   "en": "When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.",
+   "he": "כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.rights": {
+   "en": "You may ask to see the information we hold about you, and to correct or delete it.",
+   "he": "אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  },
+  "privacy.email": {
+   "en": "Email address",
+   "he": "כתובת דוא״ל",
+   "placeholder": true,
+   "panel": true,
+   "kind": "text"
+  },
+  "privacy.date": {
+   "en": "Last updated on 30 November 2026.",
+   "he": "המדיניות עודכנה בתאריך 30.11.2026.",
+   "placeholder": false,
+   "panel": false,
+   "kind": "text"
+  }
+ },
+ "defaults": {
+  "texts": {
+   "cookies.bar": {
+    "en": "We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.",
+    "he": "אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע."
+   },
+   "demo.title": {
+    "en": "Demo for review",
+    "he": "דמו לבדיקה"
+   },
+   "demo.note": {
+    "en": "Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet",
+    "he": "טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים"
+   },
+   "nav.about": {
+    "en": "About",
+    "he": "אודות"
+   },
+   "nav.music": {
+    "en": "Tastes",
+    "he": "טעימות"
+   },
+   "nav.moments": {
+    "en": "On the floor",
+    "he": "על הרחבה"
+   },
+   "nav.contact": {
+    "en": "Contact",
+    "he": "צור קשר"
+   },
+   "hero.eyebrow": {
+    "en": "Dikla & Idan · DJ duo · Tel Aviv",
+    "he": "דקלה ועידן · צמד DJ · תל אביב"
+   },
+   "hero.wordmark": {
+    "en": "FUNKLAB",
+    "he": "FUNKLAB"
+   },
+   "hero.lede": {
+    "en": "Disco, funk & house.",
+    "he": "דיסקו, פאנק והאוס."
+   },
+   "hero.watch": {
+    "en": "Watch",
+    "he": "לצפייה"
+   },
+   "hero.ballHint": {
+    "en": "Tap the ball",
+    "he": "לחצו על הכדור"
+   },
+   "about.kicker": {
+    "en": "About",
+    "he": "אודות"
+   },
+   "about.title": {
+    "en": "Dikla & Idan",
+    "he": "דקלה ועידן"
+   },
+   "about.body": {
+    "en": "Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.",
+    "he": "דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב."
+   },
+   "about.dikla.name": {
+    "en": "Dikla",
+    "he": "דקלה"
+   },
+   "about.dikla.line": {
+    "en": "A short personal line about her style",
+    "he": "שורה אישית קצרה על הסגנון שלה"
+   },
+   "about.idan.name": {
+    "en": "Idan",
+    "he": "עידן"
+   },
+   "about.idan.line": {
+    "en": "A short personal line about his style",
+    "he": "שורה אישית קצרה על הסגנון שלו"
+   },
+   "music.kicker": {
+    "en": "Music",
+    "he": "מוזיקה"
+   },
+   "music.title": {
+    "en": "A",
+    "he": ""
+   },
+   "music.titleAccent": {
+    "en": "taste",
+    "he": "טעימות"
+   },
+   "music.intro": {
+    "en": "Three little tastes of the night.",
+    "he": "שלוש טעימות קטנות מהלילה."
+   },
+   "music.beatHint": {
+    "en": "Tap a record for a taste",
+    "he": "לחצו על תקליט לטעימה"
+   },
+   "music.happy.name": {
+    "en": "Happy",
+    "he": "שמח"
+   },
+   "music.happy.text": {
+    "en": "Clapping, circles and pure joy.",
+    "he": "מחיאות כפיים, מעגלים ושמחה גדולה."
+   },
+   "music.happy.listen": {
+    "en": "Listen to the set",
+    "he": "להאזנה לסט"
+   },
+   "music.hafla.name": {
+    "en": "Hafla",
+    "he": "חפלה"
+   },
+   "music.hafla.text": {
+    "en": "Darbuka, strings and a whole lot of soul.",
+    "he": "דרבוקה, כינורות והמון נשמה."
+   },
+   "music.hafla.listen": {
+    "en": "Listen to the set",
+    "he": "להאזנה לסט"
+   },
+   "music.israeli.name": {
+    "en": "Israeli",
+    "he": "ישראלי"
+   },
+   "music.israeli.text": {
+    "en": "The songs the whole floor sings along to.",
+    "he": "השירים שכל הרחבה שרה ביחד."
+   },
+   "music.israeli.listen": {
+    "en": "Listen to the set",
+    "he": "להאזנה לסט"
+   },
+   "moments.kicker": {
+    "en": "On the floor",
+    "he": "על הרחבה"
+   },
+   "moments.title": {
+    "en": "See it,",
+    "he": "לראות,"
+   },
+   "moments.titleAccent": {
+    "en": "hear it",
+    "he": "לשמוע"
+   },
+   "moments.intro": {
+    "en": "Sound on, with a tap.",
+    "he": "הסאונד נדלק בלחיצה."
+   },
+   "moments.instagram": {
+    "en": "More on Instagram",
+    "he": "עוד באינסטגרם"
+   },
+   "contact.kicker": {
+    "en": "Contact",
+    "he": "צור קשר"
+   },
+   "contact.title": {
+    "en": "Let's have",
+    "he": "בואו נעשה"
+   },
+   "contact.titleAccent": {
+    "en": "fun",
+    "he": "פאן"
+   },
+   "contact.intro": {
+    "en": "Bookings and enquiries.",
+    "he": "הזמנות ופניות."
+   },
+   "contact.whatsapp": {
+    "en": "WhatsApp",
+    "he": "וואטסאפ"
+   },
+   "contact.instagram": {
+    "en": "Instagram",
+    "he": "אינסטגרם"
+   },
+   "form.name": {
+    "en": "Name",
+    "he": "שם"
+   },
+   "form.date": {
+    "en": "Date",
+    "he": "תאריך"
+   },
+   "form.place": {
+    "en": "Place",
+    "he": "מקום"
+   },
+   "form.placeHint": {
+    "en": "Venue or city",
+    "he": "אולם, מקום או עיר"
+   },
+   "form.contact": {
+    "en": "Phone or email",
+    "he": "טלפון או מייל"
+   },
+   "form.details": {
+    "en": "Details",
+    "he": "פרטים"
+   },
+   "form.optional": {
+    "en": "(optional)",
+    "he": "(לא חובה)"
+   },
+   "form.detailsHint": {
+    "en": "Guests, mood, the one song that has to play",
+    "he": "אורחים, אווירה, השיר האחד שחייב להתנגן"
+   },
+   "form.send": {
+    "en": "Send enquiry",
+    "he": "שליחת פנייה"
+   },
+   "form.privacy": {
+    "en": "Your details are used only to get back to you and arrange the event.",
+    "he": "הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע."
+   },
+   "footer.contact": {
+    "en": "Contact",
+    "he": "צור קשר"
+   },
+   "footer.instagram": {
+    "en": "Instagram",
+    "he": "אינסטגרם"
+   },
+   "footer.whatsapp": {
+    "en": "WhatsApp",
+    "he": "וואטסאפ"
+   },
+   "footer.note": {
+    "en": "Dikla & Idan · Disco, funk & house · Tel Aviv · Demo for review",
+    "he": "דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה"
+   },
+   "float.whatsapp": {
+    "en": "WhatsApp",
+    "he": "וואטסאפ"
+   },
+   "party.on": {
+    "en": "The party’s on ✦",
+    "he": "המסיבה התחילה ✦"
+   },
+   "party.off": {
+    "en": "Lights back on",
+    "he": "להדליק את האור"
+   },
+   "a11y.intro": {
+    "en": "We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.",
+    "he": "אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת."
+   },
+   "a11y.standard": {
+    "en": "The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.",
+    "he": "האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש."
+   },
+   "a11y.done1": {
+    "en": "The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.",
+    "he": "אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד."
+   },
+   "a11y.done2": {
+    "en": "Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.",
+    "he": "הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד."
+   },
+   "a11y.done3": {
+    "en": "Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.",
+    "he": "לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות."
+   },
+   "a11y.done4": {
+    "en": "Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.",
+    "he": "הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן."
+   },
+   "a11y.done5": {
+    "en": "Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.",
+    "he": "התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה."
+   },
+   "a11y.done6": {
+    "en": "No sound plays by itself: music and video sound start only when you tap, and stop with another tap.",
+    "he": "שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת."
+   },
+   "a11y.done7": {
+    "en": "Every form field has a clear label, and error messages are announced and say exactly what to fix.",
+    "he": "לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן."
+   },
+   "a11y.done8": {
+    "en": "The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.",
+    "he": "האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון."
+   },
+   "a11y.menu": {
+    "en": "Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.",
+    "he": "בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא."
+   },
+   "a11y.limits": {
+    "en": "Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.",
+    "he": "למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם."
+   },
+   "a11y.venues": {
+    "en": "We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.",
+    "he": "אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם."
+   },
+   "a11y.feedback": {
+    "en": "We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.",
+    "he": "נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם."
+   },
+   "a11y.coordName": {
+    "en": "Name of the accessibility coordinator",
+    "he": "שם רכז/ת הנגישות"
+   },
+   "a11y.coordPhone": {
+    "en": "Phone number",
+    "he": "מספר טלפון"
+   },
+   "a11y.coordEmail": {
+    "en": "Email address",
+    "he": "כתובת דוא״ל"
+   },
+   "a11y.date": {
+    "en": "This statement was last updated on 30 November 2026.",
+    "he": "ההצהרה עודכנה בתאריך 30.11.2026."
+   },
+   "privacy.intro": {
+    "en": "FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.",
+    "he": "ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה."
+   },
+   "privacy.device": {
+    "en": "The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.",
+    "he": "האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו."
+   },
+   "privacy.catEssential": {
+    "en": "Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.",
+    "he": "חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך."
+   },
+   "privacy.catStats": {
+    "en": "Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.",
+    "he": "סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+   },
+   "privacy.catMarketing": {
+    "en": "Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.",
+    "he": "שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
+   },
+   "privacy.choice": {
+    "en": "Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.",
+    "he": "הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות."
+   },
+   "privacy.fonts": {
+    "en": "The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.",
+    "he": "הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל."
+   },
+   "privacy.links": {
+    "en": "Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.",
+    "he": "קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים."
+   },
+   "privacy.form": {
+    "en": "When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.",
+    "he": "כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם."
+   },
+   "privacy.rights": {
+    "en": "You may ask to see the information we hold about you, and to correct or delete it.",
+    "he": "אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו."
+   },
+   "privacy.email": {
+    "en": "Email address",
+    "he": "כתובת דוא״ל"
+   },
+   "privacy.date": {
+    "en": "Last updated on 30 November 2026.",
+    "he": "המדיניות עודכנה בתאריך 30.11.2026."
+   }
+  },
+  "links": {
+   "whatsapp": "",
+   "instagram": "funklab_tlv",
+   "instagram-dikla": "diklates",
+   "instagram-idan": "idanter",
+   "set-happy": "",
+   "set-hafla": "",
+   "set-israeli": ""
+  },
+  "meta": {
+   "title": "FUNKLAB",
+   "description": "FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv."
+  },
+  "tastes": {
+   "happy": "",
+   "hafla": "",
+   "israeli": ""
+  },
+  "sections": {
+   "hero": true,
+   "about": true,
+   "music": true,
+   "moments": true,
+   "contact": true
+  }
+ },
+ "meta": {
+  "title": "FUNKLAB",
+  "description": "FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv."
+ },
+ "sections": {
+  "hero": null,
+  "about": "about",
+  "music": "music",
+  "moments": "moments",
+  "contact": "contact"
+ }
+}
