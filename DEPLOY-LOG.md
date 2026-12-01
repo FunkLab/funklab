@@ -1,5 +1,18 @@
 # FUNKLAB deploy log
 
+## 01.12.2026 ~16:00 · redeploy for the editor's variables · R0 in code (this log only), switches on the R2 editor · production
+- **Why:** Gabriel set `FUNKLAB_ADMIN_PASSWORD` and `FUNKLAB_GITHUB_TOKEN` in Vercel (Production, Sensitive) and said "הגדרתי. ניתן לבצע את שאר הפעולות". Variables only reach new deployments.
+- **What goes up:** this log (b7a15ae + this entry). The served site and the code are the same as 61881c2.
+- **Gate A:**
+  - The diff from origin/main is DEPLOY-LOG.md only.
+  - Secrets scan: none.
+  - `git fetch`: origin/main = 61881c2, so the editor has saved nothing yet and there is nothing to rebase.
+- **Gate B:**
+  - Backup tag `pre-deploy-20261201-1600` on 61881c2.
+  - Live deployment before: funklab-4mao68ype.
+- **Gate C:** no code change since the full Gate C of 61881c2 (parity 74/74, locks 24/24, e2e 23/23, browser).
+- **Rollback:** Instant Rollback to funklab-4mao68ype. That brings back "editing is not set up" and touches no content.
+
 ## 01.12.2026 ~02:40 · online editor at /admin · R2 (editor sign-in, writes to the repo) · production · LIVE
 - **Deployed:** commit 61881c2, by git push. Vercel built funklab-4mao68ype (Ready in 10 s).
 - **After the deploy:** `check_deploy.py https://funklabtlv.com` → 83/83 PASS (C:\FunClub\_work\deploys\after-deploy-20261201-61881c2.txt).
