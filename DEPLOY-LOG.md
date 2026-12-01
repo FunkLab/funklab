@@ -1,5 +1,32 @@
 # FUNKLAB deploy log
 
+## 01.12.2026 ~16:40 · smaller, even gaps between sections · R0 (one CSS rule on /site) · production
+- **Asked by Gabriel:** smaller, even gaps between sections ("שהמרווחים בין הסקשנים לא יהיו כאלה גדולים... ושיהיו אחידים"). He saw the local example on localhost:5180 and said "מאשר דיפלוי".
+- **What:**
+  - `.sec` padding went from clamp(96px,12vw,168px) to clamp(48px,5.5vw,80px) at top and bottom.
+  - On screens 821px and wider, the first section shown after the hero has no top padding, because the space under the full-screen hero already makes the gap.
+  - Gaps between sections, before → after: 336 → 150–160 on a computer, 192 → 96 on a phone.
+  - Changed in funklab-site/public/css/style.css and copied with sync_site.py. Only `public/site/css/style.css` changes here.
+  - The editor's content (data/content.json, the page, version.json) is untouched; sync re-rendered the page byte-identical.
+- **Gate A:**
+  - The diff is the one CSS rule.
+  - No secrets, no `</script`.
+  - The copy is identical to the local site.
+- **Gate B:**
+  - Backup tag `pre-deploy-20261201-1632` on fb6d0ef (Gabriel's last save).
+  - Live deployment before: funklab-6wdy5mj61.
+  - The previous style is also in C:\FunClub\_restore\before-spacing-2026-12-01.
+- **Gate C (vercel dev, 5191):**
+  - check_deploy: 78 PASS. The 4 FAILs exist only live: HSTS, www, https, and the absolute funklabtlv.com addresses.
+  - /site/ signed in with the local test password:
+    - Hebrew RTL at 1366 and 375.
+    - No horizontal scroll, no broken images, console clean under the CSP.
+    - Gaps measured at 150 (1366) and 96 (375).
+  - Local site (5180): 1366x768, 1440x900, 1843x960, 1920x1080, 900x1180 and 375x812 measured.
+    - Gaps between sections are even at every size.
+    - The gap under the hero depends on the screen height: 97–247 px on computers, 87–111 on phones. At 900x1180 (tall tablet) it is 366, as the full-screen hero was before.
+- **Rollback:** Instant Rollback to funklab-6wdy5mj61, or `git push origin pre-deploy-20261201-1632:main` (with Gabriel's OK). The editor's later saves would be rolled back by the second, so prefer Instant Rollback.
+
 ## 01.12.2026 ~16:00 · redeploy for the editor's variables · R0 in code (this log only), switches on the R2 editor · production
 - **Why:** Gabriel set `FUNKLAB_ADMIN_PASSWORD` and `FUNKLAB_GITHUB_TOKEN` in Vercel (Production, Sensitive) and said "הגדרתי. ניתן לבצע את שאר הפעולות". Variables only reach new deployments.
 - **What goes up:** this log (b7a15ae + this entry). The served site and the code are the same as 61881c2.

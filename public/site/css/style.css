@@ -230,7 +230,12 @@ h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0}
 
 /* ---------- sections ---------- */
 section{scroll-margin-top:88px}
-.sec{padding-block:clamp(96px,12vw,168px)}
+.sec{padding-block:clamp(48px,5.5vw,80px)}
+/* On wide screens the hero fills the first screen, and the space under its content already makes the gap,
+   so the first section shown after it adds no top padding (a switched-off section is skipped) */
+@media (min-width:821px){
+  .hero+.sec:not([hidden]),.hero+.sec[hidden]+.sec:not([hidden]),.hero+.sec[hidden]+.sec[hidden]+.sec:not([hidden]){padding-top:0}
+}
 .sec h2,.sec .intro,.sec .body,.record p,.person p,.lede,.eyebrow,.kicker{text-shadow:0 2px 20px rgba(3,6,20,.7)}
 .light{background:var(--glitter),var(--champagne);color:var(--ink)}
 
