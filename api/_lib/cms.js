@@ -7,6 +7,11 @@ import { join } from 'node:path';
 
 export const RECORDS = ['happy', 'hafla', 'israeli'];
 export const LIMITS = { text: 600, title: 120, description: 300, url: 500 };
+// the colour themes (css/style.css): gold is the design itself, the others set data-theme on <html>, and "custom"
+// also carries its four colours in the style attribute of <html> (--c-night, --c-gold, --c-light, --c-text)
+export const THEMES = ['gold', 'silver', 'rose', 'neon', 'sunset', 'custom'];
+export const THEME_COLOURS = { night: '#0A1230', gold: '#D9B45A', light: '#F4EAD6', text: '#F5EEDF' };
+const COLOUR = /^#[0-9A-Fa-f]{6}$/;
 
 const own = (o, k) => o !== null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
 const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
@@ -52,6 +57,14 @@ export function load(saved) {
   }
   if (isObj(saved.sections)) {
     for (const [key, val] of Object.entries(saved.sections)) if (own(base.sections, key) && typeof val === 'boolean') base.sections[key] = val;
+  }
+  if (!isObj(base.theme)) base.theme = { preset: 'gold', custom: { ...THEME_COLOURS } };     // a template from before the themes
+  const theme = isObj(saved.theme) ? saved.theme : {};
+  if (THEMES.includes(theme.preset)) base.theme.preset = theme.preset;
+  if (isObj(theme.custom)) {
+    for (const [key, val] of Object.entries(theme.custom)) {
+      if (own(base.theme.custom, key) && typeof val === 'string' && COLOUR.test(val)) base.theme.custom[key] = val.toUpperCase();
+    }
   }
   return base;
 }
@@ -137,6 +150,19 @@ export function validate(incoming, current) {
   const shown = isObj(incoming.sections) ? incoming.sections : {};
   out.sections = {};
   for (const [key, cur] of Object.entries(current.sections)) out.sections[key] = typeof shown[key] === 'boolean' && own(shown, key) ? shown[key] : cur;
+
+  // the colour theme: one of the ready ones or "custom", whose four colours are #RRGGBB
+  const theme = isObj(incoming.theme) ? incoming.theme : {};
+  const curTheme = isObj(current.theme) ? current.theme : { preset: 'gold', custom: { ...THEME_COLOURS } };
+  const preset = own(theme, 'preset') ? theme.preset : curTheme.preset;
+  if (!THEMES.includes(preset)) return [null, ["That colour theme doesn't exist.", 'theme.preset']];
+  const custom = isObj(theme.custom) ? theme.custom : {};
+  out.theme = { preset, custom: {} };
+  for (const [key, cur] of Object.entries(curTheme.custom)) {
+    const val = own(custom, key) ? custom[key] : cur;
+    if (typeof val !== 'string' || !COLOUR.test(val)) return [null, ['A colour must look like #1A2B3C.', `theme.custom.${key}`]];
+    out.theme.custom[key] = val.toUpperCase();
+  }
   return [out, null];
 }
 
@@ -240,6 +266,20 @@ export function render(content) {
   let out = src;
   edits.sort((x, y) => y[0] - x[0]);
   for (const [start, end, text] of edits) out = out.slice(0, start) + text + out.slice(end);
+
+  // the colour theme, on <html>: nothing for gold (the design itself)
+  const theme = isObj(content.theme) ? content.theme : {};
+  const preset = THEMES.includes(theme.preset) ? theme.preset : 'gold';
+  if (preset !== 'gold') {
+    let extra = ` data-theme="${preset}"`;
+    if (preset === 'custom') {
+      const given = isObj(theme.custom) ? theme.custom : {};
+      const colours = Object.fromEntries(Object.entries(THEME_COLOURS).map(([k, v]) =>
+        [k, own(given, k) && typeof given[k] === 'string' && COLOUR.test(given[k]) ? given[k] : v]));
+      extra += ' style="' + Object.keys(THEME_COLOURS).map((k) => `--c-${k}:${colours[k]}`).join(';') + '"';
+    }
+    out = out.replace(/<html\b([^>]*)>/, (m, a) => `<html${a}${extra}>`);
+  }
 
   const meta = content.meta, was = t.meta;
   if (meta.title !== was.title) {

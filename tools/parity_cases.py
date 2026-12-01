@@ -50,6 +50,14 @@ for n in range(6):
     c["tastes"] = {r: random.choice(["", "t01", "t52", "t29"]) for r in cms.RECORDS}
     c["links"]["whatsapp"] = random.choice(["", "+972 50 123 4567", "0521112222"])
     renders.append((f"random {n}", c))
+for p in cms.THEMES:                                       # every colour theme on <html>
+    c = copy.deepcopy(current)
+    c["theme"] = {"preset": p, "custom": {"night": "#1A0B2E", "gold": "#C0C0C8", "light": "#EEEAF4", "text": "#F4F1FA"}}
+    renders.append((f"theme {p}", c))
+c = copy.deepcopy(current); c["theme"] = {"preset": "custom", "custom": {"night": '#000" x="', "gold": 5}}
+renders.append(("theme custom with bad colours (render keeps the defaults)", c))
+c = copy.deepcopy(current); c["theme"] = "silver"
+renders.append(("theme not an object", c))
 
 validations = [None, [], {}, {"texts": []}, {"texts": {"nav.about": "plain string"}},
                {"texts": {"nav.about": {"en": 5, "he": None}}}, {"texts": {"__proto__": {"en": "x"}, "constructor": {"en": "y"}}}]
@@ -65,7 +73,14 @@ for s in ["soundcloud.com/x", "http://a.b", "ftp://x.y", "https://nodot", "https
 validations += [{"meta": {"title": ""}}, {"meta": {"title": "   "}}, {"meta": {"title": "x" * 200, "description": "y" * 400}},
                 {"tastes": {"happy": "t34"}}, {"tastes": {"happy": "t99"}}, {"tastes": {"happy": "x"}}, {"tastes": {"happy": 5}},
                 {"tastes": {"hafla": ""}}, {"sections": {"about": "yes", "music": False}}, {"sections": []},
-                {"links": {"whatsapp": 12345, "instagram": None}}, {"extra": 1, "version": "v", "saved": "s"}]
+                {"links": {"whatsapp": 12345, "instagram": None}}, {"extra": 1, "version": "v", "saved": "s"},
+                {"theme": {"preset": "silver"}}, {"theme": {"preset": "pink"}}, {"theme": {"preset": None}}, {"theme": {"preset": []}},
+                {"theme": "neon"}, {"theme": []}, {"theme": {"custom": {"night": "#abcdef"}}},
+                {"theme": {"preset": "custom", "custom": {"night": "#1a0b2e", "gold": "#C0C0C8", "light": "#eeeaf4", "text": "#F4F1FA"}}},
+                {"theme": {"preset": "custom", "custom": {"night": "red"}}}, {"theme": {"preset": "custom", "custom": {"gold": "#12345"}}},
+                {"theme": {"preset": "custom", "custom": {"text": None}}}, {"theme": {"preset": "custom", "custom": {"light": "#1234567"}}},
+                {"theme": {"preset": "custom", "custom": {"night": "#ABCDEF\n"}}}, {"theme": {"preset": "custom", "custom": []}},
+                {"theme": {"preset": "gold", "custom": {"extra": "#000000", "__proto__": "#111111"}}}]
 
 expected_v = []
 for inc in validations:
