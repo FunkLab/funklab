@@ -11,6 +11,15 @@
   - Backup tag `pre-deploy-20261201-1600` on 61881c2.
   - Live deployment before: funklab-4mao68ype.
 - **Gate C:** no code change since the full Gate C of 61881c2 (parity 74/74, locks 24/24, e2e 23/23, browser).
+- **Deployed:** 4755ae2 by git push. Vercel built funklab-kgv378rpb (Ready). LIVE.
+- **After the deploy:**
+  - `/api/admin/state` → `{configured:true, saving:true, signedIn:false, files:{template:true, pool:52}}`, so both variables reach the deployment.
+  - A wrong editor password → 401 "Wrong password." after 1.8 s (not "not set up"), so the password variable is long enough and in force.
+  - `check_deploy.py https://funklabtlv.com` → 83/83 PASS (C:\FunClub\_work\deploys\after-deploy-20261201-4755ae2.txt).
+  - Browser: /admin shows the sign-in form; console clean.
+- **Not checked yet:**
+  - Signing in with the real password, and a real save to GitHub. Only Gabriel knows the password, so he does the first save.
+  - Then check: a commit on main touching only content.json, the page and version.json; Vercel publishes it; `/site/version.json` catches up.
 - **Rollback:** Instant Rollback to funklab-4mao68ype. That brings back "editing is not set up" and touches no content.
 
 ## 01.12.2026 ~02:40 · online editor at /admin · R2 (editor sign-in, writes to the repo) · production · LIVE
