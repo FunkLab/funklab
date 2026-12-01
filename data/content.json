@@ -26,7 +26,7 @@
     },
     "nav.contact": {
       "en": "Contact",
-      "he": "צור קשר"
+      "he": "בואו נעשה פאן"
     },
     "hero.eyebrow": {
       "en": "Dikla & Idan · DJ duo · Tel Aviv",
@@ -390,6 +390,6 @@
     "moments": true,
     "contact": true
   },
-  "saved": "2026-12-01T16:02:29.250Z",
-  "version": "20261201T160229-cf8120"
+  "saved": "2026-12-01T18:28:16.572Z",
+  "version": "20261201T182816-0a3bda"
 }
