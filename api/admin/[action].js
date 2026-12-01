@@ -5,6 +5,7 @@
      GET  content   the content + the editable texts                  PUT  content   save a copy
      GET  history   earlier saves                                     POST restore   bring one back
      GET  pool      the excerpts to pick music from                   POST tastes    save the picks
+     POST republish the published site is still behind the last save (the editor saw it): publish main again
    Every request except state and login needs the signed cookie; every POST and PUT must come from this site as JSON. */
 import { admin, readCookie } from '../_lib/session.js';
 import * as cms from '../_lib/cms.js';
@@ -71,7 +72,7 @@ export async function GET(request) {
 
 export async function POST(request) {
   const act = action(request);
-  if (!['login', 'logout', 'restore', 'tastes'].includes(act)) return json(404, { error: 'Not found.' });
+  if (!['login', 'logout', 'restore', 'tastes', 'republish'].includes(act)) return json(404, { error: 'Not found.' });
   const { data, error } = await body(request);
   if (error) return error;
 
@@ -89,6 +90,13 @@ export async function POST(request) {
   if (!signedIn(request)) return json(401, { error: 'Please sign in again.' });
   if (!gh.configured()) return notSetUp();
   try {
+    if (act === 'republish') {
+      // only for the save main holds now: an older one is followed by a newer save, which is a push of its own
+      const { content: cur, head } = await store.current();
+      if (typeof data.version !== 'string' || data.version !== cur.version) return json(200, { ok: true, sent: false, reason: 'newer' });
+      const sha = await gh.republish(head);
+      return json(200, { ok: true, sent: !!sha, reason: sha ? undefined : 'recent' });
+    }
     if (act === 'tastes') {
       const picks = data.picks !== null && typeof data.picks === 'object' && !Array.isArray(data.picks) ? data.picks : {};
       const { content: cur } = await store.current();

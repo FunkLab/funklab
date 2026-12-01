@@ -48,6 +48,24 @@ export async function history(path, count = 40) {
   return list.map((c) => ({ id: c.sha, saved: c.commit.committer.date, message: c.commit.message }));
 }
 
+/* publishes main again: an empty commit (the same files as the tip) is a new push, which makes Vercel build again,
+   for the rare time it never heard about a save. Skipped when the tip is already such a commit from the last 2
+   minutes, or when main moved meanwhile (that push publishes anyway). Returns the new commit id, or null. */
+export const REPUBLISH = 'Republish: the last save had not reached the site (online editor)';
+export async function republish(head) {
+  const base = await call('GET', `/git/commits/${head}`);
+  const when = Date.parse((base.committer && base.committer.date) || '');
+  if ((base.message || '').startsWith('Republish:') && Date.now() - when < 120000) return null;
+  const made = await call('POST', '/git/commits', { message: REPUBLISH, tree: base.tree.sha, parents: [head] });
+  try {
+    await call('PATCH', `/git/refs/heads/${branch()}`, { sha: made.sha, force: false });
+    return made.sha;
+  } catch (e) {
+    if (e.status === 422) return null;
+    throw e;
+  }
+}
+
 /* one commit with all the files: { path, content } for text, { path, sha } to reuse a file already in the repo.
    If main moves meanwhile (another save, or a code push), it is built again on the new tip. Returns the commit id. */
 export async function commit(files, message) {

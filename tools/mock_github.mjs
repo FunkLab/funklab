@@ -2,13 +2,15 @@
 // it keeps a real git-like history in memory (blob ids are real git ids), refuses a commit that isn't on the tip (422),
 // and "publishes" every new tip by writing its changed files into the folder vercel dev serves, after a delay, the way
 // Vercel would. Nothing here ever talks to the real GitHub.
-// Run: node tools/mock_github.mjs <folder of the test copy> <port> <token>
+// Run: node tools/mock_github.mjs <folder of the test copy> <port> <token> [publish delay ms] [publishes to drop]
+// The last one makes "Vercel" miss that many new tips, to test the editor's automatic re-publish.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, relative } from 'node:path';
 
-const [ROOT, PORT = '5197', TOKEN = 'mock-token-0123456789abcdef', DELAY = '4000'] = process.argv.slice(2);
+const [ROOT, PORT = '5197', TOKEN = 'mock-token-0123456789abcdef', DELAY = '4000', DROP = '0'] = process.argv.slice(2);
+let drops = Number(DROP);                              // new tips "Vercel" never hears about
 const DEPLOY_DELAY = Number(DELAY);                     // how long "Vercel" takes to publish a new tip
 const blobs = new Map();          // blob id -> Buffer
 const trees = new Map();          // tree id -> Map(path -> blob id)
@@ -80,7 +82,7 @@ createServer((req, res) => {
     if (req.method === 'GET' && (x = /^\/git\/ref\/heads\/(.+)$/.exec(p))) return send(res, 200, { object: { sha: head } });
     if (req.method === 'GET' && (x = /^\/git\/commits\/([0-9a-f]{40})$/.exec(p))) {
       const c = commits.get(x[1]);
-      return c ? send(res, 200, { sha: x[1], tree: { sha: c.tree } }) : send(res, 404, { message: 'Not Found' });
+      return c ? send(res, 200, { sha: x[1], tree: { sha: c.tree }, message: c.message, committer: { date: c.date } }) : send(res, 404, { message: 'Not Found' });
     }
     if (req.method === 'POST' && p === '/git/trees') {
       const base = trees.get(body.base_tree);
@@ -104,7 +106,8 @@ createServer((req, res) => {
       if (!c || c.parents[0] !== head) return send(res, 422, { message: 'Update is not a fast forward' });
       head = body.sha;
       log(`main -> ${head.slice(0, 7)} "${c.message}"`);
-      publish(head);
+      if (drops > 0) { drops--; log(`publish of ${head.slice(0, 7)} dropped (as if Vercel never heard about it)`); }
+      else publish(head);
       return send(res, 200, { object: { sha: head } });
     }
     if (req.method === 'GET' && (x = /^\/contents\/(.+)$/.exec(p))) {

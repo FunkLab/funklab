@@ -81,10 +81,15 @@
     if (b === saveBtn) save();
   });
 
-  // after a save: tell when the site visitors see plays the new picks
+  // after a save: tell when the site visitors see plays the new picks. If the site is still behind after about a
+  // minute and a half, ask the server to publish it again (Vercel very rarely misses a save), at most twice.
+  function republish(version) {
+    fetch('/api/admin/republish', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ version: version }) }).catch(function () {});
+  }
   function watchLive(version) {
     waiting = version;
-    var tries = 0;
+    var tries = 0, sent = 0;
     (function check() {
       fetch('/site/version.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -96,7 +101,8 @@
             return;
           }
           if (++tries > 100) { waiting = null; say('נשמר, אבל העדכון באתר מתעכב. כדאי לבדוק שוב בעוד כמה דקות.', 'err'); return; }
-          say('נשמר ✓ האתר מתעדכן, זה לוקח בערך חצי דקה…', 'ok');
+          if (sent < 2 && (tries === 30 || tries === 60)) { sent++; republish(version); }
+          say(sent ? 'נשמר ✓ העדכון באתר התעכב, אז שלחנו אותו שוב. האתר מתעדכן…' : 'נשמר ✓ האתר מתעדכן, זה לוקח בערך חצי דקה…', 'ok');
           setTimeout(check, 3000);
         });
     })();

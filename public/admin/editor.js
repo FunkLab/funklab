@@ -44,9 +44,17 @@
   var editing = false, saving = false, leaving = false;
   var bar, statusEl, langEl, liveEl, saveBtn, discardBtn, toggleBtn, panel;
 
-  /* ---------- online: has the published site caught up with the last save? ---------- */
-  function watchLive(version) {
-    var tries = 0;
+  /* ---------- online: has the published site caught up with the last save? ----------
+     Vercel publishes a save in about half a minute. Once in a while it never hears about the save, so when the
+     site is still behind after about a minute and a half (or at once, for a save older than 3 minutes), the
+     editor asks the server to publish it again (/api/admin/republish), at most twice. */
+  function republish(version) {
+    fetch('/api/admin/republish', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ version: version }) }).catch(function () {});
+  }
+  function watchLive(version, savedAt) {
+    var tries = 0, sent = 0;
+    var old = !!savedAt && Date.now() - Date.parse(savedAt) > 180000;
     (function check() {
       fetch('/site/version.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -60,7 +68,9 @@
           }
           tries++;
           if (tries > 100) { liveEl.textContent = 'נשמר, אבל העדכון באתר מתעכב. כדאי לבדוק שוב בעוד כמה דקות.'; liveEl.className = 'fl-live fl-err'; return; }
-          liveEl.textContent = 'נשמר ✓ האתר שהגולשים רואים מתעדכן, זה לוקח בערך חצי דקה…';
+          if (sent < 2 && ((old && tries === 1) || tries === 30 || tries === 60)) { sent++; republish(version); }
+          liveEl.textContent = sent ? 'נשמר ✓ העדכון באתר התעכב, אז שלחנו אותו שוב. האתר מתעדכן…'
+                                    : 'נשמר ✓ האתר שהגולשים רואים מתעדכן, זה לוקח בערך חצי דקה…';
           liveEl.className = 'fl-live';
           setTimeout(check, 3000);
         });
@@ -518,6 +528,6 @@
     base = d.content; fields = d.fields; draft = clone(base);
     buildSectionTools();
     setEditing(true);
-    if (base.version) watchLive(base.version);
+    if (base.version) watchLive(base.version, base.saved);
   }).catch(function () { say('לא הצלחנו לטעון את העורך. רעננו את הדף.', 'err'); });
 })();

@@ -36,6 +36,12 @@ The online editor is the same editor as the local one (`C:\FunClub\funklab-site`
 - **How a save works:**
   - It becomes one commit on `main`, made through the GitHub API with `FUNKLAB_GITHUB_TOKEN`. The commit holds `data/content.json`, the rendered `public/site/index.html`, `public/site/version.json` and the picked music.
   - Vercel publishes it in about half a minute. The editor bar says when the site visitors see has caught up.
+  - **If the site is still behind after about a minute and a half:** Vercel very rarely never hears about a save. In that case the editor (and the music page) calls `POST /api/admin/republish`.
+    - The server adds an empty commit, "Republish: …", on top of main, which makes Vercel build again.
+    - It does this only for the save main holds now. If the tip is already a republish from the last 2 minutes, it skips.
+    - It does this at most twice per watch.
+    - For a save older than 3 minutes, the editor asks at once when it opens.
+    - Test it with the stand-in: launch config `github-mock-drop` makes it drop the next publish.
   - The editor itself always shows the latest save, because `api/admin-page.js` renders it from the repo.
 - **History:** the git history of `data/content.json` is the list of earlier versions.
 - **Code:**

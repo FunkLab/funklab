@@ -45,7 +45,10 @@
     - `public/site/index.html`
     - `public/site/version.json`
     - `public/site/media/taste-*.m4a`
-  - כל commit כזה עובר בדיקה בשרת (`cms.validate`) לפני השמירה.
+  - **חריג אחד, commit ריק בשם "Republish: ...":** לפעמים Vercel לא שומע על שמירה.
+    - אם האתר לא התעדכן אחרי כדקה וחצי, העורך שולח commit ריק כדי ש־Vercel יבנה שוב. הוא עושה את זה לכל היותר פעמיים.
+    - ה־commit לא נוגע באף קובץ.
+  - כל commit של שמירה עובר בדיקה בשרת (`cms.validate`) לפני השמירה.
   - שינוי קוד ממשיך לעבור את כל הנוהל הזה.
 - **לפני כל push של קוד:** `git pull --rebase origin main`, כי ייתכן שהעורך שמר בינתיים. אסור לדרוס את `data/content.json`.
 - **מגבלה:** צוות Hobby לא יכול לפרוס repo פרטי של ארגון. ה־repo ציבורי, ולכן אסור שייכנס אליו סוד.

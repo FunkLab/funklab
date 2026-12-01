@@ -168,6 +168,23 @@ await check('music: back to the original pick', async () => {
   const r = await req('/api/admin/tastes', { method: 'POST', cookie: ADMIN, body: { picks: { happy: firstVersion.tastes.happy } } });
   assert.equal(r.status, 200); await waitPublished(r.json.version, ADMIN);
 });
+await check('republish: needs signing in (401) and this site (403)', async () => {
+  assert.equal((await req('/api/admin/republish', { method: 'POST', body: { version: 'x' } })).status, 401);
+  assert.equal((await req('/api/admin/republish', { method: 'POST', cookie: ADMIN, body: { version: 'x' }, origin: 'https://evil.example' })).status, 403);
+});
+await check('republish: an older version is not sent; the current one is, once, without a new saved version', async () => {
+  const cur = (await req('/api/admin/content', { cookie: ADMIN })).json.content;
+  const before = (await req('/api/admin/history', { cookie: ADMIN })).json.versions.length;
+  let r = await req('/api/admin/republish', { method: 'POST', cookie: ADMIN, body: { version: 'older-one' } });
+  assert.equal(r.status, 200); assert.equal(r.json.sent, false); assert.equal(r.json.reason, 'newer');
+  r = await req('/api/admin/republish', { method: 'POST', cookie: ADMIN, body: { version: cur.version } });
+  assert.equal(r.status, 200, r.text); assert.equal(r.json.sent, true);
+  r = await req('/api/admin/republish', { method: 'POST', cookie: ADMIN, body: { version: cur.version } });
+  assert.equal(r.json.sent, false); assert.equal(r.json.reason, 'recent');
+  assert.equal((await req('/api/admin/history', { cookie: ADMIN })).json.versions.length, before, 'it added a saved version');
+  assert.equal((await req('/api/admin/content', { cookie: ADMIN })).json.content.version, cur.version);
+  await waitPublished(cur.version, ADMIN);
+});
 await check('a forged editor cookie opens nothing', async () => {
   const forged = 'fl_admin=a1.9999999999.' + 'A'.repeat(43);
   assert.equal((await req('/api/admin/content', { cookie: forged })).status, 401);
