@@ -220,6 +220,7 @@
 
   function setEditing(on) {
     editing = on;
+    if (!on && themeBox && !themeBox.hidden) themeBox.hidden = true;    // the preview shows the page alone
     root.toggleAttribute('data-editing', on);
     applySections();
     inPlace().forEach(function (el) {
@@ -249,7 +250,7 @@
   // while editing, a click on a text edits it (instead of following its link or pressing its button),
   // and links don't take you away from the page
   document.addEventListener('click', function (e) {
-    if (!editing || e.target.closest('.fl-editor, .fl-panel, .fl-sec-tool')) return;
+    if (!editing || e.target.closest('.fl-editor, .fl-panel, .fl-sec-tool, .fl-theme')) return;
     var ed = e.target.closest('[data-edit]:not([data-edit-panel])');
     if (ed) {
       e.preventDefault(); e.stopPropagation();
@@ -280,6 +281,11 @@
   function save() {
     if (saving || !dirty()) return;
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+    if (themeProblems().length) {           // an unreadable custom theme is not saved
+      openThemeBox(); showContrast();
+      say('אי אפשר לשמור: צבעי הערכה לא מספיק קריאים. הפרטים בחלון "ערכת צבעים".', 'err');
+      return;
+    }
     saving = true; refresh();
     fetch('/api/admin/content', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: draft })
@@ -455,6 +461,115 @@
       }).catch(function () { say('אין חיבור לאתר. נסו שוב.', 'err'); });
   }
 
+  /* ---------- the colour theme ----------
+     The themes live in css/style.css (data-theme on <html>). These are their four main colours, for the swatches
+     and as a start for a custom theme: keep them in step with style.css. The box sits beside the page, so the
+     page behind it shows the theme while choosing; it is saved with everything else by "שמירה". */
+  var THEMES = [
+    { id: 'gold', name: 'זהב ושמפניה', c: { night: '#0A1230', gold: '#D9B45A', light: '#F4EAD6', text: '#F5EEDF' } },
+    { id: 'silver', name: 'כסף וסגול', c: { night: '#1C1036', gold: '#C9CED9', light: '#EFEBF7', text: '#F4F1FA' } },
+    { id: 'rose', name: 'רוז גולד ויין', c: { night: '#2B0E18', gold: '#E8AB8E', light: '#F8EBE5', text: '#FCF1EC' } },
+    { id: 'neon', name: 'טורקיז ניאון', c: { night: '#050C26', gold: '#41E2D2', light: '#E7FAF7', text: '#EAF7FF' } },
+    { id: 'sunset', name: 'שקיעה כתומה', c: { night: '#21100A', gold: '#F2A644', light: '#FBEFDF', text: '#FFF4E8' } }
+  ];
+  var COLOURS = [['night', 'רקע כהה', 'הרקע של רוב האתר'], ['gold', 'צבע המתכת', 'כותרות, כפתורים, קווים, הלוגו והכדור'],
+                 ['light', 'רקע בהיר', 'החלקים הבהירים באתר'], ['text', 'טקסט', 'הטקסט על הרקע הכהה']];
+  var themeBox;
+  function themeOf(id) { return THEMES.filter(function (t) { return t.id === id; })[0]; }
+  function applyTheme() {
+    var t = draft.theme;
+    if (t.preset === 'gold') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t.preset);
+    COLOURS.forEach(function (x) {
+      if (t.preset === 'custom') root.style.setProperty('--c-' + x[0], t.custom[x[0]]);
+      else root.style.removeProperty('--c-' + x[0]);
+    });
+    document.dispatchEvent(new CustomEvent('funklab:theme'));     // the mirror balls and the sparkles take it too
+  }
+  // readability (WCAG contrast): text and the metal colour on the dark background, and the dark on the light parts
+  function luminance(hex) {
+    var c = [1, 3, 5].map(function (i) {
+      var v = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) { var x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function themeProblems() {
+    var t = draft.theme, c = t.custom, out = [];
+    if (t.preset !== 'custom') return out;
+    if (contrast(c.text, c.night) < 4.5) out.push('הטקסט לא בולט מספיק על הרקע הכהה.');
+    if (contrast(c.gold, c.night) < 4.5) out.push('צבע המתכת לא בולט מספיק על הרקע הכהה.');
+    if (contrast(c.night, c.light) < 4.5) out.push('הרקע הבהיר קרוב מדי לרקע הכהה, ולכן הטקסט בחלקים הבהירים לא יהיה קריא.');
+    return out;
+  }
+  function showContrast() {
+    var el = $('.fl-contrast', themeBox);
+    if (!el) return;
+    var p = themeProblems();
+    el.className = 'fl-contrast ' + (p.length ? 'fl-bad' : 'fl-good');
+    el.textContent = p.length ? '✗ ' + p.join(' ✗ ') + ' אי אפשר לשמור ככה, כי האתר חייב להיות קריא לכולם.'
+                              : '✓ כל הצבעים קריאים.';
+  }
+  function paintSwatches() {
+    $$('[data-c]', themeBox).forEach(function (i) {
+      var k = i.getAttribute('data-c').split('.');
+      i.style.background = k[0] === 'custom' ? draft.theme.custom[k[1]] : themeOf(k[0]).c[k[1]];
+    });
+  }
+  function buildThemeBox() {
+    var t = draft.theme;
+    var h = '<header><h2 id="fl-theme-title">ערכת צבעים</h2>' +
+            '<button type="button" class="fl-x" data-act="theme-close" aria-label="סגירה">×</button></header>' +
+            '<p class="fl-note">לוחצים על ערכה ורואים אותה מיד על האתר. היא נשמרת רק בכפתור "שמירה" שבסרגל.</p>' +
+            '<div class="fl-themes" role="radiogroup" aria-labelledby="fl-theme-title">';
+    THEMES.concat([{ id: 'custom', name: 'ערכה משלכם' }]).forEach(function (x) {
+      var on = t.preset === x.id, src = x.id === 'custom' ? 'custom' : x.id;
+      h += '<button type="button" class="fl-theme-card" role="radio" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) +
+           '" data-theme-pick="' + x.id + '"><span class="fl-sw" aria-hidden="true"><i data-c="' + src + '.night"></i>' +
+           '<i data-c="' + src + '.gold"></i><i data-c="' + src + '.light"></i></span><span>' + x.name +
+           (x.id === 'gold' ? ' <small>· המקורית</small>' : '') + '</span></button>';
+    });
+    h += '</div><div class="fl-custom"' + (t.preset === 'custom' ? '' : ' hidden') + '>' +
+         '<h3>הצבעים של הערכה שלכם</h3><div class="fl-colours">';
+    COLOURS.forEach(function (x) {
+      h += '<label class="fl-colour"><input type="color" data-colour="' + x[0] + '" value="' + t.custom[x[0]].toLowerCase() + '">' +
+           '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></label>';
+    });
+    h += '</div><p class="fl-note">להתחיל מערכה מוכנה:</p><div class="fl-starts">';
+    THEMES.forEach(function (x) { h += '<button type="button" class="fl-btn" data-theme-start="' + x.id + '">' + x.name + '</button>'; });
+    h += '</div><p class="fl-contrast" role="status" aria-live="polite"></p></div>';
+    themeBox.innerHTML = h;
+    paintSwatches();
+    showContrast();
+  }
+  function setCustom(colours) {
+    draft.theme.custom = clone(colours);
+    $$('[data-colour]', themeBox).forEach(function (i) { i.value = colours[i.getAttribute('data-colour')].toLowerCase(); });
+  }
+  function pickTheme(id) {
+    var was = draft.theme.preset;
+    // the first custom theme starts from the ready one that was on, instead of from gold
+    if (id === 'custom' && was !== 'custom' && was !== 'gold' &&
+        JSON.stringify(draft.theme.custom) === JSON.stringify(themeOf('gold').c)) setCustom(themeOf(was).c);
+    draft.theme.preset = id;
+    $$('[data-theme-pick]', themeBox).forEach(function (b) {
+      var on = b.getAttribute('data-theme-pick') === id;
+      b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1;
+    });
+    $('.fl-custom', themeBox).hidden = id !== 'custom';
+    applyTheme(); paintSwatches(); showContrast(); refresh();
+  }
+  function barHeight() { root.style.setProperty('--fl-bar-h', bar.offsetHeight + 'px'); }   // on a phone the box sits above the bar
+  window.addEventListener('resize', function () { if (themeBox && !themeBox.hidden) barHeight(); });
+  function openThemeBox() {
+    if (!themeBox.hidden) return;
+    barHeight();
+    buildThemeBox();
+    themeBox.hidden = false;
+    $('[aria-checked="true"]', themeBox).focus();
+  }
+  function closeThemeBox() { themeBox.hidden = true; refresh(); }
+
   /* ---------- the bar ---------- */
   function build() {
     bar = document.createElement('div');
@@ -466,6 +581,7 @@
         '<span class="fl-live" role="status" aria-live="polite"></span></p>' +
       '<div class="fl-actions">' +
         '<button type="button" class="fl-btn" data-act="panel">פרטים וקישורים</button>' +
+        '<button type="button" class="fl-btn" data-act="theme">ערכת צבעים</button>' +
         '<button type="button" class="fl-btn" data-act="tastes">המוזיקה בתקליטים</button>' +
         '<button type="button" class="fl-btn" data-act="toggle"></button>' +
         '<button type="button" class="fl-btn" data-act="discard" hidden>ביטול השינויים</button>' +
@@ -484,7 +600,39 @@
       else if (act === 'discard') discard();
       else if (act === 'logout') logout();
       else if (act === 'panel') openPanel();
+      else if (act === 'theme') { if (themeBox.hidden) openThemeBox(); else closeThemeBox(); }
       else if (act === 'tastes') location.assign('/admin/tastes');
+    });
+
+    themeBox = document.createElement('div');
+    themeBox.className = 'fl-theme'; themeBox.hidden = true;
+    themeBox.setAttribute('dir', 'rtl'); themeBox.setAttribute('lang', 'he');
+    themeBox.setAttribute('role', 'region'); themeBox.setAttribute('aria-labelledby', 'fl-theme-title');
+    document.body.appendChild(themeBox);
+    themeBox.addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="theme-close"]')) return closeThemeBox();
+      var pick = e.target.closest('[data-theme-pick]');
+      if (pick) return pickTheme(pick.getAttribute('data-theme-pick'));
+      var start = e.target.closest('[data-theme-start]');
+      if (start) { setCustom(themeOf(start.getAttribute('data-theme-start')).c); applyTheme(); paintSwatches(); showContrast(); refresh(); }
+    });
+    var queued = false;
+    themeBox.addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-colour');
+      if (!k) return;
+      draft.theme.custom[k] = e.target.value.toUpperCase();
+      paintSwatches(); showContrast(); refresh();
+      if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; applyTheme(); }); }
+    });
+    // arrows move between the themes, as in any group of radio buttons
+    themeBox.addEventListener('keydown', function (e) {
+      var card = e.target.closest('[data-theme-pick]');
+      if (!card || ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var cards = $$('[data-theme-pick]', themeBox), i = cards.indexOf(card);
+      var step = (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? 1 : -1;      // right to left: left is "next"
+      var next = cards[(i + step + cards.length) % cards.length];
+      pickTheme(next.getAttribute('data-theme-pick')); next.focus();
     });
 
     panel = document.createElement('div');
@@ -509,6 +657,7 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !panel.hidden) closePanel();
+      else if (e.key === 'Escape' && !themeBox.hidden) closeThemeBox();
       if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.code === 'KeyS')) { e.preventDefault(); save(); }
     });
   }
@@ -525,7 +674,9 @@
     });
   }).then(function (d) {
     if (!d) return;
-    base = d.content; fields = d.fields; draft = clone(base);
+    base = d.content; fields = d.fields;
+    if (!base.theme) base.theme = { preset: 'gold', custom: clone(themeOf('gold').c) };   // a copy from before the themes
+    draft = clone(base);
     buildSectionTools();
     setEditing(true);
     if (base.version) watchLive(base.version, base.saved);

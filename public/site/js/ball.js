@@ -9,13 +9,41 @@
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
 
   // אורות במצב רגיל: שמפניה, זהב ונגיעה של כחול לילה
-  var CALM = [
-    { d: norm([-0.55, 0.62, 0.62]), c: hexRgb('FFF6DE'), k: 16, s: 1.25 },
-    { d: norm([0.72, 0.28, 0.66]), c: hexRgb('F4C65E'), k: 14, s: 1.05 },
-    { d: norm([0.05, -0.68, 0.74]), c: hexRgb('9DB2FF'), k: 22, s: 0.6 },
-    { d: norm([-0.85, -0.15, 0.5]), c: hexRgb('E9B44C'), k: 20, s: 0.85 },
-    { d: norm([0.2, 0.95, 0.25]), c: hexRgb('FFF1C8'), k: 10, s: 0.7 }
+  var CALM_DIRS = [
+    { d: norm([-0.55, 0.62, 0.62]), k: 16, s: 1.25 },
+    { d: norm([0.72, 0.28, 0.66]), k: 14, s: 1.05 },
+    { d: norm([0.05, -0.68, 0.74]), k: 22, s: 0.6 },
+    { d: norm([-0.85, -0.15, 0.5]), k: 20, s: 0.85 },
+    { d: norm([0.2, 0.95, 0.25]), k: 10, s: 0.7 }
   ];
+  // the gold design's colours: the lights, the ball's dark body, and the menu marks.
+  // Another colour theme (data-theme on <html>, chosen in the editor) gives its own, read from the page's CSS.
+  var GOLD = { calm: ['FFF6DE', 'F4C65E', '9DB2FF', 'E9B44C', 'FFF1C8'], body: ['#2a3456', '#04071a'],
+               mark: ['#B8872A', '#FFF4C9', '#F6DE98', '#C99A3E'] };
+  function cssHex(name) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return /^#[0-9a-f]{6}$/i.test(v) ? v.slice(1) : null;
+  }
+  function mix(a, b, t) {   // two colours as 'RRGGBB'; t is b's share
+    var x = hexRgb(a), y = hexRgb(b);
+    return x.map(function (v, i) { return ('0' + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join('');
+  }
+  function themeColors() {
+    var th = document.documentElement.getAttribute('data-theme');
+    if (!th || th === 'gold') return GOLD;
+    var gold = cssHex('--t-gold'), night = cssHex('--t-night'), text = cssHex('--t-text');
+    if (!gold || !night || !text) return GOLD;
+    // a ready theme names every shade; a custom one names four, so the rest is mixed here as the CSS does
+    var hi = cssHex('--t-gold-hi') || mix(gold, 'ffffff', 0.65), lo = cssHex('--t-gold-lo') || mix(gold, '000000', 0.34);
+    var night2 = cssHex('--t-night-2') || mix(night, 'ffffff', 0.08), glow = cssHex('--t-glow') || mix(text, gold, 0.25);
+    return { calm: [mix(hi, 'ffffff', 0.4), gold, glow, mix(gold, lo, 0.3), hi],
+             body: ['#' + mix(night2, text, 0.25), '#' + mix(night, '000000', 0.6)],
+             mark: ['#' + lo, '#' + hi, '#' + mix(gold, hi, 0.5), '#' + mix(gold, lo, 0.3)] };
+  }
+  function makeCalm(hexes) {
+    return CALM_DIRS.map(function (L, i) { return { d: L.d, c: hexRgb(hexes[i]), k: L.k, s: L.s }; });
+  }
+  var COL = themeColors(), CALM = makeCalm(COL.calm);
   // צבעי מסיבה
   var PARTY = ['FF3D8B', '35E0FF', 'B46BFF', 'FFD34D', '5CFF9D', 'FF6A3D'].map(hexRgb);
 
@@ -92,7 +120,7 @@
 
     // הרובה: המרווחים הכהים בין המראות
     var g0 = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-    g0.addColorStop(0, '#2a3456'); g0.addColorStop(1, '#04071a');
+    g0.addColorStop(0, COL.body[0]); g0.addColorStop(1, COL.body[1]);
     ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
 
     function proj(th, ph) {
@@ -161,7 +189,7 @@
           ctx.lineWidth = lw * (1 + 0.15 * lit);
           // bright gold, like the site's buttons, brightening as the icon faces the viewer
           var last = pts[pts.length - 1], gg = ctx.createLinearGradient(pts[0][0], pts[0][1] - lw, last[0], last[1] + lw);
-          gg.addColorStop(0, '#B8872A'); gg.addColorStop(0.45, lit > 0.5 ? '#FFF4C9' : '#F6DE98'); gg.addColorStop(1, '#C99A3E');
+          gg.addColorStop(0, COL.mark[0]); gg.addColorStop(0.45, lit > 0.5 ? COL.mark[1] : COL.mark[2]); gg.addColorStop(1, COL.mark[3]);
           ctx.strokeStyle = gg; ctx.globalAlpha = (0.88 + 0.12 * lit) * al;
           ctx.stroke();
           ctx.globalAlpha = 1;
@@ -234,6 +262,12 @@
       if (reduce || still) { b.party = b.partyTarget; b.draw(); }
     });
   };
+  // the editor changed the colour theme (it sends "funklab:theme"): take the new colours and redraw
+  MirrorBall.retheme = function () {
+    COL = themeColors(); CALM = makeCalm(COL.calm);
+    MirrorBall.all.forEach(function (b) { b.draw(); });
+  };
+  document.addEventListener('funklab:theme', MirrorBall.retheme);
   MirrorBall.setStill = function (on) {
     still = !!on;
     if (still) MirrorBall.all.forEach(function (b) { b.draw(); }); else loop();

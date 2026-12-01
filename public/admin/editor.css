@@ -119,3 +119,42 @@ html[data-editing] a.fl-off-link{opacity:.45;text-decoration:line-through!import
 .fl-checks{display:grid;gap:6px;margin-top:10px}
 .fl-check{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;background:rgba(245,238,223,.05);cursor:pointer;font-weight:600}
 .fl-check input{width:20px;height:20px;margin:0;accent-color:#D9B45A;cursor:pointer}
+
+/* ---------- the colour theme: a box beside the page (not over it), so the page shows each theme while choosing ---------- */
+.fl-theme{
+  position:fixed;z-index:205;top:14px;left:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100vh - 160px);overflow:auto;
+  padding:16px 18px 18px;border-radius:18px;background:rgba(8,13,36,.96);color:#F5EEDF;font:15px/1.5 "Rubik",system-ui,sans-serif;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.85),inset 0 0 0 1px rgba(217,180,90,.5);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.fl-theme[hidden],.fl-theme [hidden]{display:none!important}
+.fl-theme *{box-sizing:border-box}
+.fl-theme header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.fl-theme h2{margin:0;font-size:20px;font-weight:700;color:#FBEBC0}
+.fl-theme h3{margin:18px 0 8px;font-size:15px;font-weight:600;color:#D9B45A}
+.fl-theme :focus-visible{outline:2px solid #FBEBC0;outline-offset:3px}
+.fl-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.fl-theme-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:44px;padding:10px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(245,238,223,.16);background:rgba(245,238,223,.04);color:inherit;font:600 14px/1.3 "Rubik",system-ui,sans-serif;text-align:start;
+}
+.fl-theme-card:hover{background:rgba(245,238,223,.09)}
+.fl-theme-card[aria-checked="true"]{border-color:#D9B45A;box-shadow:0 0 0 2px #D9B45A;background:rgba(217,180,90,.12)}
+.fl-theme-card small{font-weight:400;color:rgba(245,238,223,.7)}
+.fl-sw{display:flex;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.fl-sw i{display:block;width:36px;height:22px}
+.fl-colours{display:grid;gap:10px}
+.fl-colour{display:flex;align-items:center;gap:12px;cursor:pointer}
+.fl-colour input{flex:none;width:54px;height:42px;padding:2px;border:1px solid rgba(245,238,223,.35);border-radius:10px;background:transparent;cursor:pointer}
+.fl-colour b{display:block;font-size:14px;font-weight:600}
+.fl-colour small{display:block;font-size:13px;color:rgba(245,238,223,.68)}
+.fl-starts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fl-starts .fl-btn{min-height:34px;padding:0 12px;font-size:13px}
+.fl-theme .fl-note{margin-top:12px}
+.fl-contrast{margin:14px 0 0;font-size:14px;font-weight:600}
+.fl-contrast.fl-good{color:#9FE3B0}
+.fl-contrast.fl-bad{color:#FF8A97}
+/* on a phone the box sits above the bar, over the lower half of the page */
+@media (max-width:700px){
+  .fl-theme{top:auto;bottom:calc(var(--fl-bar-h,170px) + 26px + env(safe-area-inset-bottom,0px));left:12px;width:calc(100vw - 24px);max-height:46vh}
+}

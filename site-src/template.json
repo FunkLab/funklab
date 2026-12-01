@@ -1,6 +1,6 @@
 {
  "note": "Made by tools/sync_site.py from funklab-site/src/index.html. Do not edit.",
- "template": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>FUNKLAB</title>\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"favicon.png?v=ball\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"icon-192.png?v=ball\">\n<link rel=\"apple-touch-icon\" href=\"apple-touch-icon.png?v=ball\">\n<meta name=\"description\" content=\"FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..800;1,300..800&display=swap\" rel=\"stylesheet\">\n<script src=\"js/a11y-early.js?v=504bc69540\"></script>\n<link rel=\"stylesheet\" href=\"css/style.css?v=ce8e5fce30\">\n</head>\n<body>\n\n<!-- first stops for the keyboard: skip to the content, the accessibility menu, the cookie choice -->\n<a class=\"skip-link\" href=\"#main\" data-he=\"דילוג לתוכן הראשי\">Skip to main content</a>\n<button class=\"a11y-fab\" id=\"a11y-open\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"a11y-panel\" aria-label=\"Accessibility menu\" data-he-aria=\"תפריט נגישות\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"4\" r=\"2.2\"/><path d=\"M3.7 7.5a1.05 1.05 0 0 1 1.3-.75c2.3.62 4.65.93 7 .93s4.7-.31 7-.93a1.05 1.05 0 1 1 .55 2.03c-1.85.5-3.75.82-5.65.95v3.4l1.95 6.95a1.05 1.05 0 0 1-2.02.57L12 14.9l-1.83 5.75a1.05 1.05 0 0 1-2.02-.57l1.95-6.95v-3.4c-1.9-.13-3.8-.45-5.65-.95a1.05 1.05 0 0 1-.75-1.28z\"/></svg>\n</button>\n<section class=\"cookie-bar\" id=\"cookie-bar\" aria-labelledby=\"cookie-bar-title\" hidden>\n  <div class=\"cookie-in\">\n    <div class=\"cookie-copy\">\n      <p class=\"cookie-title\" id=\"cookie-bar-title\" data-he=\"עוגיות ופרטיות\">Cookies &amp; privacy</p>\n      <p class=\"cookie-text\" data-edit=\"cookies.bar\" data-he=\"אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע.\">We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.</p>\n    </div>\n    <div class=\"cookie-actions\">\n      <button type=\"button\" class=\"cbtn\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n      <button type=\"button\" class=\"cbtn\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      <button type=\"button\" class=\"cbtn link\" data-consent-settings data-he=\"הגדרות\">Settings</button>\n      <button type=\"button\" class=\"cbtn link\" data-open=\"privacy-policy\" data-he=\"מדיניות\">Policy</button>\n    </div>\n  </div>\n</section>\n\n<div class=\"scene-stage\" id=\"scene-stage\" aria-hidden=\"true\">\n  <div class=\"scene on\"><video src=\"media/scene-club.mp4\" poster=\"media/scene-club.jpg\" muted loop playsinline autoplay preload=\"auto\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-duo.mp4\" poster=\"media/scene-duo.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-decks.mp4\" poster=\"media/scene-decks.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-floor.mp4\" poster=\"media/scene-floor.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-red.mp4\" poster=\"media/scene-red.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene-shade\"></div>\n  <div class=\"scene-dust\"></div>\n</div>\n<div class=\"beam-layer\" id=\"beam-layer\" aria-hidden=\"true\"><div class=\"beam\"></div><div class=\"flare\"></div></div>\n\n<div class=\"demo-bar\"><b data-edit=\"demo.title\" data-he=\"דמו לבדיקה\">Demo for review</b> · <span data-edit=\"demo.note\" data-he=\"טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים\">Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet</span></div>\n\n<header class=\"site-head\" id=\"top\">\n  <div class=\"wrap head-in\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold-256.webp\" width=\"256\" height=\"256\" alt=\"FUNKLAB\"></a>\n    <nav class=\"nav\" id=\"nav\" aria-label=\"Main navigation\" data-he-aria=\"ניווט ראשי\">\n      <a href=\"#about\" data-edit=\"nav.about\" data-he=\"אודות\">About</a>\n      <a href=\"#music\" data-edit=\"nav.music\" data-he=\"טעימות\">Tastes</a>\n      <a href=\"#moments\" data-edit=\"nav.moments\" data-he=\"על הרחבה\">On the floor</a>\n      <a href=\"#contact\" data-edit=\"nav.contact\" data-he=\"צור קשר\">Contact</a>\n    </nav>\n    <div class=\"head-tools\">\n      <div class=\"langs\" role=\"group\" aria-label=\"Language · שפה\">\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"he\" lang=\"he\" aria-pressed=\"false\" aria-label=\"עברית\"><span class=\"flag\"><svg viewBox=\"0 0 220 160\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"220\" height=\"160\" fill=\"#fff\"/><rect y=\"15\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><rect y=\"120\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><g fill=\"none\" stroke=\"#0038B8\" stroke-width=\"5.5\"><path d=\"M110 52.5 133.8 93.75H86.2Z\"/><path d=\"M110 107.5 133.8 66.25H86.2Z\"/></g></svg></span></button>\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\"><span class=\"flag\"><svg viewBox=\"0 0 60 30\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><clipPath id=\"uk-s\"><path d=\"M0,0v30h60v-30z\"/></clipPath><clipPath id=\"uk-t\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath><g clip-path=\"url(#uk-s)\"><path d=\"M0,0v30h60v-30z\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#uk-t)\" stroke=\"#C8102E\" stroke-width=\"4\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></g></svg></span></button>\n      </div>\n      <button class=\"mini-ball party-trigger\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party\" data-he-aria=\"להתחיל את המסיבה\"><canvas id=\"mini-ball\"></canvas></button>\n      <button class=\"menu-btn\" id=\"menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"nav\" aria-label=\"Menu\" data-he-aria=\"תפריט\">\n        <canvas id=\"menu-ball\" aria-hidden=\"true\"></canvas>\n      </button>\n    </div>\n  </div>\n</header>\n\n<main id=\"main\" tabindex=\"-1\">\n\n<!-- ========== hero ========== -->\n<section class=\"hero\" data-section=\"hero\" data-scene=\"0\" aria-labelledby=\"hero-title\">\n  <div class=\"wrap hero-grid\">\n    <div class=\"hero-copy\">\n      <p class=\"eyebrow\" data-edit=\"hero.eyebrow\" data-he=\"דקלה ועידן · צמד DJ · תל אביב\">Dikla &amp; Idan · DJ duo · Tel Aviv</p>\n      <h1 class=\"wordmark\" id=\"hero-title\"><span class=\"gold-text\" data-edit=\"hero.wordmark\" data-he=\"FUNKLAB\">FUNKLAB</span></h1>\n      <p class=\"lede\" data-edit=\"hero.lede\" data-he=\"דיסקו, פאנק והאוס.\">Disco, funk &amp; house.</p>\n      <div class=\"ctas\">\n        <a class=\"btn ghost\" href=\"#moments\" data-edit=\"hero.watch\" data-he=\"לצפייה\">Watch</a>\n      </div>\n    </div>\n\n    <div class=\"stage\">\n      <div class=\"glow\" aria-hidden=\"true\"></div>\n      <div class=\"rays\" aria-hidden=\"true\"></div>\n      <div class=\"ball-hang\" id=\"hero-ball-wrap\">\n        <span class=\"chain\" aria-hidden=\"true\"></span>\n        <button class=\"ball-btn party-trigger\" id=\"hero-ball\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party: party lights for a few seconds\" data-he-aria=\"להתחיל את המסיבה: אורות מסיבה לכמה שניות\">\n          <canvas id=\"hero-ball-canvas\"></canvas>\n        </button>\n      </div>\n      <p class=\"ball-hint\" aria-hidden=\"true\" data-edit=\"hero.ballHint\" data-he=\"לחצו על הכדור\">Tap the ball</p>\n      <span class=\"twinkle\" style=\"--x:2%;--y:18%;--d:.2s;--s:16px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:94%;--y:12%;--d:1.4s\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:4%;--y:70%;--d:2.3s;--s:10px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:90%;--y:62%;--d:.9s;--s:14px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:84%;--y:84%;--d:2.8s;--s:9px\" aria-hidden=\"true\"></span>\n    </div>\n  </div>\n</section>\n\n<!-- ========== about ========== -->\n<section class=\"sec about\" id=\"about\" data-section=\"about\" data-scene=\"1\" aria-labelledby=\"about-title\">\n  <div class=\"wrap about-grid\">\n    <div class=\"collage\">\n      <figure class=\"photo main\"><img src=\"media/bar-dance.jpg\" width=\"1400\" height=\"932\" alt=\"Idan and Dikla dancing behind the decks\" data-he-alt=\"עידן ודקלה רוקדים מאחורי העמדה\"></figure>\n      <figure class=\"photo second\"><img src=\"media/day-umbrellas.jpg\" width=\"1124\" height=\"1400\" alt=\"Dikla and Idan waving from the stage\" data-he-alt=\"דקלה ועידן מנופפים מהבמה\"></figure>\n      <div class=\"spin-sticker\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 200 200\">\n          <defs><path id=\"circ\" d=\"M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0\"/></defs>\n          <text font-family=\"Rubik, Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" letter-spacing=\"5.2\" fill=\"currentColor\"><textPath href=\"#circ\">DISCO ✦ FUNK ✦ HOUSE ✦ TLV ✦</textPath></text>\n        </svg>\n        <canvas id=\"sticker-ball\"></canvas>\n      </div>\n    </div>\n    <div class=\"about-copy\">\n      <p class=\"kicker\" data-edit=\"about.kicker\" data-he=\"אודות\">About</p>\n      <h2 id=\"about-title\" data-edit=\"about.title\" data-he=\"דקלה ועידן\">Dikla &amp; Idan</h2>\n      <p class=\"body\" data-edit=\"about.body\" data-he=\"דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב.\">Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.</p>\n      <div class=\"people\">\n        <div class=\"person\">\n          <h3 data-edit=\"about.dikla.name\" data-he=\"דקלה\">Dikla</h3>\n          <a href=\"https://www.instagram.com/diklates/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-dikla\"><bdi data-show=\"instagram-dikla\">@diklates</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.dikla.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלה\">A short personal line about her style</span></p>\n        </div>\n        <div class=\"person\">\n          <h3 data-edit=\"about.idan.name\" data-he=\"עידן\">Idan</h3>\n          <a href=\"https://www.instagram.com/idanter/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-idan\"><bdi data-show=\"instagram-idan\">@idanter</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.idan.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלו\">A short personal line about his style</span></p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n\n<!-- ========== music ========== -->\n<section class=\"sec music\" id=\"music\" data-section=\"music\" data-scene=\"2\" aria-labelledby=\"music-title\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"music.kicker\" data-he=\"מוזיקה\">Music</p>\n      <h2 id=\"music-title\"><span data-edit=\"music.title\" data-he=\"\">A</span> <span class=\"gold-text\" data-edit=\"music.titleAccent\" data-he=\"טעימות\">taste</span></h2>\n      <p class=\"intro\" data-edit=\"music.intro\" data-he=\"שלוש טעימות קטנות מהלילה.\">Three little tastes of the night.</p>\n      <p class=\"beat-hint\" data-edit=\"music.beatHint\" data-he=\"לחצו על תקליט לטעימה\">Tap a record for a taste</p>\n    </div>\n    <div class=\"records\">\n      <article class=\"record r-happy\">\n        <button class=\"deck\" type=\"button\" data-beat=\"happy\" aria-pressed=\"false\" aria-label=\"Play a short happy piece\" data-he-aria=\"לנגן קטע שמח קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.happy.name\" data-he=\"שמח\">Happy</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.happy.name\" data-he=\"שמח\">Happy</h3>\n        <p data-edit=\"music.happy.text\" data-he=\"מחיאות כפיים, מעגלים ושמחה גדולה.\">Clapping, circles and pure joy.</p>\n        <span class=\"todo\" data-set-todo=\"happy\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"happy\" data-edit=\"music.happy.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-hafla\">\n        <button class=\"deck\" type=\"button\" data-beat=\"hafla\" aria-pressed=\"false\" aria-label=\"Play a short hafla piece\" data-he-aria=\"לנגן קטע חפלה קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.hafla.name\" data-he=\"חפלה\">Hafla</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.hafla.name\" data-he=\"חפלה\">Hafla</h3>\n        <p data-edit=\"music.hafla.text\" data-he=\"דרבוקה, כינורות והמון נשמה.\">Darbuka, strings and a whole lot of soul.</p>\n        <span class=\"todo\" data-set-todo=\"hafla\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"hafla\" data-edit=\"music.hafla.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-israeli\">\n        <button class=\"deck\" type=\"button\" data-beat=\"israeli\" aria-pressed=\"false\" aria-label=\"Play a short Israeli piece\" data-he-aria=\"לנגן קטע ישראלי קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</h3>\n        <p data-edit=\"music.israeli.text\" data-he=\"השירים שכל הרחבה שרה ביחד.\">The songs the whole floor sings along to.</p>\n        <span class=\"todo\" data-set-todo=\"israeli\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"israeli\" data-edit=\"music.israeli.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n    </div>\n  </div>\n</section>\n\n<!-- ========== on the floor ========== -->\n<section class=\"sec\" id=\"moments\" data-section=\"moments\" data-scene=\"3\" aria-labelledby=\"moments-title\">\n  <div class=\"wrap sec-head\">\n    <p class=\"kicker\" data-edit=\"moments.kicker\" data-he=\"על הרחבה\">On the floor</p>\n    <h2 id=\"moments-title\"><span data-edit=\"moments.title\" data-he=\"לראות,\">See it,</span> <span class=\"gold-text\" data-edit=\"moments.titleAccent\" data-he=\"לשמוע\">hear it</span></h2>\n    <p class=\"intro\" data-edit=\"moments.intro\" data-he=\"הסאונד נדלק בלחיצה.\">Sound on, with a tap.</p>\n  </div>\n  <div class=\"reel-scroll\">\n    <ul class=\"reel-row\">\n      <li class=\"clip\"><video src=\"media/reel-duo-pink.mp4\" poster=\"media/reel-duo-pink.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan at the decks, a full dance floor\" data-he-aria=\"דקלה ועידן על העמדה, רחבה מלאה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-ball.mp4\" poster=\"media/reel-ball.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A dance floor under a disco ball\" data-he-aria=\"רחבת ריקודים מתחת לכדור דיסקו\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-hands.mp4\" poster=\"media/reel-hands.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A crowd with hands in the air\" data-he-aria=\"קהל עם ידיים באוויר\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-duo-night.mp4\" poster=\"media/reel-duo-night.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan behind the decks at night\" data-he-aria=\"דקלה ועידן מאחורי העמדה בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-rooftop.mp4\" poster=\"media/reel-rooftop.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A rooftop at night with spots of light\" data-he-aria=\"גג בלילה עם נקודות אור\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-desert.mp4\" poster=\"media/reel-desert.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"An outdoor dance floor at night\" data-he-aria=\"רחבת ריקודים בחוץ בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n    </ul>\n  </div>\n  <div class=\"wrap\">\n    <div class=\"gallery\">\n      <figure class=\"g g1\"><img src=\"media/night-garden.jpg\" alt=\"A garden dance floor at night, the crowd dancing in front of the decks\" data-he-alt=\"רחבה בגינה בלילה, הקהל רוקד מול העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g2\"><img src=\"media/red-booth.jpg\" alt=\"Dikla and Idan at the decks in red light\" data-he-alt=\"דקלה ועידן על העמדה באור אדום\" loading=\"lazy\"></figure>\n      <figure class=\"g g3\"><img src=\"media/sunflowers.jpg\" alt=\"Dikla and Idan in white behind the decks\" data-he-alt=\"דקלה ועידן בלבן מאחורי העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g4\"><img src=\"media/disco-ball-rooftop.jpg\" alt=\"A disco ball, with Dikla and Idan playing on a rooftop behind it\" data-he-alt=\"כדור דיסקו, ומאחוריו דקלה ועידן מנגנים על גג\" loading=\"lazy\"></figure>\n      <a class=\"g-insta\" href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n        <strong data-edit=\"moments.instagram\" data-he=\"עוד באינסטגרם\">More on Instagram</strong>\n        <span><bdi data-show=\"instagram\">@funklab_tlv</bdi></span>\n      </a>\n    </div>\n  </div>\n</section>\n\n<!-- ========== contact ========== -->\n<section class=\"sec contact\" id=\"contact\" data-section=\"contact\" data-scene=\"4\" aria-labelledby=\"contact-title\">\n  <div class=\"wrap contact-grid\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"contact.kicker\" data-he=\"צור קשר\">Contact</p>\n      <h2 id=\"contact-title\"><span data-edit=\"contact.title\" data-he=\"בואו נעשה\">Let's have</span> <span class=\"gold-text\" data-edit=\"contact.titleAccent\" data-he=\"פאן\">fun</span></h2>\n      <p class=\"intro\" data-edit=\"contact.intro\" data-he=\"הזמנות ופניות.\">Bookings and enquiries.</p>\n      <div class=\"direct\">\n        <a href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg></span>\n          <span><span data-edit=\"contact.whatsapp\" data-he=\"וואטסאפ\">WhatsApp</span><small data-show=\"whatsapp-number\" data-he=\"✎ המספר יתווסף\">✎ Number to be added</small></span>\n        </a>\n        <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg></span>\n          <span><span data-edit=\"contact.instagram\" data-he=\"אינסטגרם\">Instagram</span><small><bdi data-show=\"instagram\">@funklab_tlv</bdi></small></span>\n        </a>\n      </div>\n    </div>\n\n    <form class=\"card\" id=\"lead-form\" novalidate>\n      <div class=\"fields\">\n        <div class=\"field full\">\n          <label for=\"f-names\" data-edit=\"form.name\" data-he=\"שם\">Name</label>\n          <input id=\"f-names\" name=\"names\" autocomplete=\"name\" required>\n          <span class=\"field-err\" id=\"err-names\" data-he=\"נא למלא שם\" hidden>Please enter your name</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-date\" data-edit=\"form.date\" data-he=\"תאריך\">Date</label>\n          <input id=\"f-date\" name=\"date\" type=\"date\" required>\n          <span class=\"field-err\" id=\"err-date\" data-he=\"נא לבחור תאריך\" hidden>Please choose a date</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-place\" data-edit=\"form.place\" data-he=\"מקום\">Place</label>\n          <input id=\"f-place\" name=\"place\" data-edit-ph=\"form.placeHint\" placeholder=\"Venue or city\" data-he-ph=\"אולם, מקום או עיר\" required>\n          <span class=\"field-err\" id=\"err-place\" data-he=\"נא למלא מקום או עיר\" hidden>Please enter the venue or city</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-contact\" data-edit=\"form.contact\" data-he=\"טלפון או מייל\">Phone or email</label>\n          <input id=\"f-contact\" name=\"contact\" autocomplete=\"tel\" required>\n          <span class=\"field-err\" id=\"err-contact\" data-he=\"נא למלא טלפון או דוא״ל\" hidden>Please enter a phone number or email</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-msg\"><span data-edit=\"form.details\" data-he=\"פרטים\">Details</span> <span class=\"opt\" data-edit=\"form.optional\" data-he=\"(לא חובה)\">(optional)</span></label>\n          <textarea id=\"f-msg\" name=\"msg\" data-edit-ph=\"form.detailsHint\" placeholder=\"Guests, mood, the one song that has to play\" data-he-ph=\"אורחים, אווירה, השיר האחד שחייב להתנגן\"></textarea>\n        </div>\n      </div>\n      <button class=\"btn gold\" type=\"submit\" data-edit=\"form.send\" data-edit-panel data-he=\"שליחת פנייה\">Send enquiry</button>\n      <p class=\"form-msg\" id=\"form-msg\" role=\"status\" aria-live=\"polite\" hidden></p>\n      <p class=\"form-note\"><span data-edit=\"form.privacy\" data-he=\"הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע.\">Your details are used only to get back to you and arrange the event.</span> <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות הפרטיות\">Privacy policy</button></p>\n    </form>\n  </div>\n</section>\n\n</main>\n\n<footer>\n  <div class=\"wrap foot\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold.webp\" width=\"625\" height=\"625\" alt=\"FUNKLAB\" loading=\"lazy\"></a>\n    <div class=\"foot-links\">\n      <a href=\"#contact\" data-edit=\"footer.contact\" data-he=\"צור קשר\">Contact</a>\n      <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\" data-edit=\"footer.instagram\" data-he=\"אינסטגרם\">Instagram</a>\n      <a href=\"#\" data-link=\"whatsapp\" data-edit=\"footer.whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" data-he=\"וואטסאפ\">WhatsApp</a>\n    </div>\n    <small data-edit=\"footer.note\" data-he=\"דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה\">Dikla &amp; Idan · Disco, funk &amp; house · Tel Aviv · Demo for review</small>\n    <div class=\"foot-legal\">\n      <button type=\"button\" class=\"foot-btn\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</button>\n      <button type=\"button\" class=\"foot-btn\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button>\n    </div>\n  </div>\n</footer>\n\n<a class=\"wa\" href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" aria-label=\"WhatsApp\" data-he-aria=\"וואטסאפ\">\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg>\n  <span class=\"wa-txt\" data-edit=\"float.whatsapp\" data-edit-panel data-he=\"וואטסאפ\">WhatsApp</span>\n</a>\n\n<!-- party layer -->\n<div class=\"party-layer\" id=\"party\">\n  <div class=\"party-dim\" aria-hidden=\"true\"></div>\n  <canvas id=\"party-lights\" aria-hidden=\"true\"></canvas>\n  <div class=\"party-ball-wrap\" id=\"party-ball-wrap\" aria-hidden=\"true\"><span class=\"chain\"></span><canvas id=\"party-ball\"></canvas></div>\n  <p class=\"party-msg\" id=\"party-msg\"><span data-edit=\"party.on\" data-edit-panel data-he=\"המסיבה התחילה ✦\">The party’s on ✦</span> <button type=\"button\" id=\"party-off\" data-edit=\"party.off\" data-edit-panel data-he=\"להדליק את האור\">Lights back on</button></p>\n</div>\n\n<div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n<!-- for screen readers: what \"opens in a new tab\" says, and a place for short announcements -->\n<span class=\"sr-only\" id=\"sr-newtab\" data-he=\"(נפתח בלשונית חדשה)\">(opens in a new tab)</span>\n<div class=\"sr-only\" id=\"sr-live\" role=\"status\" aria-live=\"polite\"></div>\n\n<!-- ========== accessibility menu (js/a11y.js) ========== -->\n<dialog class=\"a11y-panel\" id=\"a11y-panel\" aria-labelledby=\"ap-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"ap-title\" data-he=\"תפריט נגישות\">Accessibility menu</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <div class=\"a11y-size\" role=\"group\" aria-labelledby=\"ap-size\">\n        <span class=\"lbl\" id=\"ap-size\" data-he=\"גודל טקסט\">Text size</span>\n        <button type=\"button\" data-size=\"-1\" aria-label=\"Smaller text\" data-he-aria=\"הקטנת טקסט\">A−</button>\n        <output id=\"a11y-size-val\" aria-live=\"off\">100%</output>\n        <button type=\"button\" data-size=\"1\" aria-label=\"Larger text\" data-he-aria=\"הגדלת טקסט\">A+</button>\n      </div>\n      <div class=\"a11y-grid\">\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"contrast\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/></svg><span data-he=\"ניגודיות גבוהה\">High contrast</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"light\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg><span data-he=\"רקע בהיר\">Light background</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"gray\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z\"/><path d=\"M12 9.5V20\" /></svg><span data-he=\"גווני אפור\">Greyscale</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"links\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg><span data-he=\"הדגשת קישורים\">Highlight links</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"headings\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 4v16M17 4v16M6 12h11\"/></svg><span data-he=\"הדגשת כותרות\">Highlight headings</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"font\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 19L8.5 5 14 19M5.2 14h6.6\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><path d=\"M21 13v6\"/></svg><span data-he=\"גופן קריא\">Readable font</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"spacing\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 6h8M8 12h8M8 18h8M4 4v16M20 4v16\"/></svg><span data-he=\"ריווח טקסט\">Text spacing</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"still\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6M14 9v6\"/></svg><span data-he=\"עצירת אנימציות\">Stop animation</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"cursor\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 3l14 7.5-6 1.6 3.6 7-3 1.5-3.6-7.1L5 17.5z\"/></svg><span data-he=\"סמן גדול\">Big pointer</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"guide\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"1.5\"/><path d=\"M3 5h18M3 19h18\"/></svg><span data-he=\"סרגל קריאה\">Reading guide</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"focus\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"8.5\" y=\"8.5\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg><span data-he=\"הדגשת מיקוד\">Strong focus</span></button>\n      </div>\n      <div class=\"a11y-foot\">\n        <button type=\"button\" data-a11y-reset data-he=\"איפוס הגדרות\">Reset settings</button>\n        <button type=\"button\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      </div>\n      <p class=\"a11y-note\" data-he=\"ההגדרות נשמרות במכשיר הזה לביקור הבא.\">Your settings are kept on this device for your next visit.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== accessibility statement (Regulation 35, IS 5568) ========== -->\n<dialog class=\"doc-dlg\" id=\"a11y-statement\" aria-labelledby=\"st-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"st-title\" data-he=\"הצהרת נגישות\">Accessibility statement</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"a11y.intro\" data-he=\"אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת.\">We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.</p>\n      <h3 data-he=\"התקן שלפיו נבנה האתר\">The standard this site follows</h3>\n      <p data-edit=\"a11y.standard\" data-he=\"האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש.\">The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.</p>\n      <h3 data-he=\"מה עשינו כדי שהאתר יהיה נגיש\">What we have done</h3>\n      <ul>\n        <li data-edit=\"a11y.done1\" data-he=\"אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד.\">The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.</li>\n        <li data-edit=\"a11y.done2\" data-he=\"הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד.\">Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.</li>\n        <li data-edit=\"a11y.done3\" data-he=\"לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות.\">Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.</li>\n        <li data-edit=\"a11y.done4\" data-he=\"הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן.\">Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.</li>\n        <li data-edit=\"a11y.done5\" data-he=\"התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה.\">Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.</li>\n        <li data-edit=\"a11y.done6\" data-he=\"שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת.\">No sound plays by itself: music and video sound start only when you tap, and stop with another tap.</li>\n        <li data-edit=\"a11y.done7\" data-he=\"לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן.\">Every form field has a clear label, and error messages are announced and say exactly what to fix.</li>\n        <li data-edit=\"a11y.done8\" data-he=\"האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון.\">The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.</li>\n      </ul>\n      <h3 data-he=\"תפריט הנגישות\">The accessibility menu</h3>\n      <p data-edit=\"a11y.menu\" data-he=\"בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא.\">Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.</p>\n      <h3 data-he=\"מה עדיין לא מושלם\">What is not perfect yet</h3>\n      <p data-edit=\"a11y.limits\" data-he=\"למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם.\">Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.</p>\n      <h3 data-he=\"נגישות באירועים\">Accessibility at events</h3>\n      <p data-edit=\"a11y.venues\" data-he=\"אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם.\">We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.</p>\n      <h3 data-he=\"פנייה לרכז/ת הנגישות\">Contact our accessibility coordinator</h3>\n      <p data-edit=\"a11y.feedback\" data-he=\"נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם.\">We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"שם:\">Name:</span><span class=\"todo\" data-edit=\"a11y.coordName\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"שם רכז/ת הנגישות\">Name of the accessibility coordinator</span></p>\n        <p><span class=\"k\" data-he=\"טלפון:\">Phone:</span><bdi class=\"todo\" data-edit=\"a11y.coordPhone\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"מספר טלפון\">Phone number</bdi></p>\n        <p><span class=\"k\" data-he=\"דוא״ל:\">Email:</span><bdi class=\"todo\" data-edit=\"a11y.coordEmail\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"a11y.date\" data-he=\"ההצהרה עודכנה בתאריך 30.11.2026.\">This statement was last updated on 30 November 2026.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== privacy and cookie policy ========== -->\n<dialog class=\"doc-dlg\" id=\"privacy-policy\" aria-labelledby=\"pp-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"pp-title\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"privacy.intro\" data-he=\"ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה.\">FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.</p>\n      <h3 data-he=\"מה נשמר במכשיר שלכם\">What is kept on your device</h3>\n      <p data-edit=\"privacy.device\" data-he=\"האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו.\">The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.</p>\n      <h3 data-he=\"סוגי העוגיות\">Types of cookies</h3>\n      <ul>\n        <li data-edit=\"privacy.catEssential\" data-he=\"חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך.\">Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.</li>\n        <li data-edit=\"privacy.catStats\" data-he=\"סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.</li>\n        <li data-edit=\"privacy.catMarketing\" data-he=\"שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.</li>\n      </ul>\n      <p data-edit=\"privacy.choice\" data-he=\"הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות.\">Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.</p>\n      <h3 data-he=\"שירותים חיצוניים\">Outside services</h3>\n      <p data-edit=\"privacy.fonts\" data-he=\"הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל.\">The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.</p>\n      <p data-edit=\"privacy.links\" data-he=\"קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים.\">Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.</p>\n      <h3 data-he=\"פרטים שנשלחים בטופס\">Details you send in the form</h3>\n      <p data-edit=\"privacy.form\" data-he=\"כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם.\">When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.</p>\n      <h3 data-he=\"הזכויות שלכם\">Your rights</h3>\n      <p data-edit=\"privacy.rights\" data-he=\"אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו.\">You may ask to see the information we hold about you, and to correct or delete it.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"לפניות בנושא פרטיות:\">Privacy questions:</span><bdi class=\"todo\" data-edit=\"privacy.email\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"privacy.date\" data-he=\"המדיניות עודכנה בתאריך 30.11.2026.\">Last updated on 30 November 2026.</p>\n      <div class=\"dlg-actions\"><button type=\"button\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button></div>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== cookie settings (js/consent.js) ========== -->\n<dialog class=\"doc-dlg\" id=\"cookie-settings\" aria-labelledby=\"cs-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"cs-title\" data-he=\"הגדרות עוגיות\">Cookie settings</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-he=\"בחרו אילו עוגיות להפעיל. אפשר לשנות את הבחירה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד.\">Choose which cookies to allow. You can change this at any time from “Cookie settings” at the bottom of the page.</p>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-nec-t\" data-he=\"חיוניות\">Essential</h3><p id=\"cc-nec-d\" data-he=\"זוכרות את השפה, את הגדרות הנגישות ואת הבחירה הזו. בלעדיהן האתר לא יעבוד כמו שצריך.\">Remember your language, your accessibility settings and this choice. The site cannot work properly without them.</p></div>\n        <span class=\"cc-always\" data-he=\"תמיד פעילות\">Always on</span>\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-stats-t\" data-he=\"סטטיסטיקה\">Statistics</h3><p id=\"cc-stats-d\" data-he=\"עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע לא בשימוש.\">Help us understand how the site is used, without identifying you. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-stats\" role=\"switch\" aria-labelledby=\"cc-stats-t\" aria-describedby=\"cc-stats-d\">\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-mkt-t\" data-he=\"שיווק\">Marketing</h3><p id=\"cc-mkt-d\" data-he=\"מאפשרות להציג פרסומות שמתאימות לכם. כרגע לא בשימוש.\">Allow ads that suit your interests. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-marketing\" role=\"switch\" aria-labelledby=\"cc-mkt-t\" aria-describedby=\"cc-mkt-d\">\n      </div>\n      <div class=\"dlg-actions\">\n        <button type=\"button\" data-consent-save data-he=\"שמירת הבחירה\">Save my choice</button>\n        <button type=\"button\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n        <button type=\"button\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      </div>\n      <p class=\"meta\"><button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"למדיניות הפרטיות והעוגיות המלאה\">Read the full privacy and cookie policy</button></p>\n    </div>\n  </div>\n</dialog>\n\n<script src=\"js/ball.js?v=e3dcf87919\"></script>\n<script src=\"js/tastes.js?v=c236fc205b\"></script>\n<script src=\"js/site.js?v=c08dccce95\"></script>\n<script src=\"js/a11y.js?v=b31629ab5d\"></script>\n<script src=\"js/consent.js?v=f1643b99e6\"></script>\n<script src=\"js/fresh.js?v=488a45df37\"></script>\n</body>\n</html>\n",
+ "template": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>FUNKLAB</title>\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"favicon.png?v=ball\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"icon-192.png?v=ball\">\n<link rel=\"apple-touch-icon\" href=\"apple-touch-icon.png?v=ball\">\n<meta name=\"description\" content=\"FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..800;1,300..800&display=swap\" rel=\"stylesheet\">\n<script src=\"js/a11y-early.js?v=504bc69540\"></script>\n<link rel=\"stylesheet\" href=\"css/style.css?v=88fcfa603a\">\n</head>\n<body>\n\n<!-- first stops for the keyboard: skip to the content, the accessibility menu, the cookie choice -->\n<a class=\"skip-link\" href=\"#main\" data-he=\"דילוג לתוכן הראשי\">Skip to main content</a>\n<button class=\"a11y-fab\" id=\"a11y-open\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"a11y-panel\" aria-label=\"Accessibility menu\" data-he-aria=\"תפריט נגישות\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"4\" r=\"2.2\"/><path d=\"M3.7 7.5a1.05 1.05 0 0 1 1.3-.75c2.3.62 4.65.93 7 .93s4.7-.31 7-.93a1.05 1.05 0 1 1 .55 2.03c-1.85.5-3.75.82-5.65.95v3.4l1.95 6.95a1.05 1.05 0 0 1-2.02.57L12 14.9l-1.83 5.75a1.05 1.05 0 0 1-2.02-.57l1.95-6.95v-3.4c-1.9-.13-3.8-.45-5.65-.95a1.05 1.05 0 0 1-.75-1.28z\"/></svg>\n</button>\n<section class=\"cookie-bar\" id=\"cookie-bar\" aria-labelledby=\"cookie-bar-title\" hidden>\n  <div class=\"cookie-in\">\n    <div class=\"cookie-copy\">\n      <p class=\"cookie-title\" id=\"cookie-bar-title\" data-he=\"עוגיות ופרטיות\">Cookies &amp; privacy</p>\n      <p class=\"cookie-text\" data-edit=\"cookies.bar\" data-he=\"אנחנו משתמשים רק במה שהאתר צריך: זכירת השפה, הגדרות הנגישות והבחירה הזו. עוגיות סטטיסטיקה ושיווק יופעלו רק אם תאשרו, ואפשר לשנות את הבחירה בכל רגע.\">We only use what the site needs: remembering your language, accessibility settings and this choice. Statistics and marketing cookies run only if you agree, and you can change your mind at any time.</p>\n    </div>\n    <div class=\"cookie-actions\">\n      <button type=\"button\" class=\"cbtn\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n      <button type=\"button\" class=\"cbtn\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      <button type=\"button\" class=\"cbtn link\" data-consent-settings data-he=\"הגדרות\">Settings</button>\n      <button type=\"button\" class=\"cbtn link\" data-open=\"privacy-policy\" data-he=\"מדיניות\">Policy</button>\n    </div>\n  </div>\n</section>\n\n<div class=\"scene-stage\" id=\"scene-stage\" aria-hidden=\"true\">\n  <div class=\"scene on\"><video src=\"media/scene-club.mp4\" poster=\"media/scene-club.jpg\" muted loop playsinline autoplay preload=\"auto\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-duo.mp4\" poster=\"media/scene-duo.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-decks.mp4\" poster=\"media/scene-decks.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-floor.mp4\" poster=\"media/scene-floor.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene\"><video src=\"media/scene-red.mp4\" poster=\"media/scene-red.jpg\" muted loop playsinline preload=\"metadata\"></video></div>\n  <div class=\"scene-shade\"></div>\n  <div class=\"scene-dust\"></div>\n</div>\n<div class=\"beam-layer\" id=\"beam-layer\" aria-hidden=\"true\"><div class=\"beam\"></div><div class=\"flare\"></div></div>\n\n<div class=\"demo-bar\"><b data-edit=\"demo.title\" data-he=\"דמו לבדיקה\">Demo for review</b> · <span data-edit=\"demo.note\" data-he=\"טקסט שמסומן ב־✎ עוד ימולא · הטופס והוואטסאפ עוד לא מחוברים\">Text marked ✎ is still to be filled in · The form and WhatsApp are not connected yet</span></div>\n\n<header class=\"site-head\" id=\"top\">\n  <div class=\"wrap head-in\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold-256.webp\" width=\"256\" height=\"256\" alt=\"FUNKLAB\"></a>\n    <nav class=\"nav\" id=\"nav\" aria-label=\"Main navigation\" data-he-aria=\"ניווט ראשי\">\n      <a href=\"#about\" data-edit=\"nav.about\" data-he=\"אודות\">About</a>\n      <a href=\"#music\" data-edit=\"nav.music\" data-he=\"טעימות\">Tastes</a>\n      <a href=\"#moments\" data-edit=\"nav.moments\" data-he=\"על הרחבה\">On the floor</a>\n      <a href=\"#contact\" data-edit=\"nav.contact\" data-he=\"צור קשר\">Contact</a>\n    </nav>\n    <div class=\"head-tools\">\n      <div class=\"langs\" role=\"group\" aria-label=\"Language · שפה\">\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"he\" lang=\"he\" aria-pressed=\"false\" aria-label=\"עברית\"><span class=\"flag\"><svg viewBox=\"0 0 220 160\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"220\" height=\"160\" fill=\"#fff\"/><rect y=\"15\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><rect y=\"120\" width=\"220\" height=\"25\" fill=\"#0038B8\"/><g fill=\"none\" stroke=\"#0038B8\" stroke-width=\"5.5\"><path d=\"M110 52.5 133.8 93.75H86.2Z\"/><path d=\"M110 107.5 133.8 66.25H86.2Z\"/></g></svg></span></button>\n        <button class=\"lang-btn\" type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\"><span class=\"flag\"><svg viewBox=\"0 0 60 30\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><clipPath id=\"uk-s\"><path d=\"M0,0v30h60v-30z\"/></clipPath><clipPath id=\"uk-t\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath><g clip-path=\"url(#uk-s)\"><path d=\"M0,0v30h60v-30z\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#uk-t)\" stroke=\"#C8102E\" stroke-width=\"4\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></g></svg></span></button>\n      </div>\n      <button class=\"mini-ball party-trigger\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party\" data-he-aria=\"להתחיל את המסיבה\"><canvas id=\"mini-ball\"></canvas></button>\n      <button class=\"menu-btn\" id=\"menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"nav\" aria-label=\"Menu\" data-he-aria=\"תפריט\">\n        <canvas id=\"menu-ball\" aria-hidden=\"true\"></canvas>\n      </button>\n    </div>\n  </div>\n</header>\n\n<main id=\"main\" tabindex=\"-1\">\n\n<!-- ========== hero ========== -->\n<section class=\"hero\" data-section=\"hero\" data-scene=\"0\" aria-labelledby=\"hero-title\">\n  <div class=\"wrap hero-grid\">\n    <div class=\"hero-copy\">\n      <p class=\"eyebrow\" data-edit=\"hero.eyebrow\" data-he=\"דקלה ועידן · צמד DJ · תל אביב\">Dikla &amp; Idan · DJ duo · Tel Aviv</p>\n      <h1 class=\"wordmark\" id=\"hero-title\"><span class=\"gold-text\" data-edit=\"hero.wordmark\" data-he=\"FUNKLAB\">FUNKLAB</span></h1>\n      <p class=\"lede\" data-edit=\"hero.lede\" data-he=\"דיסקו, פאנק והאוס.\">Disco, funk &amp; house.</p>\n      <div class=\"ctas\">\n        <a class=\"btn ghost\" href=\"#moments\" data-edit=\"hero.watch\" data-he=\"לצפייה\">Watch</a>\n      </div>\n    </div>\n\n    <div class=\"stage\">\n      <div class=\"glow\" aria-hidden=\"true\"></div>\n      <div class=\"rays\" aria-hidden=\"true\"></div>\n      <div class=\"ball-hang\" id=\"hero-ball-wrap\">\n        <span class=\"chain\" aria-hidden=\"true\"></span>\n        <button class=\"ball-btn party-trigger\" id=\"hero-ball\" type=\"button\" aria-pressed=\"false\" aria-label=\"Start the party: party lights for a few seconds\" data-he-aria=\"להתחיל את המסיבה: אורות מסיבה לכמה שניות\">\n          <canvas id=\"hero-ball-canvas\"></canvas>\n        </button>\n      </div>\n      <p class=\"ball-hint\" aria-hidden=\"true\" data-edit=\"hero.ballHint\" data-he=\"לחצו על הכדור\">Tap the ball</p>\n      <span class=\"twinkle\" style=\"--x:2%;--y:18%;--d:.2s;--s:16px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:94%;--y:12%;--d:1.4s\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:4%;--y:70%;--d:2.3s;--s:10px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:90%;--y:62%;--d:.9s;--s:14px\" aria-hidden=\"true\"></span>\n      <span class=\"twinkle\" style=\"--x:84%;--y:84%;--d:2.8s;--s:9px\" aria-hidden=\"true\"></span>\n    </div>\n  </div>\n</section>\n\n<!-- ========== about ========== -->\n<section class=\"sec about\" id=\"about\" data-section=\"about\" data-scene=\"1\" aria-labelledby=\"about-title\">\n  <div class=\"wrap about-grid\">\n    <div class=\"collage\">\n      <figure class=\"photo main\"><img src=\"media/bar-dance.jpg\" width=\"1400\" height=\"932\" alt=\"Idan and Dikla dancing behind the decks\" data-he-alt=\"עידן ודקלה רוקדים מאחורי העמדה\"></figure>\n      <figure class=\"photo second\"><img src=\"media/day-umbrellas.jpg\" width=\"1124\" height=\"1400\" alt=\"Dikla and Idan waving from the stage\" data-he-alt=\"דקלה ועידן מנופפים מהבמה\"></figure>\n      <div class=\"spin-sticker\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 200 200\">\n          <defs><path id=\"circ\" d=\"M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0\"/></defs>\n          <text font-family=\"Rubik, Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" letter-spacing=\"5.2\" fill=\"currentColor\"><textPath href=\"#circ\">DISCO ✦ FUNK ✦ HOUSE ✦ TLV ✦</textPath></text>\n        </svg>\n        <canvas id=\"sticker-ball\"></canvas>\n      </div>\n    </div>\n    <div class=\"about-copy\">\n      <p class=\"kicker\" data-edit=\"about.kicker\" data-he=\"אודות\">About</p>\n      <h2 id=\"about-title\" data-edit=\"about.title\" data-he=\"דקלה ועידן\">Dikla &amp; Idan</h2>\n      <p class=\"body\" data-edit=\"about.body\" data-he=\"דיסקו מתור הזהב, פאנק עמוק והאוס של אחרי חצות, בידיים של שני סלקטורים מתל אביב.\">Golden-era disco, deep funk and late-night house, in the hands of two Tel Aviv selectors.</p>\n      <div class=\"people\">\n        <div class=\"person\">\n          <h3 data-edit=\"about.dikla.name\" data-he=\"דקלה\">Dikla</h3>\n          <a href=\"https://www.instagram.com/diklates/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-dikla\"><bdi data-show=\"instagram-dikla\">@diklates</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.dikla.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלה\">A short personal line about her style</span></p>\n        </div>\n        <div class=\"person\">\n          <h3 data-edit=\"about.idan.name\" data-he=\"עידן\">Idan</h3>\n          <a href=\"https://www.instagram.com/idanter/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram-idan\"><bdi data-show=\"instagram-idan\">@idanter</bdi></a>\n          <p><span class=\"todo\" data-edit=\"about.idan.line\" data-placeholder data-todo-en data-todo-he data-he=\"שורה אישית קצרה על הסגנון שלו\">A short personal line about his style</span></p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n\n<!-- ========== music ========== -->\n<section class=\"sec music\" id=\"music\" data-section=\"music\" data-scene=\"2\" aria-labelledby=\"music-title\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"music.kicker\" data-he=\"מוזיקה\">Music</p>\n      <h2 id=\"music-title\"><span data-edit=\"music.title\" data-he=\"\">A</span> <span class=\"gold-text\" data-edit=\"music.titleAccent\" data-he=\"טעימות\">taste</span></h2>\n      <p class=\"intro\" data-edit=\"music.intro\" data-he=\"שלוש טעימות קטנות מהלילה.\">Three little tastes of the night.</p>\n      <p class=\"beat-hint\" data-edit=\"music.beatHint\" data-he=\"לחצו על תקליט לטעימה\">Tap a record for a taste</p>\n    </div>\n    <div class=\"records\">\n      <article class=\"record r-happy\">\n        <button class=\"deck\" type=\"button\" data-beat=\"happy\" aria-pressed=\"false\" aria-label=\"Play a short happy piece\" data-he-aria=\"לנגן קטע שמח קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.happy.name\" data-he=\"שמח\">Happy</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.happy.name\" data-he=\"שמח\">Happy</h3>\n        <p data-edit=\"music.happy.text\" data-he=\"מחיאות כפיים, מעגלים ושמחה גדולה.\">Clapping, circles and pure joy.</p>\n        <span class=\"todo\" data-set-todo=\"happy\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"happy\" data-edit=\"music.happy.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-hafla\">\n        <button class=\"deck\" type=\"button\" data-beat=\"hafla\" aria-pressed=\"false\" aria-label=\"Play a short hafla piece\" data-he-aria=\"לנגן קטע חפלה קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.hafla.name\" data-he=\"חפלה\">Hafla</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.hafla.name\" data-he=\"חפלה\">Hafla</h3>\n        <p data-edit=\"music.hafla.text\" data-he=\"דרבוקה, כינורות והמון נשמה.\">Darbuka, strings and a whole lot of soul.</p>\n        <span class=\"todo\" data-set-todo=\"hafla\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"hafla\" data-edit=\"music.hafla.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n      <article class=\"record r-israeli\">\n        <button class=\"deck\" type=\"button\" data-beat=\"israeli\" aria-pressed=\"false\" aria-label=\"Play a short Israeli piece\" data-he-aria=\"לנגן קטע ישראלי קצר\">\n          <span class=\"disc\" aria-hidden=\"true\"><span class=\"disc-label\"><span data-mirror=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</span></span></span>\n          <span class=\"play\" aria-hidden=\"true\"></span>\n        </button>\n        <h3 data-edit=\"music.israeli.name\" data-he=\"ישראלי\">Israeli</h3>\n        <p data-edit=\"music.israeli.text\" data-he=\"השירים שכל הרחבה שרה ביחד.\">The songs the whole floor sings along to.</p>\n        <span class=\"todo\" data-set-todo=\"israeli\" data-he=\"קישור לסט להאזנה\">Link to a set to listen to</span>\n        <a class=\"set-link\" data-set-link=\"israeli\" data-edit=\"music.israeli.listen\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-he=\"להאזנה לסט\" hidden>Listen to the set</a>\n      </article>\n    </div>\n  </div>\n</section>\n\n<!-- ========== on the floor ========== -->\n<section class=\"sec\" id=\"moments\" data-section=\"moments\" data-scene=\"3\" aria-labelledby=\"moments-title\">\n  <div class=\"wrap sec-head\">\n    <p class=\"kicker\" data-edit=\"moments.kicker\" data-he=\"על הרחבה\">On the floor</p>\n    <h2 id=\"moments-title\"><span data-edit=\"moments.title\" data-he=\"לראות,\">See it,</span> <span class=\"gold-text\" data-edit=\"moments.titleAccent\" data-he=\"לשמוע\">hear it</span></h2>\n    <p class=\"intro\" data-edit=\"moments.intro\" data-he=\"הסאונד נדלק בלחיצה.\">Sound on, with a tap.</p>\n  </div>\n  <div class=\"reel-scroll\">\n    <ul class=\"reel-row\">\n      <li class=\"clip\"><video src=\"media/reel-duo-pink.mp4\" poster=\"media/reel-duo-pink.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan at the decks, a full dance floor\" data-he-aria=\"דקלה ועידן על העמדה, רחבה מלאה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-ball.mp4\" poster=\"media/reel-ball.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A dance floor under a disco ball\" data-he-aria=\"רחבת ריקודים מתחת לכדור דיסקו\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-hands.mp4\" poster=\"media/reel-hands.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A crowd with hands in the air\" data-he-aria=\"קהל עם ידיים באוויר\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-duo-night.mp4\" poster=\"media/reel-duo-night.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"Dikla and Idan behind the decks at night\" data-he-aria=\"דקלה ועידן מאחורי העמדה בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\"><video src=\"media/reel-rooftop.mp4\" poster=\"media/reel-rooftop.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"A rooftop at night with spots of light\" data-he-aria=\"גג בלילה עם נקודות אור\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n      <li class=\"clip\" style=\"--y:26px\"><video src=\"media/reel-desert.mp4\" poster=\"media/reel-desert.jpg\" muted loop playsinline preload=\"metadata\" aria-label=\"An outdoor dance floor at night\" data-he-aria=\"רחבת ריקודים בחוץ בלילה\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"media/captions/party-music-en.vtt\"><track kind=\"captions\" srclang=\"he\" label=\"עברית\" src=\"media/captions/party-music-he.vtt\"></video><button class=\"snd\" type=\"button\" aria-label=\"Turn sound on\" aria-pressed=\"false\"><svg class=\"off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></button></li>\n    </ul>\n  </div>\n  <div class=\"wrap\">\n    <div class=\"gallery\">\n      <figure class=\"g g1\"><img src=\"media/night-garden.jpg\" alt=\"A garden dance floor at night, the crowd dancing in front of the decks\" data-he-alt=\"רחבה בגינה בלילה, הקהל רוקד מול העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g2\"><img src=\"media/red-booth.jpg\" alt=\"Dikla and Idan at the decks in red light\" data-he-alt=\"דקלה ועידן על העמדה באור אדום\" loading=\"lazy\"></figure>\n      <figure class=\"g g3\"><img src=\"media/sunflowers.jpg\" alt=\"Dikla and Idan in white behind the decks\" data-he-alt=\"דקלה ועידן בלבן מאחורי העמדה\" loading=\"lazy\"></figure>\n      <figure class=\"g g4\"><img src=\"media/disco-ball-rooftop.jpg\" alt=\"A disco ball, with Dikla and Idan playing on a rooftop behind it\" data-he-alt=\"כדור דיסקו, ומאחוריו דקלה ועידן מנגנים על גג\" loading=\"lazy\"></figure>\n      <a class=\"g-insta\" href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n        <strong data-edit=\"moments.instagram\" data-he=\"עוד באינסטגרם\">More on Instagram</strong>\n        <span><bdi data-show=\"instagram\">@funklab_tlv</bdi></span>\n      </a>\n    </div>\n  </div>\n</section>\n\n<!-- ========== contact ========== -->\n<section class=\"sec contact\" id=\"contact\" data-section=\"contact\" data-scene=\"4\" aria-labelledby=\"contact-title\">\n  <div class=\"wrap contact-grid\">\n    <div class=\"sec-head\">\n      <p class=\"kicker\" data-edit=\"contact.kicker\" data-he=\"צור קשר\">Contact</p>\n      <h2 id=\"contact-title\"><span data-edit=\"contact.title\" data-he=\"בואו נעשה\">Let's have</span> <span class=\"gold-text\" data-edit=\"contact.titleAccent\" data-he=\"פאן\">fun</span></h2>\n      <p class=\"intro\" data-edit=\"contact.intro\" data-he=\"הזמנות ופניות.\">Bookings and enquiries.</p>\n      <div class=\"direct\">\n        <a href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg></span>\n          <span><span data-edit=\"contact.whatsapp\" data-he=\"וואטסאפ\">WhatsApp</span><small data-show=\"whatsapp-number\" data-he=\"✎ המספר יתווסף\">✎ Number to be added</small></span>\n        </a>\n        <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\">\n          <span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg></span>\n          <span><span data-edit=\"contact.instagram\" data-he=\"אינסטגרם\">Instagram</span><small><bdi data-show=\"instagram\">@funklab_tlv</bdi></small></span>\n        </a>\n      </div>\n    </div>\n\n    <form class=\"card\" id=\"lead-form\" novalidate>\n      <div class=\"fields\">\n        <div class=\"field full\">\n          <label for=\"f-names\" data-edit=\"form.name\" data-he=\"שם\">Name</label>\n          <input id=\"f-names\" name=\"names\" autocomplete=\"name\" required>\n          <span class=\"field-err\" id=\"err-names\" data-he=\"נא למלא שם\" hidden>Please enter your name</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-date\" data-edit=\"form.date\" data-he=\"תאריך\">Date</label>\n          <input id=\"f-date\" name=\"date\" type=\"date\" required>\n          <span class=\"field-err\" id=\"err-date\" data-he=\"נא לבחור תאריך\" hidden>Please choose a date</span>\n        </div>\n        <div class=\"field\">\n          <label for=\"f-place\" data-edit=\"form.place\" data-he=\"מקום\">Place</label>\n          <input id=\"f-place\" name=\"place\" data-edit-ph=\"form.placeHint\" placeholder=\"Venue or city\" data-he-ph=\"אולם, מקום או עיר\" required>\n          <span class=\"field-err\" id=\"err-place\" data-he=\"נא למלא מקום או עיר\" hidden>Please enter the venue or city</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-contact\" data-edit=\"form.contact\" data-he=\"טלפון או מייל\">Phone or email</label>\n          <input id=\"f-contact\" name=\"contact\" autocomplete=\"tel\" required>\n          <span class=\"field-err\" id=\"err-contact\" data-he=\"נא למלא טלפון או דוא״ל\" hidden>Please enter a phone number or email</span>\n        </div>\n        <div class=\"field full\">\n          <label for=\"f-msg\"><span data-edit=\"form.details\" data-he=\"פרטים\">Details</span> <span class=\"opt\" data-edit=\"form.optional\" data-he=\"(לא חובה)\">(optional)</span></label>\n          <textarea id=\"f-msg\" name=\"msg\" data-edit-ph=\"form.detailsHint\" placeholder=\"Guests, mood, the one song that has to play\" data-he-ph=\"אורחים, אווירה, השיר האחד שחייב להתנגן\"></textarea>\n        </div>\n      </div>\n      <div class=\"hp\" aria-hidden=\"true\"><label for=\"f-website\">Website</label><input id=\"f-website\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></div>\n      <button class=\"btn gold\" type=\"submit\" data-edit=\"form.send\" data-edit-panel data-he=\"שליחת פנייה\">Send enquiry</button>\n      <p class=\"form-msg\" id=\"form-msg\" role=\"status\" aria-live=\"polite\" hidden></p>\n      <p class=\"form-note\"><span data-edit=\"form.privacy\" data-he=\"הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע.\">Your details are used only to get back to you and arrange the event.</span> <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות הפרטיות\">Privacy policy</button></p>\n    </form>\n  </div>\n</section>\n\n</main>\n\n<footer>\n  <div class=\"wrap foot\">\n    <a class=\"logo\" href=\"#top\" aria-label=\"FUNKLAB, back to top\" data-he-aria=\"FUNKLAB, חזרה למעלה\"><img src=\"media/logo-gold.webp\" width=\"625\" height=\"625\" alt=\"FUNKLAB\" loading=\"lazy\"></a>\n    <div class=\"foot-links\">\n      <a href=\"#contact\" data-edit=\"footer.contact\" data-he=\"צור קשר\">Contact</a>\n      <a href=\"https://www.instagram.com/funklab_tlv/\" target=\"_blank\" rel=\"noopener\" data-link=\"instagram\" data-edit=\"footer.instagram\" data-he=\"אינסטגרם\">Instagram</a>\n      <a href=\"#\" data-link=\"whatsapp\" data-edit=\"footer.whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" data-he=\"וואטסאפ\">WhatsApp</a>\n    </div>\n    <small data-edit=\"footer.note\" data-he=\"דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה\">Dikla &amp; Idan · Disco, funk &amp; house · Tel Aviv · Demo for review</small>\n    <div class=\"foot-legal\">\n      <button type=\"button\" class=\"foot-btn\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      <button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</button>\n      <button type=\"button\" class=\"foot-btn\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button>\n    </div>\n  </div>\n</footer>\n\n<a class=\"wa\" href=\"#\" data-link=\"whatsapp\" data-todo=\"The WhatsApp number hasn't been added to the demo yet\" data-he-todo=\"מספר הוואטסאפ עוד לא נוסף לדמו\" aria-label=\"WhatsApp\" data-he-aria=\"וואטסאפ\">\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z\"/></svg>\n  <span class=\"wa-txt\" data-edit=\"float.whatsapp\" data-edit-panel data-he=\"וואטסאפ\">WhatsApp</span>\n</a>\n\n<!-- party layer -->\n<div class=\"party-layer\" id=\"party\">\n  <div class=\"party-dim\" aria-hidden=\"true\"></div>\n  <canvas id=\"party-lights\" aria-hidden=\"true\"></canvas>\n  <div class=\"party-ball-wrap\" id=\"party-ball-wrap\" aria-hidden=\"true\"><span class=\"chain\"></span><canvas id=\"party-ball\"></canvas></div>\n  <p class=\"party-msg\" id=\"party-msg\"><span data-edit=\"party.on\" data-edit-panel data-he=\"המסיבה התחילה ✦\">The party’s on ✦</span> <button type=\"button\" id=\"party-off\" data-edit=\"party.off\" data-edit-panel data-he=\"להדליק את האור\">Lights back on</button></p>\n</div>\n\n<div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n<!-- for screen readers: what \"opens in a new tab\" says, and a place for short announcements -->\n<span class=\"sr-only\" id=\"sr-newtab\" data-he=\"(נפתח בלשונית חדשה)\">(opens in a new tab)</span>\n<div class=\"sr-only\" id=\"sr-live\" role=\"status\" aria-live=\"polite\"></div>\n\n<!-- ========== accessibility menu (js/a11y.js) ========== -->\n<dialog class=\"a11y-panel\" id=\"a11y-panel\" aria-labelledby=\"ap-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"ap-title\" data-he=\"תפריט נגישות\">Accessibility menu</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <div class=\"a11y-size\" role=\"group\" aria-labelledby=\"ap-size\">\n        <span class=\"lbl\" id=\"ap-size\" data-he=\"גודל טקסט\">Text size</span>\n        <button type=\"button\" data-size=\"-1\" aria-label=\"Smaller text\" data-he-aria=\"הקטנת טקסט\">A−</button>\n        <output id=\"a11y-size-val\" aria-live=\"off\">100%</output>\n        <button type=\"button\" data-size=\"1\" aria-label=\"Larger text\" data-he-aria=\"הגדלת טקסט\">A+</button>\n      </div>\n      <div class=\"a11y-grid\">\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"contrast\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/></svg><span data-he=\"ניגודיות גבוהה\">High contrast</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"light\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg><span data-he=\"רקע בהיר\">Light background</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"gray\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z\"/><path d=\"M12 9.5V20\" /></svg><span data-he=\"גווני אפור\">Greyscale</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"links\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg><span data-he=\"הדגשת קישורים\">Highlight links</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"headings\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 4v16M17 4v16M6 12h11\"/></svg><span data-he=\"הדגשת כותרות\">Highlight headings</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"font\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 19L8.5 5 14 19M5.2 14h6.6\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><path d=\"M21 13v6\"/></svg><span data-he=\"גופן קריא\">Readable font</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"spacing\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 6h8M8 12h8M8 18h8M4 4v16M20 4v16\"/></svg><span data-he=\"ריווח טקסט\">Text spacing</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"still\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6M14 9v6\"/></svg><span data-he=\"עצירת אנימציות\">Stop animation</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"cursor\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 3l14 7.5-6 1.6 3.6 7-3 1.5-3.6-7.1L5 17.5z\"/></svg><span data-he=\"סמן גדול\">Big pointer</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"guide\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"1.5\"/><path d=\"M3 5h18M3 19h18\"/></svg><span data-he=\"סרגל קריאה\">Reading guide</span></button>\n        <button type=\"button\" class=\"a11y-opt\" data-opt=\"focus\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"8.5\" y=\"8.5\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg><span data-he=\"הדגשת מיקוד\">Strong focus</span></button>\n      </div>\n      <div class=\"a11y-foot\">\n        <button type=\"button\" data-a11y-reset data-he=\"איפוס הגדרות\">Reset settings</button>\n        <button type=\"button\" data-open=\"a11y-statement\" data-he=\"הצהרת נגישות\">Accessibility statement</button>\n      </div>\n      <p class=\"a11y-note\" data-he=\"ההגדרות נשמרות במכשיר הזה לביקור הבא.\">Your settings are kept on this device for your next visit.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== accessibility statement (Regulation 35, IS 5568) ========== -->\n<dialog class=\"doc-dlg\" id=\"a11y-statement\" aria-labelledby=\"st-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"st-title\" data-he=\"הצהרת נגישות\">Accessibility statement</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"a11y.intro\" data-he=\"אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת.\">We, Dikla and Idan of FUNKLAB, want everyone to enjoy this site, including people with disabilities. We have worked to make it accessible, comfortable and easy to use for all.</p>\n      <h3 data-he=\"התקן שלפיו נבנה האתר\">The standard this site follows</h3>\n      <p data-edit=\"a11y.standard\" data-he=\"האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש.\">The site follows the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568 (part 1, web content) at level AA. It is also built to the W3C’s WCAG 2.2 guidelines at level AA, which go beyond what the standard requires.</p>\n      <h3 data-he=\"מה עשינו כדי שהאתר יהיה נגיש\">What we have done</h3>\n      <ul>\n        <li data-edit=\"a11y.done1\" data-he=\"אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד.\">The whole site works with a keyboard alone, with a clear focus outline and a “Skip to main content” link at the top of the page.</li>\n        <li data-edit=\"a11y.done2\" data-he=\"הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד.\">Headings and page regions (header, menu, main content and footer) are clearly structured, so screen readers can move between parts of the page easily.</li>\n        <li data-edit=\"a11y.done3\" data-he=\"לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות.\">Every image and video has a text alternative in Hebrew and English, and the videos with sound have captions.</li>\n        <li data-edit=\"a11y.done4\" data-he=\"הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן.\">Text contrast is at least 4.5:1, and the page adapts to any screen size and to zoom of up to 200% without losing content.</li>\n        <li data-edit=\"a11y.done5\" data-he=\"התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה.\">Motion stops by itself for anyone who turned on “reduce motion” on their device, and can be stopped at any time from the accessibility menu. Nothing on the site flashes more than three times a second.</li>\n        <li data-edit=\"a11y.done6\" data-he=\"שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת.\">No sound plays by itself: music and video sound start only when you tap, and stop with another tap.</li>\n        <li data-edit=\"a11y.done7\" data-he=\"לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן.\">Every form field has a clear label, and error messages are announced and say exactly what to fix.</li>\n        <li data-edit=\"a11y.done8\" data-he=\"האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון.\">The site is in Hebrew and English, and the page language and direction change with it, so screen readers read each language correctly.</li>\n      </ul>\n      <h3 data-he=\"תפריט הנגישות\">The accessibility menu</h3>\n      <p data-edit=\"a11y.menu\" data-he=\"בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא.\">Every page has an accessibility menu button in the corner of the screen. It can enlarge text, raise contrast, switch to a light background or greyscale, highlight links and headings, use a readable font, widen text spacing, stop animation, enlarge the pointer, show a reading guide and strengthen the focus outline. Your settings are kept on your device for your next visit.</p>\n      <h3 data-he=\"מה עדיין לא מושלם\">What is not perfect yet</h3>\n      <p data-edit=\"a11y.limits\" data-he=\"למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם.\">Despite our efforts, some parts may not be fully accessible yet, such as outside services like Instagram and WhatsApp that we do not control. If you find a problem, please tell us and we will fix it as soon as we can.</p>\n      <h3 data-he=\"נגישות באירועים\">Accessibility at events</h3>\n      <p data-edit=\"a11y.venues\" data-he=\"אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם.\">We play at our clients’ venues, so each venue is responsible for its own physical accessibility. We are happy to help arrange accessibility adjustments for your event.</p>\n      <h3 data-he=\"פנייה לרכז/ת הנגישות\">Contact our accessibility coordinator</h3>\n      <p data-edit=\"a11y.feedback\" data-he=\"נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם.\">We would love to hear about any accessibility problem or idea for improvement. Contact our accessibility coordinator by phone or email and we will get back to you as soon as we can.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"שם:\">Name:</span><span class=\"todo\" data-edit=\"a11y.coordName\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"שם רכז/ת הנגישות\">Name of the accessibility coordinator</span></p>\n        <p><span class=\"k\" data-he=\"טלפון:\">Phone:</span><bdi class=\"todo\" data-edit=\"a11y.coordPhone\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"מספר טלפון\">Phone number</bdi></p>\n        <p><span class=\"k\" data-he=\"דוא״ל:\">Email:</span><bdi class=\"todo\" data-edit=\"a11y.coordEmail\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"a11y.date\" data-he=\"ההצהרה עודכנה בתאריך 30.11.2026.\">This statement was last updated on 30 November 2026.</p>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== privacy and cookie policy ========== -->\n<dialog class=\"doc-dlg\" id=\"privacy-policy\" aria-labelledby=\"pp-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"pp-title\" data-he=\"מדיניות פרטיות ועוגיות\">Privacy &amp; cookie policy</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-edit=\"privacy.intro\" data-he=\"ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה.\">FUNKLAB (Dikla and Idan) respects your privacy. This explains what the site keeps, why, and how you control it.</p>\n      <h3 data-he=\"מה נשמר במכשיר שלכם\">What is kept on your device</h3>\n      <p data-edit=\"privacy.device\" data-he=\"האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו.\">The site keeps on your device only what it needs to work the way you asked: the language you chose, your accessibility settings and your cookie choice. This stays on your device and is never sent to us.</p>\n      <h3 data-he=\"סוגי העוגיות\">Types of cookies</h3>\n      <ul>\n        <li data-edit=\"privacy.catEssential\" data-he=\"חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך.\">Essential: remember your language, accessibility settings and cookie choice. Always on, because the site cannot work properly without them.</li>\n        <li data-edit=\"privacy.catStats\" data-he=\"סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Statistics: would help us understand how the site is used, without identifying you. The site does not use any today, and they will run only if you agree.</li>\n        <li data-edit=\"privacy.catMarketing\" data-he=\"שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו.\">Marketing: would allow ads that suit your interests. The site does not use any today, and they will run only if you agree.</li>\n      </ul>\n      <p data-edit=\"privacy.choice\" data-he=\"הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות.\">Your choice is kept for six months, after which we ask again. You can change or withdraw it at any time from “Cookie settings” at the bottom of the page, and the cookies of a category you withdraw are deleted.</p>\n      <h3 data-he=\"שירותים חיצוניים\">Outside services</h3>\n      <p data-edit=\"privacy.fonts\" data-he=\"הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל.\">The site’s font is loaded from Google Fonts, so Google receives your browser’s IP address when the page opens, under Google’s own privacy policy.</p>\n      <p data-edit=\"privacy.links\" data-he=\"קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים.\">Links to Instagram and WhatsApp lead to outside services with privacy policies of their own. We do not control what they collect.</p>\n      <h3 data-he=\"פרטים שנשלחים בטופס\">Details you send in the form</h3>\n      <p data-edit=\"privacy.form\" data-he=\"כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם.\">When you send an enquiry, your details (name, date, place, phone or email and anything you add) are used only to reply and arrange the event. You do not have to give them, but without them we cannot reply. We do not pass them on or use them for advertising without your consent.</p>\n      <h3 data-he=\"הזכויות שלכם\">Your rights</h3>\n      <p data-edit=\"privacy.rights\" data-he=\"אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו.\">You may ask to see the information we hold about you, and to correct or delete it.</p>\n      <div class=\"contact-card\">\n        <p><span class=\"k\" data-he=\"לפניות בנושא פרטיות:\">Privacy questions:</span><bdi class=\"todo\" data-edit=\"privacy.email\" data-edit-panel data-placeholder data-todo-en data-todo-he data-he=\"כתובת דוא״ל\">Email address</bdi></p>\n      </div>\n      <p class=\"meta\" data-edit=\"privacy.date\" data-he=\"המדיניות עודכנה בתאריך 30.11.2026.\">Last updated on 30 November 2026.</p>\n      <div class=\"dlg-actions\"><button type=\"button\" data-consent-settings data-he=\"הגדרות עוגיות\">Cookie settings</button></div>\n    </div>\n  </div>\n</dialog>\n\n<!-- ========== cookie settings (js/consent.js) ========== -->\n<dialog class=\"doc-dlg\" id=\"cookie-settings\" aria-labelledby=\"cs-title\">\n  <div class=\"dlg-box\">\n    <div class=\"dlg-head\">\n      <h2 id=\"cs-title\" data-he=\"הגדרות עוגיות\">Cookie settings</h2>\n      <button type=\"button\" class=\"dlg-x\" data-close aria-label=\"Close\" data-he-aria=\"סגירה\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n    </div>\n    <div class=\"dlg-body\">\n      <p data-he=\"בחרו אילו עוגיות להפעיל. אפשר לשנות את הבחירה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד.\">Choose which cookies to allow. You can change this at any time from “Cookie settings” at the bottom of the page.</p>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-nec-t\" data-he=\"חיוניות\">Essential</h3><p id=\"cc-nec-d\" data-he=\"זוכרות את השפה, את הגדרות הנגישות ואת הבחירה הזו. בלעדיהן האתר לא יעבוד כמו שצריך.\">Remember your language, your accessibility settings and this choice. The site cannot work properly without them.</p></div>\n        <span class=\"cc-always\" data-he=\"תמיד פעילות\">Always on</span>\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-stats-t\" data-he=\"סטטיסטיקה\">Statistics</h3><p id=\"cc-stats-d\" data-he=\"עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע לא בשימוש.\">Help us understand how the site is used, without identifying you. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-stats\" role=\"switch\" aria-labelledby=\"cc-stats-t\" aria-describedby=\"cc-stats-d\">\n      </div>\n      <div class=\"cc-row\">\n        <div><h3 id=\"cc-mkt-t\" data-he=\"שיווק\">Marketing</h3><p id=\"cc-mkt-d\" data-he=\"מאפשרות להציג פרסומות שמתאימות לכם. כרגע לא בשימוש.\">Allow ads that suit your interests. Not in use at the moment.</p></div>\n        <input type=\"checkbox\" class=\"cc-switch\" id=\"cc-marketing\" role=\"switch\" aria-labelledby=\"cc-mkt-t\" aria-describedby=\"cc-mkt-d\">\n      </div>\n      <div class=\"dlg-actions\">\n        <button type=\"button\" data-consent-save data-he=\"שמירת הבחירה\">Save my choice</button>\n        <button type=\"button\" data-consent-all data-he=\"אישור הכל\">Accept all</button>\n        <button type=\"button\" data-consent-none data-he=\"דחיית הכל\">Reject all</button>\n      </div>\n      <p class=\"meta\"><button type=\"button\" class=\"foot-btn\" data-open=\"privacy-policy\" data-he=\"למדיניות הפרטיות והעוגיות המלאה\">Read the full privacy and cookie policy</button></p>\n    </div>\n  </div>\n</dialog>\n\n<script src=\"js/ball.js?v=0f9631cfe6\"></script>\n<script src=\"js/tastes.js?v=c236fc205b\"></script>\n<script src=\"js/site.js?v=d8297131f0\"></script>\n<script src=\"js/a11y.js?v=b31629ab5d\"></script>\n<script src=\"js/consent.js?v=f1643b99e6\"></script>\n<script src=\"js/fresh.js?v=488a45df37\"></script>\n</body>\n</html>\n",
  "found": [
   {
    "tag": "a",
@@ -1490,7 +1490,7 @@
    "open_end": 21957,
    "inner": [
     21957,
-    26346
+    26502
    ]
   },
   {
@@ -1928,11 +1928,11 @@
      "שליחת פנייה"
     ]
    ],
-   "start": 25805,
-   "open_end": 25904,
+   "start": 25961,
+   "open_end": 26060,
    "inner": [
-    25904,
-    25916
+    26060,
+    26072
    ]
   },
   {
@@ -1947,11 +1947,11 @@
      "הפרטים משמשים רק כדי לחזור אליכם ולתאם את האירוע."
     ]
    ],
-   "start": 26038,
-   "open_end": 26129,
+   "start": 26194,
+   "open_end": 26285,
    "inner": [
-    26129,
-    26197
+    26285,
+    26353
    ]
   },
   {
@@ -1974,11 +1974,11 @@
      "FUNKLAB, חזרה למעלה"
     ]
    ],
-   "start": 26406,
-   "open_end": 26503,
+   "start": 26562,
+   "open_end": 26659,
    "inner": [
-    26503,
-    26589
+    26659,
+    26745
    ]
   },
   {
@@ -1997,11 +1997,11 @@
      "צור קשר"
     ]
    ],
-   "start": 26629,
-   "open_end": 26693,
+   "start": 26785,
+   "open_end": 26849,
    "inner": [
-    26693,
-    26700
+    26849,
+    26856
    ]
   },
   {
@@ -2032,11 +2032,11 @@
      "אינסטגרם"
     ]
    ],
-   "start": 26711,
-   "open_end": 26861,
+   "start": 26867,
+   "open_end": 27017,
    "inner": [
-    26861,
-    26870
+    27017,
+    27026
    ]
   },
   {
@@ -2067,11 +2067,11 @@
      "וואטסאפ"
     ]
    ],
-   "start": 26881,
-   "open_end": 27072,
+   "start": 27037,
+   "open_end": 27228,
    "inner": [
-    27072,
-    27080
+    27228,
+    27236
    ]
   },
   {
@@ -2086,11 +2086,11 @@
      "דקלה ועידן · דיסקו, פאנק והאוס · תל אביב · דמו לבדיקה"
     ]
    ],
-   "start": 27100,
-   "open_end": 27195,
+   "start": 27256,
+   "open_end": 27351,
    "inner": [
-    27195,
-    27266
+    27351,
+    27422
    ]
   },
   {
@@ -2125,11 +2125,11 @@
      "וואטסאפ"
     ]
    ],
-   "start": 27721,
-   "open_end": 27922,
+   "start": 27877,
+   "open_end": 28078,
    "inner": [
-    27922,
-    28536
+    28078,
+    28692
    ]
   },
   {
@@ -2152,11 +2152,11 @@
      "וואטסאפ"
     ]
    ],
-   "start": 28438,
-   "open_end": 28520,
+   "start": 28594,
+   "open_end": 28676,
    "inner": [
-    28520,
-    28528
+    28676,
+    28684
    ]
   },
   {
@@ -2175,11 +2175,11 @@
      "המסיבה התחילה ✦"
     ]
    ],
-   "start": 28884,
-   "open_end": 28953,
+   "start": 29040,
+   "open_end": 29109,
    "inner": [
-    28953,
-    28969
+    29109,
+    29125
    ]
   },
   {
@@ -2206,11 +2206,11 @@
      "להדליק את האור"
     ]
    ],
-   "start": 28977,
-   "open_end": 29077,
+   "start": 29133,
+   "open_end": 29233,
    "inner": [
-    29077,
-    29091
+    29233,
+    29247
    ]
   },
   {
@@ -2225,11 +2225,11 @@
      "אנחנו, דקלה ועידן מ־FUNKLAB, רוצים שכולם ייהנו מהאתר, כולל אנשים עם מוגבלות. השקענו כדי שהאתר יהיה נגיש, נוח וקל לשימוש לכל אחד ואחת."
     ]
    ],
-   "start": 34608,
-   "open_end": 34778,
+   "start": 34764,
+   "open_end": 34934,
    "inner": [
-    34778,
-    34953
+    34934,
+    35109
    ]
   },
   {
@@ -2244,11 +2244,11 @@
      "האתר הותאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 (חלק 1, תכני אינטרנט) ברמה AA. בנוסף, האתר נבנה לפי הנחיות WCAG 2.2 של ארגון W3C ברמה AA, שמחמירות יותר ממה שהתקן דורש."
     ]
    ],
-   "start": 35041,
-   "open_end": 35310,
+   "start": 35197,
+   "open_end": 35466,
    "inner": [
-    35310,
-    35599
+    35466,
+    35755
    ]
   },
   {
@@ -2263,11 +2263,11 @@
      "אפשר לגלוש בכל האתר עם מקלדת בלבד, עם סימון ברור של המקום שבו אתם נמצאים וקישור ״דילוג לתוכן הראשי״ בראש העמוד."
     ]
    ],
-   "start": 35695,
-   "open_end": 35844,
+   "start": 35851,
+   "open_end": 36000,
    "inner": [
-    35844,
-    35972
+    36000,
+    36128
    ]
   },
   {
@@ -2282,11 +2282,11 @@
      "הכותרות ואזורי העמוד (ראש העמוד, תפריט, תוכן ראשי ותחתית) בנויים בצורה מסודרת, כך שקוראי מסך עוברים בקלות בין חלקי העמוד."
     ]
    ],
-   "start": 35986,
-   "open_end": 36145,
+   "start": 36142,
+   "open_end": 36301,
    "inner": [
-    36145,
-    36295
+    36301,
+    36451
    ]
   },
   {
@@ -2301,11 +2301,11 @@
      "לכל תמונה ולכל סרטון יש טקסט חלופי בעברית ובאנגלית, ולסרטונים עם סאונד יש כתוביות."
     ]
    ],
-   "start": 36309,
-   "open_end": 36429,
+   "start": 36465,
+   "open_end": 36585,
    "inner": [
-    36429,
-    36537
+    36585,
+    36693
    ]
   },
   {
@@ -2320,11 +2320,11 @@
      "הניגודיות בין הטקסט לרקע היא לפחות 4.5:1, והעמוד מתאים את עצמו לכל גודל מסך ולהגדלה של עד 200% בלי לאבד תוכן."
     ]
    ],
-   "start": 36551,
-   "open_end": 36698,
+   "start": 36707,
+   "open_end": 36854,
    "inner": [
-    36698,
-    36819
+    36854,
+    36975
    ]
   },
   {
@@ -2339,11 +2339,11 @@
      "התנועה נעצרת מעצמה למי שהפעיל במכשיר ״הפחתת תנועה״, ואפשר לעצור אותה בכל רגע מתפריט הנגישות. שום דבר באתר לא מהבהב יותר משלוש פעמים בשנייה."
     ]
    ],
-   "start": 36833,
-   "open_end": 37010,
+   "start": 36989,
+   "open_end": 37166,
    "inner": [
-    37010,
-    37210
+    37166,
+    37366
    ]
   },
   {
@@ -2358,11 +2358,11 @@
      "שום צליל לא מתנגן מעצמו: מוזיקה וסאונד של סרטונים מתחילים רק בלחיצה, ונעצרים בלחיצה נוספת."
     ]
    ],
-   "start": 37224,
-   "open_end": 37352,
+   "start": 37380,
+   "open_end": 37508,
    "inner": [
-    37352,
-    37451
+    37508,
+    37607
    ]
   },
   {
@@ -2377,11 +2377,11 @@
      "לכל שדה בטופס יש תווית ברורה, והודעות השגיאה מוקראות ואומרות בדיוק מה צריך לתקן."
     ]
    ],
-   "start": 37465,
-   "open_end": 37583,
+   "start": 37621,
+   "open_end": 37739,
    "inner": [
-    37583,
-    37680
+    37739,
+    37836
    ]
   },
   {
@@ -2396,11 +2396,11 @@
      "האתר בעברית ובאנגלית, ושפת העמוד וכיוון הכתיבה משתנים בהתאם, כך שקוראי מסך מקריאים כל שפה נכון."
     ]
    ],
-   "start": 37694,
-   "open_end": 37827,
+   "start": 37850,
+   "open_end": 37983,
    "inner": [
-    37827,
-    37961
+    37983,
+    38117
    ]
   },
   {
@@ -2415,11 +2415,11 @@
      "בכל עמוד יש כפתור של תפריט נגישות בפינת המסך. אפשר להגדיל בו טקסט, להגביר ניגודיות, לעבור לרקע בהיר או לגווני אפור, להדגיש קישורים וכותרות, לבחור גופן קריא, להגדיל ריווח, לעצור אנימציות, להגדיל את הסמן, להפעיל סרגל קריאה ולהדגיש את המיקוד. ההגדרות נשמרות במכשיר שלכם לביקור הבא."
     ]
    ],
-   "start": 38047,
-   "open_end": 38361,
+   "start": 38203,
+   "open_end": 38517,
    "inner": [
-    38361,
-    38735
+    38517,
+    38891
    ]
   },
   {
@@ -2434,11 +2434,11 @@
      "למרות המאמץ, ייתכן שחלקים מסוימים עדיין לא נגישים במלואם, למשל שירותים חיצוניים כמו אינסטגרם ו־וואטסאפ שאינם בשליטתנו. אם נתקלתם בבעיה, ספרו לנו ונתקן בהקדם."
     ]
    ],
-   "start": 38813,
-   "open_end": 39008,
+   "start": 38969,
+   "open_end": 39164,
    "inner": [
-    39008,
-    39225
+    39164,
+    39381
    ]
   },
   {
@@ -2453,11 +2453,11 @@
      "אנחנו מנגנים במקומות של הלקוחות, ולכן הנגישות הפיזית של כל מקום היא באחריות המקום עצמו. נשמח לעזור לתאם התאמות נגישות לאירוע שלכם."
     ]
    ],
-   "start": 39301,
-   "open_end": 39469,
+   "start": 39457,
+   "open_end": 39625,
    "inner": [
-    39469,
-    39636
+    39625,
+    39792
    ]
   },
   {
@@ -2472,11 +2472,11 @@
      "נשמח לשמוע על כל בעיית נגישות או רעיון לשיפור. אפשר לפנות לרכז/ת הנגישות שלנו בטלפון או בדוא״ל, ונחזור אליכם בהקדם."
     ]
    ],
-   "start": 39731,
-   "open_end": 39886,
+   "start": 39887,
+   "open_end": 40042,
    "inner": [
-    39886,
-    40067
+    40042,
+    40223
    ]
   },
   {
@@ -2511,11 +2511,11 @@
      "שם רכז/ת הנגישות"
     ]
    ],
-   "start": 40158,
-   "open_end": 40290,
+   "start": 40314,
+   "open_end": 40446,
    "inner": [
-    40290,
-    40327
+    40446,
+    40483
    ]
   },
   {
@@ -2550,11 +2550,11 @@
      "מספר טלפון"
     ]
    ],
-   "start": 40396,
-   "open_end": 40522,
+   "start": 40552,
+   "open_end": 40678,
    "inner": [
-    40522,
-    40534
+    40678,
+    40690
    ]
   },
   {
@@ -2589,11 +2589,11 @@
      "כתובת דוא״ל"
     ]
    ],
-   "start": 40602,
-   "open_end": 40729,
+   "start": 40758,
+   "open_end": 40885,
    "inner": [
-    40729,
-    40742
+    40885,
+    40898
    ]
   },
   {
@@ -2612,11 +2612,11 @@
      "ההצהרה עודכנה בתאריך 30.11.2026."
     ]
    ],
-   "start": 40772,
-   "open_end": 40853,
+   "start": 40928,
+   "open_end": 41009,
    "inner": [
-    40853,
-    40905
+    41009,
+    41061
    ]
   },
   {
@@ -2631,11 +2631,11 @@
      "ב־FUNKLAB (דקלה ועידן) שומרים על הפרטיות שלכם. כאן מוסבר מה האתר שומר, למה, ואיך אתם שולטים בזה."
     ]
    ],
-   "start": 41458,
-   "open_end": 41594,
+   "start": 41614,
+   "open_end": 41750,
    "inner": [
-    41594,
-    41705
+    41750,
+    41861
    ]
   },
   {
@@ -2650,11 +2650,11 @@
      "האתר שומר במכשיר שלכם רק את מה שנחוץ כדי שיעבוד כמו שביקשתם: השפה שבחרתם, הגדרות הנגישות ובחירת העוגיות שלכם. המידע הזה נשאר במכשיר ולא נשלח אלינו."
     ]
    ],
-   "start": 41789,
-   "open_end": 41977,
+   "start": 41945,
+   "open_end": 42133,
    "inner": [
-    41977,
-    42179
+    42133,
+    42335
    ]
   },
   {
@@ -2669,11 +2669,11 @@
      "חיוניות: זוכרות את השפה, את הגדרות הנגישות ואת בחירת העוגיות. פעילות תמיד, כי בלעדיהן האתר לא יעבוד כמו שצריך."
     ]
    ],
-   "start": 42258,
-   "open_end": 42416,
+   "start": 42414,
+   "open_end": 42572,
    "inner": [
-    42416,
-    42555
+    42572,
+    42711
    ]
   },
   {
@@ -2688,11 +2688,11 @@
      "סטטיסטיקה: עוזרות להבין איך משתמשים באתר, בלי לזהות אתכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
     ]
    ],
-   "start": 42569,
-   "open_end": 42718,
+   "start": 42725,
+   "open_end": 42874,
    "inner": [
-    42718,
-    42871
+    42874,
+    43027
    ]
   },
   {
@@ -2707,11 +2707,11 @@
      "שיווק: מאפשרות להציג פרסומות שמתאימות לכם. כרגע האתר לא משתמש בהן, והן יופעלו רק אם תאשרו."
     ]
    ],
-   "start": 42885,
-   "open_end": 43023,
+   "start": 43041,
+   "open_end": 43179,
    "inner": [
-    43023,
-    43145
+    43179,
+    43301
    ]
   },
   {
@@ -2726,11 +2726,11 @@
      "הבחירה שלכם נשמרת לשישה חודשים, ואחר כך נשאל שוב. אפשר לשנות או לבטל אותה בכל רגע מ״הגדרות עוגיות״ בתחתית העמוד, והעוגיות של קטגוריה שביטלתם נמחקות."
     ]
    ],
-   "start": 43169,
-   "open_end": 43358,
+   "start": 43325,
+   "open_end": 43514,
    "inner": [
-    43358,
-    43567
+    43514,
+    43723
    ]
   },
   {
@@ -2745,11 +2745,11 @@
      "הגופן של האתר נטען משירות Google Fonts, ולכן גוגל מקבלת את כתובת ה־IP של הדפדפן שלכם כשהעמוד נפתח, לפי מדיניות הפרטיות של גוגל."
     ]
    ],
-   "start": 43637,
-   "open_end": 43804,
+   "start": 43793,
+   "open_end": 43960,
    "inner": [
-    43804,
-    43949
+    43960,
+    44105
    ]
   },
   {
@@ -2764,11 +2764,11 @@
      "קישורים לאינסטגרם ולוואטסאפ מובילים לשירותים חיצוניים עם מדיניות פרטיות משלהם. אנחנו לא שולטים במה שהם אוספים."
     ]
    ],
-   "start": 43960,
-   "open_end": 44110,
+   "start": 44116,
+   "open_end": 44266,
    "inner": [
-    44110,
-    44239
+    44266,
+    44395
    ]
   },
   {
@@ -2783,11 +2783,11 @@
      "כשאתם שולחים פנייה, הפרטים שלכם (שם, תאריך, מקום, טלפון או דוא״ל וכל מה שהוספתם) משמשים רק כדי לחזור אליכם ולתאם את האירוע. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אנחנו לא מעבירים אותם לאחרים ולא משתמשים בהם לפרסום בלי הסכמתכם."
     ]
    ],
-   "start": 44324,
-   "open_end": 44605,
+   "start": 44480,
+   "open_end": 44761,
    "inner": [
-    44605,
-    44883
+    44761,
+    45039
    ]
   },
   {
@@ -2802,11 +2802,11 @@
      "אתם רשאים לבקש לעיין במידע שלכם שנמצא אצלנו, לתקן אותו או למחוק אותו."
     ]
    ],
-   "start": 44944,
-   "open_end": 45054,
+   "start": 45100,
+   "open_end": 45210,
    "inner": [
-    45054,
-    45136
+    45210,
+    45292
    ]
   },
   {
@@ -2841,11 +2841,11 @@
      "כתובת דוא״ל"
     ]
    ],
-   "start": 45257,
-   "open_end": 45382,
+   "start": 45413,
+   "open_end": 45538,
    "inner": [
-    45382,
-    45395
+    45538,
+    45551
    ]
   },
   {
@@ -2864,11 +2864,11 @@
      "המדיניות עודכנה בתאריך 30.11.2026."
     ]
    ],
-   "start": 45425,
-   "open_end": 45511,
+   "start": 45581,
+   "open_end": 45667,
    "inner": [
-    45511,
-    45544
+    45667,
+    45700
    ]
   }
  ],
@@ -3902,6 +3902,15 @@
    "music": true,
    "moments": true,
    "contact": true
+  },
+  "theme": {
+   "preset": "gold",
+   "custom": {
+    "night": "#0A1230",
+    "gold": "#D9B45A",
+    "light": "#F4EAD6",
+    "text": "#F5EEDF"
+   }
   }
  },
  "meta": {

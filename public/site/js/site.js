@@ -11,16 +11,32 @@
   function announce(t) { if (window.FunklabA11y) window.FunklabA11y.announce(t); }
 
   /* ---------- נצנצי זהב אקראיים ברקע ---------- */
-  try {
-    var gc = document.createElement('canvas'); gc.width = gc.height = 360;
-    var gx = gc.getContext('2d');
-    for (var i = 0; i < 70; i++) {
-      var x = Math.random() * 360, y = Math.random() * 360, r = Math.random() < 0.85 ? 0.7 + Math.random() * 0.9 : 1.6 + Math.random();
-      gx.fillStyle = 'rgba(255,' + (210 + Math.random() * 40 | 0) + ',140,' + (0.12 + Math.random() * 0.35).toFixed(2) + ')';
-      gx.beginPath(); gx.arc(x, y, r, 0, TAU); gx.fill();
-    }
-    document.documentElement.style.setProperty('--glitter', 'url(' + gc.toDataURL() + ')');
-  } catch (e) { /* בלי נצנצים, הכל עדיין עובד */ }
+  // in another colour theme the sparkles take the theme's light metal (its --t-gold-hi, else mixed from --t-gold)
+  function sparkleColor() {
+    var th = root.getAttribute('data-theme');
+    if (!th || th === 'gold') return null;
+    var cs = getComputedStyle(root), hex = function (n) { var v = cs.getPropertyValue(n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : null; };
+    var c = hex('--t-gold-hi'), g = hex('--t-gold');
+    if (!c && !g) return null;
+    var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); };
+    return c ? rgb(c) : rgb(g).map(function (v) { return Math.round(v + (255 - v) * 0.65); });
+  }
+  function glitter() {
+    try {
+      var gc = document.createElement('canvas'); gc.width = gc.height = 360;
+      var gx = gc.getContext('2d'), tint = sparkleColor();
+      for (var i = 0; i < 70; i++) {
+        var x = Math.random() * 360, y = Math.random() * 360, r = Math.random() < 0.85 ? 0.7 + Math.random() * 0.9 : 1.6 + Math.random();
+        var a = (0.12 + Math.random() * 0.35).toFixed(2);
+        gx.fillStyle = tint ? 'rgba(' + tint[0] + ',' + Math.max(0, tint[1] - (Math.random() * 30 | 0)) + ',' + tint[2] + ',' + a + ')'
+                            : 'rgba(255,' + (210 + Math.random() * 40 | 0) + ',140,' + a + ')';
+        gx.beginPath(); gx.arc(x, y, r, 0, TAU); gx.fill();
+      }
+      root.style.setProperty('--glitter', 'url(' + gc.toDataURL() + ')');
+    } catch (e) { /* בלי נצנצים, הכל עדיין עובד */ }
+  }
+  glitter();
+  document.addEventListener('funklab:theme', glitter);
 
   /* ---------- כדורים ---------- */
   var heroBall = new MirrorBall($('#hero-ball-canvas'), { rings: 32, speed: 0.2 });
@@ -50,9 +66,15 @@
   var LANG = 'en';
   var TXT = {
     en: { soundOn: 'Turn sound on', mute: 'Mute', noBeat: "This browser can't play the music", fill: 'Please fill in: ',
-          demoSent: 'This is a demo, so nothing was sent. Here is how it will feel once the form is connected:' },
+          demoSent: 'This is a demo, so nothing was sent. Here is how it will feel once the form is connected:',
+          sending: 'Sending…', sent: "Sent! Thank you, we'll get back to you soon.",
+          badDate: 'Please choose a real date.', badContact: 'Please enter a phone number or an email address.',
+          failed: "It wasn't sent. Please try again in a minute, or message us on WhatsApp or Instagram." },
     he: { soundOn: 'להפעיל סאונד', mute: 'להשתיק', noBeat: 'הדפדפן הזה לא יכול לנגן את הקטע', fill: 'נא למלא: ',
-          demoSent: 'זה דמו, אז שום דבר לא נשלח. ככה זה ירגיש כשהטופס יחובר:' }
+          demoSent: 'זה דמו, אז שום דבר לא נשלח. ככה זה ירגיש כשהטופס יחובר:',
+          sending: 'שולחים…', sent: 'נשלח! תודה, נחזור אליכם בקרוב.',
+          badDate: 'נא לבחור תאריך אמיתי.', badContact: 'נא לכתוב מספר טלפון או כתובת מייל.',
+          failed: 'הפנייה לא נשלחה. נסו שוב בעוד דקה, או כתבו לנו בוואטסאפ או באינסטגרם.' }
   };
   function tr(k) { return TXT[LANG][k]; }
   var ATTRS = [['data-he-aria', 'aria-label'], ['data-he-ph', 'placeholder'], ['data-he-alt', 'alt'], ['data-he-todo', 'data-todo']];
@@ -445,10 +467,45 @@
       bad[0].focus();
       return;
     }
-    msg.hidden = false;
-    msg.textContent = tr('demoSent');
-    setTimeout(Party.start, 500);
+    send();
   });
+  // the enquiry goes to "contact" next to the page (online /site/contact, which vercel.json hands to api/contact.js,
+  // so the site's cookie, kept to /site, goes with it), and is emailed to the duo. The local copy (no such address,
+  // 404) and the claude.ai link (window.FUNKLAB_DEMO) have no sending, so there it stays a demo, as before.
+  var opened = Date.now(), sending = false;
+  function demo() { msg.hidden = false; msg.textContent = tr('demoSent'); setTimeout(Party.start, 500); }
+  function send() {
+    if (window.FUNKLAB_DEMO) return demo();
+    if (sending) return;
+    var btn = $('button[type="submit"]', form), val = function (n) { var el = form.elements[n]; return el ? el.value : ''; };
+    sending = true; btn.disabled = true;
+    msg.hidden = false; msg.textContent = tr('sending');
+    var done = function () { sending = false; btn.disabled = false; };
+    fetch('contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'manual',
+      body: JSON.stringify({ names: val('names'), date: val('date'), place: val('place'), contact: val('contact'), msg: val('msg'),
+                             website: val('website'), t: Date.now() - opened, lang: LANG })
+    }).then(function (r) {
+      done();
+      if (r.status === 404) return demo();
+      return r.json().catch(function () { return {}; }).then(function (p) {
+        if (r.ok) {
+          msg.textContent = tr('sent');
+          form.reset();
+          $$('input', form).forEach(function (inp) { if (inp.hasAttribute('aria-invalid')) markField(inp, false); });
+          setTimeout(Party.start, 500);
+        } else if (r.status === 422 && p.field && form.elements[p.field]) {
+          var inp = form.elements[p.field];
+          markField(inp, true);
+          msg.textContent = p.field === 'date' ? tr('badDate') : p.field === 'contact' ? tr('badContact')
+                                               : tr('fill') + $('label[for="' + inp.id + '"]').textContent.trim();
+          inp.focus();
+        } else {
+          msg.textContent = tr('failed');
+        }
+      });
+    }).catch(function () { done(); msg.textContent = tr('failed'); });
+  }
   $$('input', form).forEach(function (inp) {
     inp.addEventListener('input', function () { if (inp.value.trim() && inp.getAttribute('aria-invalid') === 'true') markField(inp, false); });
   });

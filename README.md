@@ -54,6 +54,26 @@ The online editor is the same editor as the local one (`C:\FunClub\funklab-site`
   - `tools/mock_github.mjs` is a stand-in GitHub.
   - `tools/admin_e2e.mjs` runs end to end against a test copy.
 
+## The contact form
+- **The path:** the form on /site/ posts to `/site/contact`, which `vercel.json` rewrites to `api/contact.js`. The rewrite exists because the site's cookie is kept to /site.
+- **The function:**
+  - It checks the enquiry and emails it through Resend to `FUNKLAB_CONTACT_TO`.
+  - The email is plain text, in Hebrew, with every field.
+  - When the visitor left an email address, the mail carries a reply-to, so a reply goes straight to them.
+- **Variables (Vercel, Production):**
+  - `FUNKLAB_RESEND_API_KEY` (Sensitive) and `FUNKLAB_CONTACT_TO`.
+  - `FUNKLAB_CONTACT_FROM` is optional. Until funklabtlv.com is verified in Resend, the sender is `onboarding@resend.dev`, which Resend only lets send to the account's own address.
+- **Locked like the site:** without the site's or the editor's cookie the lock sends to /login. Requests from another site get 403; anything that isn't JSON gets 415.
+- **Spam:** the function answers "sent" and sends nothing in three cases:
+  - the hidden field `website` is filled;
+  - the form was sent less than 2.5 s after the page opened;
+  - one address has already sent more than 5 enquiries in 10 minutes. This limit holds per running instance, so it is a best effort.
+- **Privacy:** nothing personal goes to the function log.
+- **Without sending:** the local copy (no `/contact`, so a 404) and the claude.ai link (`window.FUNKLAB_DEMO`) keep the demo message.
+- **Tests:** never the real Resend.
+  - launch config `mock-resend` (5198) and the test values in `.env`;
+  - `node tools/contact_e2e.mjs http://localhost:5191 http://127.0.0.1:5198 .`
+
 ## The password
 - The password lives only in the Vercel environment variable **`FUNKLAB_SITE_PASSWORD`** (Production, Sensitive). It is never in the code.
 - The editor needs two more variables: **`FUNKLAB_ADMIN_PASSWORD`** (at least 12 characters) and **`FUNKLAB_GITHUB_TOKEN`**. Both are Production and Sensitive. Until they are set, the editor's sign-in page says so, and nothing can be saved.

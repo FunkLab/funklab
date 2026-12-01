@@ -3,6 +3,9 @@
   "redirects": [
     { "source": "/site", "destination": "/site/", "permanent": false }
   ],
+  "rewrites": [
+    { "source": "/site/contact", "destination": "/api/contact" }
+  ],
   "functions": {
     "api/admin/*.js": { "includeFiles": "{site-src/template.json,public/admin/pool/pool.json,data/content.json}", "maxDuration": 30 },
     "api/admin-page.js": { "includeFiles": "{site-src/template.json,public/admin/pool/pool.json,data/content.json}", "maxDuration": 30 }
