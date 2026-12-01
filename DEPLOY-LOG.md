@@ -25,6 +25,11 @@
   - Local site (5180): 1366x768, 1440x900, 1843x960, 1920x1080, 900x1180 and 375x812 measured.
     - Gaps between sections are even at every size.
     - The gap under the hero depends on the screen height: 97–247 px on computers, 87–111 on phones. At 900x1180 (tall tablet) it is 366, as the full-screen hero was before.
+- **Deployed:** 88b8ab9 by git push. Vercel built funklab-larp78tbw from 88b8ab9 (Ready). LIVE.
+- **After the deploy:**
+  - `check_deploy.py https://funklabtlv.com` → all PASS (C:\FunClub\_work\deploys\after-deploy-20261201-88b8ab9.txt).
+  - The editor's state is unchanged: configured:true, saving:true.
+- **Not checked live:** how /site/ looks. It is behind the site password, which only Gabriel knows, so he looks. Vercel's file listing is not available for git deployments, so the served CSS is known from the commit (88b8ab9 carries it) and not read back.
 - **Rollback:** Instant Rollback to funklab-6wdy5mj61, or `git push origin pre-deploy-20261201-1632:main` (with Gabriel's OK). The editor's later saves would be rolled back by the second, so prefer Instant Rollback.
 
 ## 01.12.2026 ~16:00 · redeploy for the editor's variables · R0 in code (this log only), switches on the R2 editor · production
