@@ -1,5 +1,38 @@
 # FUNKLAB deploy log
 
+## 01.12.2026 ~21:35 · every browser gets the newest locked site · R1 (vercel.json headers + a new script on /site) · production
+- **Asked by Gabriel:** after an update, some browsers kept showing the old version, sometimes until cookies were deleted. I explained the cause and the fix; he said "Yes, fix it", then "Approve deploy" after the local test.
+- **What:**
+  - **Headers** (`vercel.json`): `/site/` and `/site/version.json` are sent with `Cache-Control: no-store`. Images, videos, styles and scripts are unchanged.
+  - **Version stamps:** every style and script link carries `?v=` plus 10 hex characters of the file's sha256. The stamps come from funklab-site/tools/stamp_assets.py, which `sync_site.py` runs as step 0.
+  - **`js/fresh.js` (new):** when a visitor comes back to an open or restored tab, a HEAD request reads the page's ETag. If it changed since the page was opened, the tab reloads.
+    - It asks at most every 30 s.
+    - It never runs in the editor, or while the contact form has text in it.
+  - The page changed only in its 8 file links plus the new script line. template.json changed only in element positions; fields, defaults, meta and sections are identical. The texts are untouched.
+  - build_artifact.py strips the stamps and fresh.js, so the claude.ai link build is unaffected. The link was not touched.
+- **Also found:** Gabriel's save 789e916 (20:28:55) was never deployed. Vercel has no deployment for it and GitHub has no status, so the push signal was lost. The live site was 8664036, from 37 s earlier. This deploy builds the latest main, so 789e916's texts go live with it.
+- **Gate A:**
+  - The diff from origin/main is the files above plus the README and this log.
+  - No secrets, no `</script`.
+  - sync step 1 passed: missing none, round-trip, local page == render.
+  - parity 74/74.
+- **Gate B:**
+  - Backup tag `pre-deploy-20261201-2125` on 789e916.
+  - Live deployment before: funklab-e08thvmzc (commit 8664036).
+  - Baseline: `check_deploy.py https://funklabtlv.com` → all PASS (C:\FunClub\_work\deploys\before-deploy-20261201-fresh.txt).
+  - Local backup of the changed funklab-site files: C:\FunClub\_restore\before-fresh-2026-12-01.
+- **Gate C (vercel dev, 5191):**
+  - check_deploy: 78 PASS. The 4 FAILs exist only live: HSTS, www, https, and the absolute addresses.
+  - Locks: session_test 24/24.
+  - /site/ with the local test password: English at 1366, Hebrew RTL at 1366 and 375. All files 200 with their stamps, no broken images, no horizontal scroll, console clean under the CSP.
+  - fresh.js, with a temporary change to the served page:
+    - A changed page made the open tab reload by itself.
+    - An unchanged page did not.
+    - Text in the contact form blocked the reload until it was cleared.
+    - With the editor's script present: no checks and no reload, also on a pageshow from memory.
+  - The new header rule matches exactly `/site/` and `/site/version.json`, proven with a temporary marker header.
+  - vercel dev rewrites Cache-Control on every response, so no-store itself can't be seen locally. Live `/login` and `/admin` do honour vercel.json no-store.
+
 ## 01.12.2026 ~16:40 · smaller, even gaps between sections · R0 (one CSS rule on /site) · production
 - **Asked by Gabriel:** smaller, even gaps between sections ("שהמרווחים בין הסקשנים לא יהיו כאלה גדולים... ושיהיו אחידים"). He saw the local example on localhost:5180 and said "מאשר דיפלוי".
 - **What:**
