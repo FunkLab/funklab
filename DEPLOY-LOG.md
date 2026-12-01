@@ -1,5 +1,43 @@
 # FUNKLAB deploy log
 
+## 01.12.2026 ~22:25 · the editor publishes a save again when Vercel missed it · R2 (api/admin + the editor) · production
+- **Asked by Gabriel:** after the lost save 789e916, he said "אני רוצה שיתעדכן וזהו". I built it and tested it locally, and he said "מאשר דיפלוי".
+- **What:**
+  - `POST /api/admin/republish` (api/admin/[action].js + github.js `republish`) adds an empty commit, "Republish: the last save had not reached the site (online editor)", on top of main. That is a new push, so Vercel builds again.
+    - Only for the save main holds now (`version` must match); otherwise `{sent:false, reason:'newer'}`.
+    - Skipped when the tip is already a republish from the last 2 minutes (`reason:'recent'`) and when main moved (422).
+    - Needs the editor cookie and a same-site JSON POST, like every editor request.
+  - editor.js and tastes.js call it when /site/version.json is still behind after 30 checks (~90 s), at most twice per watch. For a save older than 3 minutes, the editor calls it at once when it opens.
+  - No new variable and no new permission: it uses the existing `FUNKLAB_GITHUB_TOKEN` (Contents write).
+  - The empty commit touches no file, so it is not a saved version and doesn't show in the editor's history. DEPLOY-PROTOCOL notes it as the one exception.
+  - Tests:
+    - mock_github.mjs takes an optional count of publishes to drop (launch config `github-mock-drop`).
+    - admin_e2e has 2 new checks.
+- **Gate A:**
+  - The diff from origin/main is the files above, the README, the protocol and this log.
+  - Secrets scan: only the old placeholder mock token.
+  - No `</script`.
+  - The deployed editor.js is identical to funklab-site/admin/editor.js.
+  - No new editor saves since f9bfd31.
+- **Gate B:**
+  - Backup tag `pre-deploy-20261201-2220` on f9bfd31.
+  - Live deployment before: funklab-kbtpmiyq3.
+  - Baseline check_deploy live: all PASS (C:\FunClub\_work\deploys\before-deploy-20261201-republish.txt).
+  - Live `POST /api/admin/republish` → 404 before.
+  - Backup of the local editor.js: C:\FunClub\_restore\before-republish-2026-12-01.
+- **Gate C:**
+  - **C8, the test copy (vercel dev 5192 + stand-in GitHub 5197, never the real repo):** the code is byte-identical to what goes up.
+    - admin_e2e 25/25.
+    - With `github-mock-drop` dropping the publish of a text save, the editor showed "התעכב, אז שלחנו אותו שוב" and sent exactly one republish. It was published, and the bar showed "עודכן ✓".
+    - The same happened for a music save on the music page.
+    - Console clean.
+    - The test copy was restored after each run.
+  - **Parity:** 74/74.
+  - **vercel dev 5191:**
+    - check_deploy 78 PASS, plus the 4 live-only FAILs.
+    - Locks: session_test 24/24.
+    - republish without sign-in → 401, from another site → 403.
+
 ## 01.12.2026 ~21:35 · every browser gets the newest locked site · R1 (vercel.json headers + a new script on /site) · production
 - **Asked by Gabriel:** after an update, some browsers kept showing the old version, sometimes until cookies were deleted. I explained the cause and the fix; he said "Yes, fix it", then "Approve deploy" after the local test.
 - **What:**
