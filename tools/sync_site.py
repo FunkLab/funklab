@@ -3,6 +3,7 @@ The texts, links, sections and music are NOT taken from there: since the online 
 data/content.json here, which the editor commits. This script never overwrites them.
 
 What it does, in order (it stops at the first problem):
+0. Runs the local tools/stamp_assets.py: every style and script link in the page gets a ?v= stamp from the file's content.
 1. Checks the local project: its page is what its saved texts render, and every file the page needs is there.
 2. site-src/template.json: the page template and every element the content system touches, with exact positions
    (in UTF-16 units, as JavaScript counts), read by cms.py. The online editor (api/_lib/cms.js) renders from it.
@@ -35,6 +36,13 @@ import cms  # noqa: E402
 def stop(message):
     sys.exit("STOP: " + message)
 
+
+# 0. version stamps on the page's own style and script files (a changed file gets a new address, so no browser
+#    keeps an old copy); this re-renders the local page too
+r = subprocess.run([sys.executable, str(LOCAL / "tools" / "stamp_assets.py")], capture_output=True, text=True, cwd=LOCAL)
+if r.returncode:
+    stop("stamping the style and script files failed:\n" + r.stdout + r.stderr)
+print(r.stdout.strip())
 
 # 1. the local project is consistent
 if (LOCAL / "public" / "index.html").read_text(encoding="utf-8") != cms.render(cms.load()):

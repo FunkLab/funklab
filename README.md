@@ -17,6 +17,17 @@ FUNKLAB is Dikla & Idan's DJ duo from Tel Aviv. This repository holds two things
   - Everywhere outside `/site`, only the site's own files may load.
   - The new site may also load its Google font.
   - `/site` and `/login` are never indexed.
+
+## Keeping browsers up to date
+Three things make every browser show the latest version:
+- **The page is never stored.** The new site's page (`/site/`) and `/site/version.json` are sent with `Cache-Control: no-store` (`vercel.json`), so every visit fetches them fresh.
+- **File links carry stamps.** Every style and script link carries a stamp taken from the file's content, for example `css/style.css?v=ce8e5fce30`.
+  - A changed file gets a new address, so it is never mixed with an old copy.
+  - `tools/sync_site.py` runs the local `tools/stamp_assets.py` first, so the stamps are always current.
+- **An open tab checks for a newer page.** `public/site/js/fresh.js` handles a tab left open or restored from memory.
+  - When the visitor comes back to it, the script asks the server for the page's ETag with a HEAD request, no download.
+  - If the tag differs from when the page was opened, the tab reloads. It asks at most every 30 seconds.
+  - It never acts in the editor, or while the contact form has text in it.
 - `tools/check_deploy.py` checks a live deployment from the outside.
 
 ## The online editor (/admin)
