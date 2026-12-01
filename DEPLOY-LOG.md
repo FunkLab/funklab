@@ -1,5 +1,56 @@
 # FUNKLAB deploy log
 
+## 02.12.2026 ~00:30 · colour themes in the editor + the contact form sends through Resend · R2 (api, the editor, a form that sends personal data) · production
+- **Asked by Gabriel:**
+  - **Themes:** a theme picker in the editor, with silver on purple plus three more and a custom one, previewed locally first.
+  - **The form:** connected through Resend. He chose that enquiries go to his own Resend address for now. He set `FUNKLAB_RESEND_API_KEY` and `FUNKLAB_CONTACT_TO` in Vercel and redeployed himself (funklab-6zo7zr09k).
+  - Then "תעלה לדיפלוי".
+- **What, themes:**
+  - **style.css:** every colour is a variable. Gold is unchanged: the refactor script proves it line by line, and the browser showed 0 computed-style differences on 611 elements.
+  - **Themes:**
+    - Four ready ones (silver, rose, neon, sunset) set `--t-*`, and a shared block mixes the other shades with `color-mix()`.
+    - `custom` takes `--c-*` from the style attribute of `<html>`; the /site CSP allows style attributes.
+    - The accessibility modes come after the themes, so they win.
+    - The logo is tinted with a masked `::after`.
+  - **Scripts:** ball.js and the glitter in site.js follow the theme.
+  - **Content system:** the content's `theme` is validated (preset name, `#RRGGBB`) and rendered on `<html>` by cms.py and cms.js, with parity 97/97.
+  - **Editor:**
+    - A "ערכת צבעים" box beside the page, with live preview, 6 cards (radio group with arrow keys) and custom colour pickers.
+    - Saving is blocked below a 4.5:1 contrast.
+- **What, form:**
+  - **Server:** `api/contact.js`, reached at `/site/contact` through a vercel.json rewrite, because the site cookie is Path=/site.
+    - It validates the enquiry and emails it through Resend from `onboarding@resend.dev`, because funklabtlv.com is not verified in Resend yet. The email is plain Hebrew text, with a reply-to when the visitor left an email.
+    - It is locked like the site.
+    - Spam gets "sent" and nothing is sent: a honeypot, under 2.5 s, or more than 5 in 10 minutes from one address (per instance).
+    - Nothing personal goes to the logs.
+  - **site.js:** posts the form. A 404 (the local copy) or `FUNKLAB_DEMO` (the claude.ai link) keeps the demo.
+  - **Tests:** `tools/mock_resend.mjs` and `tools/contact_e2e.mjs`.
+- **Gate A:**
+  - The diff is these files plus the README and parity_cases.
+  - Secrets scan: only env variable names in the test tools.
+  - No `</script`. No private files.
+  - check_files: missing none. Parity 97/97.
+  - origin/main = 0897dce, so no new editor saves.
+- **Gate B:**
+  - Backup tag `pre-deploy-20261202-0002` on 0897dce.
+  - Live deployment before: funklab-6zo7zr09k (Gabriel's redeploy of 0897dce with the new variables).
+  - Baseline check_deploy live: all PASS (C:\FunClub\_work\deploys\before-deploy-20261202-themes-form.txt).
+  - Live `POST /site/contact` → 302 before.
+  - Local backups: C:\FunClub\_restore\before-themes-2026-12-01.
+- **Gate C:**
+  - **vercel dev 5191:**
+    - check_deploy 78 PASS, plus the 4 live-only FAILs.
+    - Locks: session_test 24/24.
+    - Form: contact_e2e 8/8 against the stand-in Resend (5198).
+    - The flood limit was verified by calling the function directly: 7 tries, 5 emails.
+  - **Browser in Hebrew:**
+    - A bad contact gets its message; a good enquiry gets "נשלח!" and reaches the stand-in.
+    - A bug was found and fixed: the cookie path, hence the /site/contact rewrite. A second small fix: field errors are cleared after a send.
+  - **Test copy (5192 + stand-in GitHub):**
+    - admin_e2e 25/25.
+    - The online editor saved a custom theme, which was published with `data-theme="custom"` and the colours on `<html>`, and showed under the CSP with no console errors. Then back to gold.
+  - **Local test copy 5181:** every preset, save and persist, the contrast block, the accessibility modes winning, the phone layout.
+
 ## 01.12.2026 ~22:25 · the editor publishes a save again when Vercel missed it · R2 (api/admin + the editor) · production
 - **Asked by Gabriel:** after the lost save 789e916, he said "אני רוצה שיתעדכן וזהו". I built it and tested it locally, and he said "מאשר דיפלוי".
 - **What:**
