@@ -37,6 +37,15 @@
     - check_deploy 78 PASS, plus the 4 live-only FAILs.
     - Locks: session_test 24/24.
     - republish without sign-in → 401, from another site → 403.
+- **Deployed:** 0897dce by git push, with no new editor saves since f9bfd31. GitHub status: success. Vercel built funklab-gyqepomt3 from 0897dce (Ready). LIVE.
+- **After the deploy:**
+  - `check_deploy.py https://funklabtlv.com` → all PASS (C:\FunClub\_work\deploys\after-deploy-20261201-0897dce.txt).
+  - Editor state: configured:true, saving:true.
+  - `POST /api/admin/republish` live answers 401 without sign-in (404 before), 403 from another site, and GET 401. The new code is in force and locked.
+  - /admin/editor.js is still closed without sign-in (404).
+  - Browser: /admin shows the sign-in form; console clean.
+- **Not checked live:** a real republish. It needs Gabriel's sign-in and makes a deployment. It will run by itself the next time Vercel misses a save. Then check: a "Republish:" commit on main, a Vercel deployment from it, and version.json catching up.
+- **Rollback:** Instant Rollback to funklab-kbtpmiyq3, or `git push origin pre-deploy-20261201-2220:main` (with Gabriel's OK). Either way the editor goes back to only warning after 5 minutes; no content is touched.
 
 ## 01.12.2026 ~21:35 · every browser gets the newest locked site · R1 (vercel.json headers + a new script on /site) · production
 - **Asked by Gabriel:** after an update, some browsers kept showing the old version, sometimes until cookies were deleted. I explained the cause and the fix; he said "Yes, fix it", then "Approve deploy" after the local test.
