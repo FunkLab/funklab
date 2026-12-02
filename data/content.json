@@ -379,7 +379,7 @@
     "description": "FUNKLAB · Dikla & Idan. Disco, funk & house. Tel Aviv."
   },
   "tastes": {
-    "happy": "t10",
+    "happy": "",
     "hafla": "t32",
     "israeli": "t19"
   },
@@ -399,6 +399,6 @@
       "text": "#F5EEDF"
     }
   },
-  "saved": "2026-12-02T21:57:37.678Z",
-  "version": "20261202T215737-39f741"
+  "saved": "2026-12-02T22:04:26.475Z",
+  "version": "20261202T220426-3ba1ae"
 }
